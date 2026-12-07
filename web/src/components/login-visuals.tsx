@@ -19,9 +19,19 @@ const CrystalizedBall = dynamic(() => import("./crystalized-ball"), {
 export function LoginBackdrop() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="login-atmosphere pointer-events-none absolute inset-0 overflow-hidden"
       aria-hidden="true"
     >
+      <div className="login-atmosphere__base" />
+      <div className="login-atmosphere__aurora login-atmosphere__aurora--violet" />
+      <div className="login-atmosphere__aurora login-atmosphere__aurora--cyan" />
+      <div className="login-atmosphere__aurora login-atmosphere__aurora--rose" />
+      <div className="login-atmosphere__halo" />
+      <div className="login-atmosphere__stars" />
+      <div className="login-atmosphere__grid" />
+      <div className="login-atmosphere__orbit login-atmosphere__orbit--one" />
+      <div className="login-atmosphere__orbit login-atmosphere__orbit--two" />
+
       <div className="absolute inset-0 opacity-75">
         <CrystalizedBall
           preset="nebula"
@@ -34,10 +44,13 @@ export function LoginBackdrop() {
           hoverStrength={0.65}
           interactive
           intro
+          className="login-atmosphere__ball"
         />
       </div>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,transparent_0%,rgba(5,4,10,0.08)_42%,rgba(5,4,10,0.9)_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#05040a] to-transparent" />
+
+      <div className="login-atmosphere__beam" />
+      <div className="login-atmosphere__veil" />
+      <div className="login-atmosphere__bottom" />
     </div>
   );
 }

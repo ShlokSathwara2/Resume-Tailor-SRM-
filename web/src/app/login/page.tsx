@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { BrandMark } from "@/components/brand-mark";
 import { LoginBackdrop, LoginWordmark } from "@/components/login-visuals";
 
 import { LoginForm } from "./login-form";
+
+import "./login-atmosphere.css";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -83,8 +86,17 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         </section>
       </div>
 
-      <footer className="relative z-10 border-t border-white/[0.06] px-5 py-4 text-center text-[11px] tracking-wide text-white/25 sm:px-8">
-        Resume Tailor · Phase 0 · Built for SRMIST KTR CSE
+      <footer className="relative z-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-white/[0.06] px-5 py-4 text-center text-[11px] tracking-wide text-white/25 sm:px-8">
+        <Link
+          href="/"
+          className="transition-colors hover:text-white/60 focus-visible:text-white/60 focus-visible:outline-none"
+        >
+          ← Overview
+        </Link>
+        <span aria-hidden="true" className="text-white/10">
+          /
+        </span>
+        <span>Resume Tailor · Phase 1 · Built for SRMIST KTR CSE</span>
       </footer>
     </main>
   );

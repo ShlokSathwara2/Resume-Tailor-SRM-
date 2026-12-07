@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1000" viewBox="0 0 900 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0d0718"/>
+      <stop offset="0.55" stop-color="#090511"/>
+      <stop offset="1" stop-color="#040309"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="300" y1="200" x2="710" y2="750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff8ef"/>
+      <stop offset="0.65" stop-color="#f1e6ff"/>
+      <stop offset="1" stop-color="#d9c7ff"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a855f7" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(500 500) rotate(90) scale(440)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b5cf6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#05040a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.09"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="overlay"/>
+    </filter>
+  </defs>
+  <rect width="900" height="1000" fill="url(#bg)"/>
+  <rect width="900" height="1000" fill="url(#glow)"/>
+
+  <g opacity="0.4" stroke="#c4b5fd">
+    <path d="M0 786h900M0 850h900M0 914h900M0 978h900" stroke-opacity="0.08"/>
+    <path d="M760 0v1000M824 0v1000" stroke-opacity="0.06"/>
+  </g>
+
+  <g transform="rotate(-8 500 480)">
+    <rect x="232" y="150" width="446" height="630" rx="18" fill="#1d1034" stroke="url(#edge)"/>
+  </g>
+  <g transform="rotate(-3 500 480)">
+    <rect x="247" y="166" width="446" height="630" rx="18" fill="#2a1546" stroke="url(#edge)"/>
+  </g>
+  <g transform="rotate(2 500 480)">
+    <rect x="262" y="184" width="446" height="630" rx="18" fill="url(#paper)"/>
+    <g fill="#261336">
+      <circle cx="326" cy="258" r="31" fill="#1d1034"/>
+      <path d="M314 260c0-7 5-12 12-12s12 5 12 12v8h-24v-8Z" fill="#e9d5ff"/>
+      <rect x="386" y="234" width="222" height="17" rx="8"/>
+      <rect x="386" y="262" width="172" height="10" rx="5" opacity="0.4"/>
+      <rect x="386" y="281" width="194" height="10" rx="5" opacity="0.4"/>
+      <rect x="308" y="332" width="56" height="9" rx="4" fill="#7c3aed"/>
+      <rect x="308" y="352" width="336" height="7" rx="3" opacity="0.28"/>
+      <rect x="308" y="369" width="308" height="7" rx="3" opacity="0.28"/>
+      <rect x="308" y="386" width="324" height="7" rx="3" opacity="0.28"/>
+      <rect x="308" y="424" width="56" height="9" rx="4" fill="#7c3aed"/>
+      <rect x="308" y="444" width="330" height="7" rx="3" opacity="0.28"/>
+      <rect x="308" y="461" width="290" height="7" rx="3" opacity="0.28"/>
+      <rect x="308" y="478" width="318" height="7" rx="3" opacity="0.28"/>
+      <rect x="308" y="516" width="56" height="9" rx="4" fill="#7c3aed"/>
+      <rect x="308" y="536" width="340" height="7" rx="3" opacity="0.28"/>
+      <rect x="308" y="553" width="266" height="7" rx="3" opacity="0.28"/>
+      <rect x="308" y="570" width="316" height="7" rx="3" opacity="0.28"/>
+    </g>
+    <g>
+      <rect x="538" y="508" width="126" height="44" rx="22" fill="#150a22"/>
+      <text x="559" y="535" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="1.5" fill="#f5d0fe">PROOF / 01</text>
+    </g>
+    <g transform="translate(540 578)">
+      <path d="M0 34 102 0v36L30 54Z" fill="#22d3ee" fill-opacity="0.5"/>
+      <path d="M0 34 30 54v-8L0 26Z" fill="#0e7490"/>
+    </g>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="64" y="88" font-size="18" letter-spacing="5" fill="#e9d5ff" opacity="0.55">02 / THE SOURCE OF TRUTH</text>
+    <text x="64" y="870" font-size="76" font-weight="700" letter-spacing="-4" fill="#f8f5ff">MASTER</text>
+    <text x="64" y="940" font-size="76" font-weight="700" letter-spacing="-4" fill="#c4b5fd">RESUME</text>
+    <text x="68" y="976" font-size="12" letter-spacing="3" fill="#e9d5ff" opacity="0.45">ONE STRUCTURE. EVERY VERSION.</text>
+    <g transform="translate(676 886)">
+      <text font-size="12" letter-spacing="2.5" fill="#e9d5ff" opacity="0.45">ARTEFACTS</text>
+      <text y="80" font-size="92" font-weight="700" fill="#f8f5ff">20</text>
+    </g>
+  </g>
+  <rect width="900" height="1000" filter="url(#grain)" opacity="0.55"/>
+</svg>
