@@ -19,10 +19,15 @@ def settings() -> Settings:
         "TEST_DATABASE_URL",
         "postgresql://app_reader:app_reader_dev@127.0.0.1:5433/resume_tailor",
     )
+    writer_url = os.getenv(
+        "TEST_WRITER_DATABASE_URL",
+        "postgresql://app_writer:app_writer_dev@127.0.0.1:5433/resume_tailor",
+    )
     return Settings(
         _env_file=None,
         environment="test",
         database_url=database_url,
+        database_writer_url=writer_url,
         app_email=TEST_EMAIL,
         app_password_hash=PasswordHasher().hash(TEST_PASSWORD),
         auth_secret="test-secret-" + ("x" * 40),

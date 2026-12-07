@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+from datetime import date, datetime
 from typing import Literal
+from urllib.parse import urlsplit
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class LoginRequest(BaseModel):
@@ -53,3 +55,184 @@ class CompanyListResponse(BaseModel):
     limit: int
     offset: int
     facets: dict[str, list[FacetItem]]
+
+
+ResumeKind = Literal[
+    "education",
+    "experience",
+    "project",
+    "research",
+    "achievement",
+    "certification",
+]
+
+
+def _clean_optional(value: str | None) -> str | None:
+    if value is None:
+        return None
+    cleaned = value.strip()
+    return cleaned or None
+
+
+def _validate_http_url(value: str | None) -> str | None:
+    cleaned = _clean_optional(value)
+    if cleaned is None:
+        return None
+    if len(cleaned) > 500:
+        raise ValueError("URL must be 500 characters or fewer")
+    parts = urlsplit(cleaned)
+    if parts.scheme not in {"http", "https"} or not parts.netloc:
+        raise ValueError("URL must be an absolute http(s) URL")
+    return cleaned
+
+
+class ResumeItemSkillIn(BaseModel):
+    skill_id: str = Field(min_length=1, max_length=80, pattern=r"^[a-z0-9-]+$")
+    level: int = Field(ge=1, le=4)
+
+
+class ResumeItemBase(BaseModel):
+    kind: ResumeKind
+    title: str = Field(min_length=1, max_length=200)
+    organization: str | None = Field(default=None, max_length=200)
+    location: str | None = Field(default=None, max_length=200)
+    start_date: date | None = None
+    end_date: date | None = None
+    is_current: bool = False
+    summary: str | None = Field(default=None, max_length=4000)
+    bullets: list[str] = Field(default_factory=list, max_length=20)
+    tags: list[str] = Field(default_factory=list, max_length=30)
+    url: str | None = Field(default=None, max_length=500)
+    metric: str | None = Field(default=None, max_length=300)
+    metric_how_measured: str | None = Field(default=None, max_length=1000)
+    metric_link: str | None = Field(default=None, max_length=500)
+
+    @field_validator(
+        "title",
+        "organization",
+        "location",
+        "summary",
+        "metric",
+        "metric_how_measured",
+    )
+    @classmethod
+    def clean_text(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
+
+    @field_validator("url", "metric_link")
+    @classmethod
+    def clean_url(cls, value: str | None) -> str | None:
+        return _validate_http_url(value)
+
+    @field_validator("bullets")
+    @classmethod
+    def clean_bullets(cls, values: list[str]) -> list[str]:
+        cleaned = [value.strip() for value in values if value.strip()]
+        if len(cleaned) > 20:
+            raise ValueError("Use at most 20 bullet points")
+        if any(len(value) > 500 for value in cleaned):
+            raise ValueError("Each bullet must be 500 characters or fewer")
+        return cleaned
+
+    @field_validator("tags")
+    @classmethod
+    def clean_tags(cls, values: list[str]) -> list[str]:
+        cleaned: list[str] = []
+        seen: set[str] = set()
+        for value in values:
+            tag = value.strip().lower()
+            if not tag:
+                continue
+            if len(tag) > 50:
+                raise ValueError("Each tag must be 50 characters or fewer")
+            if tag not in seen:
+                seen.add(tag)
+                cleaned.append(tag)
+        if len(cleaned) > 30:
+            raise ValueError("Use at most 30 tags")
+        return cleaned
+
+    @model_validator(mode="after")
+    def validate_dates(self) -> ResumeItemBase:
+        if self.is_current:
+            self.end_date = None
+        if self.start_date and self.end_date and self.end_date < self.start_date:
+            raise ValueError("End date cannot be before the start date")
+        if self.kind == "education":
+            if self.is_current:
+                raise ValueError("Education items need a graduation month, not a current flag")
+            if self.end_date is None:
+                raise ValueError("Education items need an exact graduation month")
+        return self
+
+
+class ResumeItemIn(ResumeItemBase):
+    skills: list[ResumeItemSkillIn] = Field(default_factory=list, max_length=60)
+
+    @model_validator(mode="after")
+    def validate_skills(self) -> ResumeItemIn:
+        seen: set[str] = set()
+        for skill in self.skills:
+            if skill.skill_id in seen:
+                raise ValueError(f"Duplicate skill: {skill.skill_id}")
+            seen.add(skill.skill_id)
+        return self
+
+
+class ResumeSkillOut(BaseModel):
+    id: str
+    name: str
+    category: str
+    level: int
+
+
+class ResumeSkillSummaryOut(ResumeSkillOut):
+    item_count: int
+
+
+class ResumeItemOut(ResumeItemBase):
+    id: str
+    skills: list[ResumeSkillOut]
+    warnings: list[str]
+    created_at: datetime
+    updated_at: datetime
+
+
+class ResumeCatalogSkillOut(BaseModel):
+    id: str
+    name: str
+    category: str
+    category_order: int
+    sort_order: int
+
+
+class ResumeCatalogGroupOut(BaseModel):
+    category: str
+    skills: list[ResumeCatalogSkillOut]
+
+
+class ResumeSkillGroupOut(BaseModel):
+    category: str
+    skills: list[ResumeSkillSummaryOut]
+
+
+class ChecklistItemOut(BaseModel):
+    label: str
+    passed: bool
+    detail: str
+
+
+class ArchetypeReadinessOut(BaseModel):
+    key: str
+    label: str
+    description: str
+    active: bool
+    score: int
+    checks: list[ChecklistItemOut]
+
+
+class ResumeResponse(BaseModel):
+    items: list[ResumeItemOut]
+    skill_groups: list[ResumeSkillGroupOut]
+    catalog: list[ResumeCatalogGroupOut]
+    archetypes: list[ArchetypeReadinessOut]

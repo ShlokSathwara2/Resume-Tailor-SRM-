@@ -46,3 +46,107 @@ export type TokenResponse = {
   token_type: "bearer";
   expires_in: number;
 };
+
+export type ResumeKind =
+  | "education"
+  | "experience"
+  | "project"
+  | "research"
+  | "achievement"
+  | "certification";
+
+export type ResumeSkill = {
+  id: string;
+  name: string;
+  category: string;
+  level: number;
+};
+
+export type ResumeSkillSummary = ResumeSkill & {
+  item_count: number;
+};
+
+export type ResumeItem = {
+  id: string;
+  kind: ResumeKind;
+  title: string;
+  organization: string | null;
+  location: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  is_current: boolean;
+  summary: string | null;
+  bullets: string[];
+  tags: string[];
+  url: string | null;
+  metric: string | null;
+  metric_how_measured: string | null;
+  metric_link: string | null;
+  skills: ResumeSkill[];
+  warnings: string[];
+  created_at: string;
+  updated_at: string;
+};
+
+export type ResumeItemSkillInput = {
+  skill_id: string;
+  level: number;
+};
+
+export type ResumeItemInput = {
+  kind: ResumeKind;
+  title: string;
+  organization: string | null;
+  location: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  is_current: boolean;
+  summary: string | null;
+  bullets: string[];
+  tags: string[];
+  url: string | null;
+  metric: string | null;
+  metric_how_measured: string | null;
+  metric_link: string | null;
+  skills: ResumeItemSkillInput[];
+};
+
+export type ResumeCatalogSkill = {
+  id: string;
+  name: string;
+  category: string;
+  category_order: number;
+  sort_order: number;
+};
+
+export type ResumeCatalogGroup = {
+  category: string;
+  skills: ResumeCatalogSkill[];
+};
+
+export type ResumeSkillGroup = {
+  category: string;
+  skills: ResumeSkillSummary[];
+};
+
+export type ChecklistItem = {
+  label: string;
+  passed: boolean;
+  detail: string;
+};
+
+export type ArchetypeReadiness = {
+  key: string;
+  label: string;
+  description: string;
+  active: boolean;
+  score: number;
+  checks: ChecklistItem[];
+};
+
+export type ResumeResponse = {
+  items: ResumeItem[];
+  skill_groups: ResumeSkillGroup[];
+  catalog: ResumeCatalogGroup[];
+  archetypes: ArchetypeReadiness[];
+};

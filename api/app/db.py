@@ -9,7 +9,11 @@ from psycopg_pool import AsyncConnectionPool
 
 
 class Database:
-    """Thin async pool wrapper. The API connects as the read-only app_reader role."""
+    """Thin async pool wrapper.
+
+    Reads use the SELECT-only app_reader role. Resume mutations use a separate
+    app_writer pool with CRUD rights on resume_* tables only.
+    """
 
     def __init__(self, conninfo: str) -> None:
         self._pool = AsyncConnectionPool(

@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import Settings, get_settings
 from .db import Database
-from .routers import auth, companies
+from .routers import auth, companies, resume
 
 logger = logging.getLogger("resume_tailor.api")
 
@@ -17,21 +17,33 @@ logger = logging.getLogger("resume_tailor.api")
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     db = Database(settings.database_url)
+    db_writer = (
+        Database(settings.database_writer_url)
+        if settings.database_writer_url
+        else None
+    )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         await db.open()
-        logger.info("database pool ready")
+        if db_writer is not None:
+            await db_writer.open()
+        logger.info(
+            "database pool ready (writer %s)",
+            "configured" if db_writer is not None else "not configured",
+        )
         try:
             yield
         finally:
+            if db_writer is not None:
+                await db_writer.close()
             await db.close()
 
     docs_enabled = settings.environment != "production"
     app = FastAPI(
         title="Resume Tailor API",
-        version="0.1.0",
-        description="SRMIST placement knowledge base — Phase 0",
+        version="0.2.0",
+        description="SRMIST placement knowledge base + master resume — Phase 1",
         lifespan=lifespan,
         docs_url="/api/docs" if docs_enabled else None,
         redoc_url=None,
@@ -39,12 +51,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.db = db
+    app.state.db_writer = db_writer
 
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.origins,
         allow_credentials=True,
-        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type"],
     )
 
@@ -76,4 +89,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
     app.include_router(companies.router, prefix="/api/companies", tags=["companies"])
+    app.include_router(resume.router, prefix="/api/resume", tags=["resume"])
     return app

@@ -10,10 +10,12 @@ services:
     autoDeploy: true
     envVars:
       - key: PYTHON_VERSION
-        value: 3.11.9
+        value: 3.12.9
       - key: ENVIRONMENT
         value: production
       - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_WRITER_URL
         sync: false
       - key: APP_EMAIL
         sync: false

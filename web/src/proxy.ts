@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { SESSION_COOKIE } from "@/lib/constants";
 
-const PROTECTED_PREFIXES = ["/companies", "/targets", "/prep"];
+const PROTECTED_PREFIXES = ["/companies", "/resume", "/targets", "/prep"];
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

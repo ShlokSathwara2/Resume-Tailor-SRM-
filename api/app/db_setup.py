@@ -37,24 +37,45 @@ def _executemany(conn: psycopg.Connection, query: str, rows: list[tuple]) -> Non
         cur.executemany(query, rows)
 
 
-def ensure_reader_role(conn: psycopg.Connection, password: str | None) -> bool:
+def _ensure_role(
+    conn: psycopg.Connection, role: str, password: str | None
+) -> bool:
     exists = conn.execute(
-        "select 1 from pg_roles where rolname = 'app_reader'"
+        "select 1 from pg_roles where rolname = %s", (role,)
     ).fetchone()
     if exists:
+        if password:
+            conn.execute(
+                sql.SQL("alter role {} with login password {}").format(
+                    sql.Identifier(role), sql.Literal(password)
+                )
+            )
+            print(f"synced role {role} password")
         return True
     if not password:
         return False
     conn.execute(
-        sql.SQL("create role app_reader login password {}").format(
-            sql.Literal(password)
+        sql.SQL("create role {} login password {}").format(
+            sql.Identifier(role), sql.Literal(password)
         )
     )
-    print("created role app_reader")
+    print(f"created role {role}")
     return True
 
 
-def run_migrations(conninfo: str, reader_password: str | None = None) -> None:
+def ensure_reader_role(conn: psycopg.Connection, password: str | None) -> bool:
+    return _ensure_role(conn, "app_reader", password)
+
+
+def ensure_writer_role(conn: psycopg.Connection, password: str | None) -> bool:
+    return _ensure_role(conn, "app_writer", password)
+
+
+def run_migrations(
+    conninfo: str,
+    reader_password: str | None = None,
+    writer_password: str | None = None,
+) -> None:
     with psycopg.connect(conninfo, autocommit=False) as conn:
         conn.execute(
             """
@@ -67,6 +88,7 @@ def run_migrations(conninfo: str, reader_password: str | None = None) -> None:
         conn.commit()
 
         reader_ready = ensure_reader_role(conn, reader_password)
+        writer_ready = ensure_writer_role(conn, writer_password)
         conn.commit()
 
         migration_files = sorted(MIGRATIONS_DIR.glob("*.sql"))
@@ -87,6 +109,11 @@ def run_migrations(conninfo: str, reader_password: str | None = None) -> None:
                     "Migration 002 needs the app_reader role. Set APP_READER_PASSWORD "
                     "and rerun `python -m app.db_setup migrate`."
                 )
+            if version.startswith("004") and not writer_ready:
+                raise SystemExit(
+                    "Migration 004 needs the app_writer role. Set APP_WRITER_PASSWORD "
+                    "and rerun `python -m app.db_setup migrate`."
+                )
 
             script = path.read_text(encoding="utf-8")
             with conn.transaction():
@@ -105,6 +132,7 @@ def seed_database(conninfo: str) -> None:
     requirements = _load_json("skill_requirements.json")
     comp_bands = _load_json("comp_bands.json")
     eligibility = _load_json("eligibility.json")
+    resume = _load_json("resume.json")
 
     with psycopg.connect(conninfo, autocommit=False) as conn:
         with conn.transaction():
@@ -309,6 +337,103 @@ def seed_database(conninfo: str) -> None:
                 ],
             )
 
+            catalog = resume["catalog"]
+            _executemany(
+                conn,
+                """
+                insert into resume_skill_catalog
+                    (id, name, category, category_order, sort_order)
+                values (%s, %s, %s, %s::smallint, %s)
+                on conflict (id) do update set
+                    name = excluded.name,
+                    category = excluded.category,
+                    category_order = excluded.category_order,
+                    sort_order = excluded.sort_order
+                """,
+                [
+                    (
+                        skill["id"],
+                        skill["name"],
+                        skill["category"],
+                        skill["category_order"],
+                        skill["sort_order"],
+                    )
+                    for skill in catalog
+                ],
+            )
+
+            catalog_ids = {skill["id"] for skill in catalog}
+            unknown_resume_skills = sorted(
+                {
+                    skill_id
+                    for item in resume["items"]
+                    for skill_id in item["skills"]
+                    if skill_id not in catalog_ids
+                }
+            )
+            if unknown_resume_skills:
+                raise SystemExit(
+                    "Resume seed references unknown skills: "
+                    f"{unknown_resume_skills[:10]}"
+                )
+
+            inserted_items = 0
+            inserted_links = 0
+            for item in resume["items"]:
+                row = conn.execute(
+                    """
+                    insert into resume_items
+                        (seed_key, kind, title, organization, location,
+                         start_date, end_date, is_current, summary, bullets,
+                         tags, url, metric, metric_how_measured, metric_link,
+                         sort_order)
+                    values
+                        (%s, %s, %s, %s, %s, %s::date, %s::date, %s, %s,
+                         %s::text[], %s::text[], %s, %s, %s, %s, %s)
+                    on conflict (seed_key) do nothing
+                    returning id
+                    """,
+                    (
+                        item["seed_key"],
+                        item["kind"],
+                        item["title"],
+                        item.get("organization"),
+                        item.get("location"),
+                        item.get("start_date"),
+                        item.get("end_date"),
+                        item.get("is_current", False),
+                        item.get("summary"),
+                        item.get("bullets", []),
+                        item.get("tags", []),
+                        item.get("url"),
+                        item.get("metric"),
+                        item.get("metric_how_measured"),
+                        item.get("metric_link"),
+                        item.get("sort_order", 0),
+                    ),
+                ).fetchone()
+                if not row:
+                    continue
+
+                inserted_items += 1
+                item_id = row[0]
+                skill_rows = [
+                    (item_id, skill_id, level)
+                    for skill_id, level in item["skills"].items()
+                ]
+                if skill_rows:
+                    _executemany(
+                        conn,
+                        """
+                        insert into resume_item_skills
+                            (resume_item_id, skill_id, level)
+                        values (%s, %s, %s::smallint)
+                        on conflict (resume_item_id, skill_id) do nothing
+                        """,
+                        skill_rows,
+                    )
+                    inserted_links += len(skill_rows)
+
     print(
         "seeded:",
         f"{len(companies)} companies,",
@@ -316,7 +441,9 @@ def seed_database(conninfo: str) -> None:
         f"{len(roles)} roles,",
         f"{len(requirements)} skill requirements,",
         f"{len(band_rows)} comp bands,",
-        f"{len(eligibility_rows)} eligibility rules",
+        f"{len(eligibility_rows)} eligibility rules,",
+        f"{inserted_items} resume items,",
+        f"{inserted_links} resume skill links",
     )
 
 
@@ -351,7 +478,11 @@ def main() -> None:
         )
 
     if args.command in ("migrate", "all"):
-        run_migrations(conninfo, os.getenv("APP_READER_PASSWORD"))
+        run_migrations(
+            conninfo,
+            os.getenv("APP_READER_PASSWORD"),
+            os.getenv("APP_WRITER_PASSWORD"),
+        )
     if args.command in ("seed", "all"):
         seed_database(conninfo)
 

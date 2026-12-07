@@ -18,6 +18,7 @@ class Settings(BaseSettings):
 
     environment: str = "development"
     database_url: str = Field(..., min_length=1)
+    database_writer_url: str | None = None
     migration_database_url: str | None = None
     app_email: str = Field(..., min_length=3)
     app_password_hash: str = Field(..., min_length=20)
@@ -25,6 +26,7 @@ class Settings(BaseSettings):
     allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
     access_token_ttl_seconds: int = Field(default=60 * 60 * 24 * 7, ge=300)
     app_reader_password: str | None = None
+    app_writer_password: str | None = None
 
     @property
     def origins(self) -> list[str]:

@@ -4,19 +4,20 @@
 Neon writes pooled and direct URLs to the repo-root `.env.local`. The API keeps
 its own secrets in `api/.env`. This script:
 
-  * uses Neon's pooled URL for runtime traffic and rewrites the role to the
-    read-only `app_reader` role (the runtime role from db/migrations/002_rls.sql);
+  * uses Neon's pooled URL for runtime traffic and rewrites the roles to the
+    least-privilege `app_reader` (SELECT only) and `app_writer` (resume CRUD only)
+    roles created by db/migrations/002_rls.sql and 004_resume_rls.sql;
   * uses Neon's direct/unpooled URL only for migrations and seeding;
   * preserves every other value already in `api/.env`;
-  * creates a strong `APP_READER_PASSWORD` when one is missing, still the local
-    development value, or when `--rotate-reader-password` is passed.
+  * creates strong role passwords when one is missing, still the local
+    development value, or when the matching `--rotate-*` flag is passed.
 
 It never prints passwords. Run it with the API virtualenv:
 
     api/.venv/Scripts/python.exe scripts/sync-neon-env.py
 
-After changing the reader password for an existing role, run the provisioning
-step so the role password in Postgres matches:
+After changing a password for an existing role, run the provisioning step so
+the role password in Postgres matches:
 
     cd api && python -m app.db_setup all
 """
@@ -34,7 +35,13 @@ from dotenv import dotenv_values
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_NEON_ENV = ROOT / ".env.local"
 DEFAULT_API_ENV = ROOT / "api" / ".env"
-WEAK_READER_PASSWORDS = {"app_reader_dev", "CHANGE_ME", "changeme", ""}
+WEAK_PASSWORDS = {
+    "app_reader_dev",
+    "app_writer_dev",
+    "CHANGE_ME",
+    "changeme",
+    "",
+}
 ENV_KEY = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=")
 
 
@@ -66,12 +73,12 @@ def update_env_file(path: Path, updates: dict[str, str]) -> None:
     path.write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
 
 
-def reader_url(pooled_url: str, password: str) -> str:
-    """Swap the owner credentials for app_reader while keeping the pooled host."""
+def role_url(pooled_url: str, role: str, password: str) -> str:
+    """Swap the owner credentials for a runtime role while keeping the host."""
     parts = urlsplit(pooled_url)
     if not parts.hostname or not parts.path:
         raise SystemExit("Neon DATABASE_URL is not a valid Postgres URL")
-    netloc = f"app_reader:{quote(password, safe='')}@{parts.hostname}"
+    netloc = f"{role}:{quote(password, safe='')}@{parts.hostname}"
     if parts.port:
         netloc += f":{parts.port}"
     return urlunsplit((parts.scheme, netloc, parts.path, parts.query, parts.fragment))
@@ -92,6 +99,11 @@ def main() -> None:
         action="store_true",
         help="Generate a new app_reader password even if one already exists",
     )
+    parser.add_argument(
+        "--rotate-writer-password",
+        action="store_true",
+        help="Generate a new app_writer password even if one already exists",
+    )
     args = parser.parse_args()
 
     neon = parse_env(args.neon_env)
@@ -104,24 +116,41 @@ def main() -> None:
             "No Neon URLs found. Run `neon deploy` first (or `neon env pull`)."
         )
 
-    password = api.get("APP_READER_PASSWORD", "")
-    generated = False
-    if args.rotate_reader_password or password in WEAK_READER_PASSWORDS:
-        password = secrets.token_urlsafe(36)
-        generated = True
+    reader_password = api.get("APP_READER_PASSWORD", "")
+    reader_generated = False
+    if args.rotate_reader_password or reader_password in WEAK_PASSWORDS:
+        reader_password = secrets.token_urlsafe(36)
+        reader_generated = True
 
-    app_url = reader_url(pooled, password)
+    writer_password = api.get("APP_WRITER_PASSWORD", "")
+    writer_generated = False
+    if args.rotate_writer_password or writer_password in WEAK_PASSWORDS:
+        writer_password = secrets.token_urlsafe(36)
+        writer_generated = True
+
+    reader_url = role_url(pooled, "app_reader", reader_password)
+    writer_url = role_url(pooled, "app_writer", writer_password)
     updates = {
-        "DATABASE_URL": app_url,
+        "DATABASE_URL": reader_url,
+        "DATABASE_WRITER_URL": writer_url,
         "MIGRATION_DATABASE_URL": direct,
-        "APP_READER_PASSWORD": password,
+        "APP_READER_PASSWORD": reader_password,
+        "APP_WRITER_PASSWORD": writer_password,
     }
     update_env_file(args.api_env, updates)
 
     print(f"Updated {args.api_env} (other keys preserved).")
-    print(f"  runtime DATABASE_URL          -> {describe(app_url)}")
+    print(f"  runtime DATABASE_URL             -> {describe(reader_url)}")
+    print(f"  runtime DATABASE_WRITER_URL      -> {describe(writer_url)}")
     print(f"  migration MIGRATION_DATABASE_URL -> {describe(direct)}")
-    print(f"  APP_READER_PASSWORD           -> {'newly generated' if generated else 'unchanged'}")
+    print(
+        "  APP_READER_PASSWORD              -> "
+        f"{'newly generated' if reader_generated else 'unchanged'}"
+    )
+    print(
+        "  APP_WRITER_PASSWORD              -> "
+        f"{'newly generated' if writer_generated else 'unchanged'}"
+    )
     print("No secret values were printed.")
 
 

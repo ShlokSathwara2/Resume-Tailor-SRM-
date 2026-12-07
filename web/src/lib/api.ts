@@ -1,6 +1,12 @@
 import "server-only";
 
-import type { CompanyListResponse, TokenResponse } from "./types";
+import type {
+  CompanyListResponse,
+  ResumeItem,
+  ResumeItemInput,
+  ResumeResponse,
+  TokenResponse,
+} from "./types";
 
 // On Vercel Services this is injected by the `web` -> `resume-tailor-api`
 // binding. Read it per request rather than at module load so the binding is
@@ -27,6 +33,68 @@ export class ApiError extends Error {
     this.name = "ApiError";
     this.status = status;
   }
+}
+
+type ValidationDetail = {
+  msg?: unknown;
+};
+
+function errorDetail(body: unknown): string | null {
+  if (!body || typeof body !== "object" || !("detail" in body)) return null;
+  const detail = (body as { detail: unknown }).detail;
+
+  if (typeof detail === "string") {
+    return detail;
+  }
+
+  if (Array.isArray(detail)) {
+    const messages = detail
+      .map((entry: ValidationDetail) =>
+        typeof entry?.msg === "string" ? entry.msg : null,
+      )
+      .filter((message): message is string => Boolean(message));
+    if (messages.length) return messages.join(". ");
+  }
+
+  return null;
+}
+
+async function apiRequest<T>(
+  path: string,
+  token: string,
+  init: RequestInit,
+): Promise<T> {
+  const response = await fetch(`${apiUrl()}${path}`, {
+    ...init,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      ...(init.body ? { "Content-Type": "application/json" } : {}),
+      ...init.headers,
+    },
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    let body: unknown = null;
+    try {
+      body = await response.json();
+    } catch {
+      // Keep the fallback message when the API did not return JSON.
+    }
+    throw new ApiError(
+      response.status,
+      errorDetail(body) ??
+        (response.status === 503
+          ? "Resume editing is not configured yet."
+          : "The request could not be completed."),
+    );
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  return (await response.json()) as T;
 }
 
 export type LoginResult =
@@ -68,4 +136,38 @@ export async function fetchCompanies(
   }
 
   return (await response.json()) as CompanyListResponse;
+}
+
+export async function fetchResume(token: string): Promise<ResumeResponse> {
+  return apiRequest<ResumeResponse>("/api/resume", token, { method: "GET" });
+}
+
+export async function createResumeItem(
+  token: string,
+  payload: ResumeItemInput,
+): Promise<ResumeItem> {
+  return apiRequest<ResumeItem>("/api/resume/items", token, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateResumeItem(
+  token: string,
+  itemId: string,
+  payload: ResumeItemInput,
+): Promise<ResumeItem> {
+  return apiRequest<ResumeItem>(`/api/resume/items/${itemId}`, token, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteResumeItem(
+  token: string,
+  itemId: string,
+): Promise<void> {
+  return apiRequest<void>(`/api/resume/items/${itemId}`, token, {
+    method: "DELETE",
+  });
 }

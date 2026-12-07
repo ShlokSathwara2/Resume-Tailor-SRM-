@@ -2,7 +2,21 @@ import Link from "next/link";
 
 import { BrandMark } from "./brand-mark";
 
-export function AppHeader({ email }: { email: string | null }) {
+type CurrentPage = "companies" | "resume";
+
+function navClass(active: boolean): string {
+  return active
+    ? "rounded-full bg-white/[0.08] px-3 py-1.5 font-medium text-white/85"
+    : "px-3 py-1.5 transition hover:text-white/70";
+}
+
+export function AppHeader({
+  email,
+  current = "companies",
+}: {
+  email: string | null;
+  current?: CurrentPage;
+}) {
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#06040d]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
@@ -17,9 +31,12 @@ export function AppHeader({ email }: { email: string | null }) {
           aria-label="Primary"
           className="ml-4 hidden items-center gap-1 text-xs text-white/40 md:flex"
         >
-          <span className="rounded-full bg-white/[0.08] px-3 py-1.5 font-medium text-white/85">
+          <Link href="/companies" className={navClass(current === "companies")}>
             Companies
-          </span>
+          </Link>
+          <Link href="/resume" className={navClass(current === "resume")}>
+            Resume
+          </Link>
           <span className="px-3 py-1.5">
             Targets <span className="ml-1 text-[9px] text-white/25">Phase 3</span>
           </span>

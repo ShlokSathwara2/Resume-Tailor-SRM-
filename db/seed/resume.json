@@ -1,0 +1,985 @@
+{
+  "catalog": [
+    {
+      "id": "dsa",
+      "name": "DSA & Problem Solving",
+      "category": "CS Fundamentals",
+      "category_order": 10,
+      "sort_order": 10
+    },
+    {
+      "id": "oop",
+      "name": "OOP & Design Principles",
+      "category": "CS Fundamentals",
+      "category_order": 10,
+      "sort_order": 20
+    },
+    {
+      "id": "dbms",
+      "name": "DBMS & SQL",
+      "category": "CS Fundamentals",
+      "category_order": 10,
+      "sort_order": 30
+    },
+    {
+      "id": "os",
+      "name": "Operating Systems",
+      "category": "CS Fundamentals",
+      "category_order": 10,
+      "sort_order": 40
+    },
+    {
+      "id": "cn",
+      "name": "Computer Networks",
+      "category": "CS Fundamentals",
+      "category_order": 10,
+      "sort_order": 50
+    },
+    {
+      "id": "system-design",
+      "name": "System Design (HLD/LLD)",
+      "category": "CS Fundamentals",
+      "category_order": 10,
+      "sort_order": 60
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "Languages",
+      "category_order": 20,
+      "sort_order": 10
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "Languages",
+      "category_order": 20,
+      "sort_order": 20
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "category": "Languages",
+      "category_order": 20,
+      "sort_order": 30
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "category": "Languages",
+      "category_order": 20,
+      "sort_order": 40
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "category": "Languages",
+      "category_order": 20,
+      "sort_order": 50
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "Languages",
+      "category_order": 20,
+      "sort_order": 60
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "Frontend",
+      "category_order": 30,
+      "sort_order": 10
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "category": "Frontend",
+      "category_order": 30,
+      "sort_order": 20
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "Frontend",
+      "category_order": 30,
+      "sort_order": 30
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind CSS",
+      "category": "Frontend",
+      "category_order": 30,
+      "sort_order": 40
+    },
+    {
+      "id": "framer-motion",
+      "name": "Framer Motion",
+      "category": "Frontend",
+      "category_order": 30,
+      "sort_order": 50
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "category": "Frontend",
+      "category_order": 30,
+      "sort_order": 60
+    },
+    {
+      "id": "html-css",
+      "name": "HTML / CSS",
+      "category": "Frontend",
+      "category_order": 30,
+      "sort_order": 70
+    },
+    {
+      "id": "spring-boot",
+      "name": "Spring Boot",
+      "category": "Backend",
+      "category_order": 40,
+      "sort_order": 10
+    },
+    {
+      "id": "spring-security",
+      "name": "Spring Security",
+      "category": "Backend",
+      "category_order": 40,
+      "sort_order": 20
+    },
+    {
+      "id": "jwt",
+      "name": "JWT Authentication",
+      "category": "Backend",
+      "category_order": 40,
+      "sort_order": 30
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "Backend",
+      "category_order": 40,
+      "sort_order": 40
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "Backend",
+      "category_order": 40,
+      "sort_order": 50
+    },
+    {
+      "id": "express",
+      "name": "Express",
+      "category": "Backend",
+      "category_order": 40,
+      "sort_order": 60
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET",
+      "category": "Backend",
+      "category_order": 40,
+      "sort_order": 70
+    },
+    {
+      "id": "aspnet",
+      "name": "ASP.NET Web API",
+      "category": "Backend",
+      "category_order": 40,
+      "sort_order": 80
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "category": "Backend",
+      "category_order": 40,
+      "sort_order": 90
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "Databases",
+      "category_order": 50,
+      "sort_order": 10
+    },
+    {
+      "id": "sql-server",
+      "name": "SQL Server",
+      "category": "Databases",
+      "category_order": 50,
+      "sort_order": 20
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "category": "Databases",
+      "category_order": 50,
+      "sort_order": 30
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "Databases",
+      "category_order": 50,
+      "sort_order": 40
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "category": "Databases",
+      "category_order": 50,
+      "sort_order": 50
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "category": "Databases",
+      "category_order": 50,
+      "sort_order": 60
+    },
+    {
+      "id": "pgvector",
+      "name": "pgvector",
+      "category": "Databases",
+      "category_order": 50,
+      "sort_order": 70
+    },
+    {
+      "id": "azure-ad",
+      "name": "Azure AD",
+      "category": "Cloud & DevOps",
+      "category_order": 60,
+      "sort_order": 10
+    },
+    {
+      "id": "entra-id",
+      "name": "Microsoft Entra ID",
+      "category": "Cloud & DevOps",
+      "category_order": 60,
+      "sort_order": 20
+    },
+    {
+      "id": "oracle-apex",
+      "name": "Oracle APEX",
+      "category": "Cloud & DevOps",
+      "category_order": 60,
+      "sort_order": 30
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "Cloud & DevOps",
+      "category_order": 60,
+      "sort_order": 40
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "category": "Cloud & DevOps",
+      "category_order": 60,
+      "sort_order": 50
+    },
+    {
+      "id": "ml",
+      "name": "Machine Learning",
+      "category": "AI & ML",
+      "category_order": 70,
+      "sort_order": 10
+    },
+    {
+      "id": "recommender-systems",
+      "name": "Recommender Systems",
+      "category": "AI & ML",
+      "category_order": 70,
+      "sort_order": 20
+    },
+    {
+      "id": "ai-integration",
+      "name": "AI Integration",
+      "category": "AI & ML",
+      "category_order": 70,
+      "sort_order": 30
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini API",
+      "category": "AI & ML",
+      "category_order": 70,
+      "sort_order": 40
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "category": "AI & ML",
+      "category_order": 70,
+      "sort_order": 50
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "AI & ML",
+      "category_order": 70,
+      "sort_order": 60
+    },
+    {
+      "id": "data-analysis",
+      "name": "Data Analysis",
+      "category": "AI & ML",
+      "category_order": 70,
+      "sort_order": 70
+    },
+    {
+      "id": "spaced-repetition",
+      "name": "Spaced Repetition",
+      "category": "AI & ML",
+      "category_order": 70,
+      "sort_order": 80
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "category": "Security",
+      "category_order": 80,
+      "sort_order": 10
+    },
+    {
+      "id": "owasp",
+      "name": "OWASP",
+      "category": "Security",
+      "category_order": 80,
+      "sort_order": 20
+    },
+    {
+      "id": "network-security",
+      "name": "Network Security",
+      "category": "Security",
+      "category_order": 80,
+      "sort_order": 30
+    },
+    {
+      "id": "communication",
+      "name": "Communication",
+      "category": "Product & Collaboration",
+      "category_order": 90,
+      "sort_order": 10
+    },
+    {
+      "id": "agile",
+      "name": "Agile / SDLC",
+      "category": "Product & Collaboration",
+      "category_order": 90,
+      "sort_order": 20
+    },
+    {
+      "id": "uiux",
+      "name": "UI / UX",
+      "category": "Product & Collaboration",
+      "category_order": 90,
+      "sort_order": 30
+    },
+    {
+      "id": "testing",
+      "name": "Testing & QA",
+      "category": "Product & Collaboration",
+      "category_order": 90,
+      "sort_order": 40
+    },
+    {
+      "id": "streamlit",
+      "name": "Streamlit",
+      "category": "Tools",
+      "category_order": 100,
+      "sort_order": 10
+    },
+    {
+      "id": "openpyxl",
+      "name": "OpenPyXL",
+      "category": "Tools",
+      "category_order": 100,
+      "sort_order": 20
+    }
+  ],
+  "items": [
+    {
+      "seed_key": "education-example",
+      "kind": "education",
+      "title": "B.Tech — Computer Science and Technology",
+      "organization": "Example Institute of Technology",
+      "location": "Chennai, India",
+      "start_date": "2024-08-01",
+      "end_date": "2028-06-01",
+      "is_current": false,
+      "summary": "CGPA 8.70/10. Semester SGPAs: 8.90, 9.10, 8.60 and 9.20.",
+      "bullets": [
+        "Coursework: DSA, OOP, DBMS, Operating Systems, Computer Networks and System Design.",
+        "Active in placement preparation, applied research and full-stack product work."
+      ],
+      "tags": [
+        "education",
+        "cse",
+        "university"
+      ],
+      "url": "https://example.edu/",
+      "metric": "8.70 / 10 CGPA",
+      "metric_how_measured": "Example Institute semester results; SGPAs 8.90, 9.10, 8.60 and 9.20.",
+      "metric_link": null,
+      "sort_order": 10,
+      "skills": {
+        "dsa": 3,
+        "oop": 3,
+        "dbms": 2,
+        "os": 2,
+        "cn": 2,
+        "system-design": 2,
+        "java": 3,
+        "python": 3
+      }
+    },
+    {
+      "seed_key": "experience-acme",
+      "kind": "experience",
+      "title": "Team Lead — Internal Tools Redesign",
+      "organization": "Acme Corp",
+      "location": "Bengaluru, India · On-site",
+      "start_date": "2026-06-01",
+      "end_date": "2026-07-01",
+      "is_current": false,
+      "summary": "Led a small team through a full internal tools redesign, from planning to delivery.",
+      "bullets": [
+        "Owned feature planning, task delegation and technical decisions for the redesign.",
+        "Rebuilt the frontend with custom animations, interactive components and a clearer workflow.",
+        "Restructured the backend for maintainability and cleaner API boundaries.",
+        "Added role-based access, admin tooling and reporting views for leadership visibility."
+      ],
+      "tags": [
+        "experience",
+        "acme",
+        "full-stack",
+        "leadership"
+      ],
+      "url": "https://example.com/Internship_Completion_Certificate_of_Alex_Sharma.pdf",
+      "metric": "6-week delivery",
+      "metric_how_measured": "Acme internship completion certificate covering June–July 2026.",
+      "metric_link": "https://example.com/Internship_Completion_Certificate_of_Alex_Sharma.pdf",
+      "sort_order": 10,
+      "skills": {
+        "react": 3,
+        "dotnet": 2,
+        "aspnet": 2,
+        "sql-server": 2,
+        "framer-motion": 2,
+        "threejs": 1,
+        "git": 2,
+        "azure-ad": 2,
+        "entra-id": 2,
+        "communication": 3,
+        "agile": 3
+      }
+    },
+    {
+      "seed_key": "experience-fest",
+      "kind": "experience",
+      "title": "Quality Assurance",
+      "organization": "Example Technical Fest, Example University",
+      "location": "Chennai, India · On-site",
+      "start_date": "2025-08-01",
+      "end_date": null,
+      "is_current": true,
+      "summary": "QA lead for Example Fest, the university's annual technical fest with 2,000+ attendees.",
+      "bullets": [
+        "Validated event registration, scheduling and live feedback systems.",
+        "Identified and reported 20+ bugs across web and mobile before launch.",
+        "Introduced automated regression checks for repeatable event workflows."
+      ],
+      "tags": [
+        "experience",
+        "qa",
+        "fest"
+      ],
+      "url": "https://example.com/#achievements",
+      "metric": "20+ bugs identified before launch",
+      "metric_how_measured": "QA bug reports and the pre-launch validation checklist.",
+      "metric_link": "https://example.com/#achievements",
+      "sort_order": 20,
+      "skills": {
+        "testing": 3,
+        "communication": 3,
+        "agile": 2
+      }
+    },
+    {
+      "seed_key": "project-marketplace",
+      "kind": "project",
+      "title": "Campus Marketplace",
+      "organization": "Full-stack social-impact platform",
+      "location": null,
+      "start_date": null,
+      "end_date": null,
+      "is_current": false,
+      "summary": "Surplus food sharing platform connecting donors with NGOs and shelters through a pickup workflow.",
+      "bullets": [
+        "Built donor and receiver flows with automatic rejection of competing pickup requests.",
+        "Added notifications, ratings and an admin moderation dashboard.",
+        "Secured the REST API with JWT and Spring Security."
+      ],
+      "tags": [
+        "project",
+        "full-stack",
+        "social-impact"
+      ],
+      "url": "https://example.com/campus-marketplace",
+      "metric": "End-to-end smoke-tested",
+      "metric_how_measured": "Automated end-to-end smoke suite in the repository; all 36 checks pass.",
+      "metric_link": "https://github.com/example/Campus Marketplace",
+      "sort_order": 10,
+      "skills": {
+        "react": 3,
+        "spring-boot": 3,
+        "spring-security": 2,
+        "jwt": 3,
+        "mysql": 3,
+        "javascript": 3,
+        "html-css": 3,
+        "git": 3,
+        "java": 3
+      }
+    },
+    {
+      "seed_key": "project-price-tracker",
+      "kind": "project",
+      "title": "Price Tracker",
+      "organization": "ML-powered e-commerce recommender",
+      "location": null,
+      "start_date": null,
+      "end_date": null,
+      "is_current": false,
+      "summary": "Recommendation-driven e-commerce platform with a storefront, admin console and live recommender API.",
+      "bullets": [
+        "Trained five recommenders: popularity, TF-IDF, item-CF, SVD and a tuned hybrid.",
+        "Evaluated models on 7,463 orders from the UCI Online Retail II dataset.",
+        "Served the best model through FastAPI with an admin model-comparison view."
+      ],
+      "tags": [
+        "project",
+        "ml",
+        "recommender-systems"
+      ],
+      "url": "https://github.com/example/price-tracker",
+      "metric": "Sub-50 ms median recommendation latency",
+      "metric_how_measured": "Benchmarked the served hybrid recommender over the UCI Online Retail II evaluation set.",
+      "metric_link": "https://github.com/example/price-tracker",
+      "sort_order": 20,
+      "skills": {
+        "python": 3,
+        "fastapi": 3,
+        "ml": 3,
+        "recommender-systems": 3,
+        "sql": 2,
+        "git": 3
+      }
+    },
+    {
+      "seed_key": "project-notes",
+      "kind": "project",
+      "title": "Notes PWA",
+      "organization": "AI note-taking PWA",
+      "location": null,
+      "start_date": null,
+      "end_date": null,
+      "is_current": false,
+      "summary": "Mobile-first PWA that turns lecture-slide photos into organized, searchable notes.",
+      "bullets": [
+        "Extracted verbatim slide text with Gemini and grouped it into chapters.",
+        "Added semantic search and Whisper audio transcription.",
+        "Built offline-first storage and sync for low-connectivity classrooms."
+      ],
+      "tags": [
+        "project",
+        "ai",
+        "pwa"
+      ],
+      "url": "https://example.com/notes",
+      "metric": null,
+      "metric_how_measured": null,
+      "metric_link": null,
+      "sort_order": 30,
+      "skills": {
+        "nextjs": 3,
+        "react": 3,
+        "typescript": 3,
+        "fastapi": 3,
+        "supabase": 3,
+        "gemini": 3,
+        "groq": 3,
+        "tailwind": 3,
+        "ai-integration": 3
+      }
+    },
+    {
+      "seed_key": "project-study-planner",
+      "kind": "project",
+      "title": "Study Planner",
+      "organization": "Adaptive study-path platform",
+      "location": null,
+      "start_date": null,
+      "end_date": null,
+      "is_current": false,
+      "summary": "AI-driven adaptive study-path platform with real-time quiz injection, co-developed at Acme.",
+      "bullets": [
+        "Generated personalised study paths from learner goals and progress.",
+        "Injected quizzes in real time to reinforce weak concepts.",
+        "Collaborated with an external co-developer on product and model behaviour."
+      ],
+      "tags": [
+        "project",
+        "ai",
+        "education"
+      ],
+      "url": "https://example.com/study-planner",
+      "metric": null,
+      "metric_how_measured": null,
+      "metric_link": null,
+      "sort_order": 40,
+      "skills": {
+        "nextjs": 3,
+        "supabase": 2,
+        "gemini": 3,
+        "ai-integration": 3,
+        "ml": 2
+      }
+    },
+    {
+      "seed_key": "project-student-companion",
+      "kind": "project",
+      "title": "Student Companion",
+      "organization": "student companion app",
+      "location": null,
+      "start_date": null,
+      "end_date": null,
+      "is_current": false,
+      "summary": "Student companion app that unifies attendance, marks, CGPA and timetable data in one interface.",
+      "bullets": [
+        "Combined data from multiple college portals into a single dashboard.",
+        "Shipped the web experience and an Android build through Capacitor.",
+        "Deployed the frontend on Vercel and the API on Render."
+      ],
+      "tags": [
+        "project",
+        "student-tools",
+        "full-stack"
+      ],
+      "url": "https://example.com/student-companion",
+      "metric": null,
+      "metric_how_measured": null,
+      "metric_link": null,
+      "sort_order": 50,
+      "skills": {
+        "nextjs": 3,
+        "python": 2,
+        "fastapi": 2
+      }
+    },
+    {
+      "seed_key": "project-movie-recommender",
+      "kind": "project",
+      "title": "Movie Recommender",
+      "organization": "AI movie recommendation engine",
+      "location": null,
+      "start_date": null,
+      "end_date": null,
+      "is_current": false,
+      "summary": "Movie recommendation engine with personalised suggestions based on preferences and viewing history.",
+      "bullets": [
+        "Built a preference-driven recommendation flow using the TMDB API.",
+        "Combined a Flask backend with a React/Next.js interface."
+      ],
+      "tags": [
+        "project",
+        "ml",
+        "recommendations"
+      ],
+      "url": "https://example.com/#projects",
+      "metric": null,
+      "metric_how_measured": null,
+      "metric_link": null,
+      "sort_order": 60,
+      "skills": {
+        "react": 2,
+        "flask": 2,
+        "python": 2,
+        "ml": 2
+      }
+    },
+    {
+      "seed_key": "research-example",
+      "kind": "research",
+      "title": "Intrusion Detection for Cloud Systems",
+      "organization": "Example Conference 2026 — International Conference on Computing",
+      "location": null,
+      "start_date": null,
+      "end_date": null,
+      "is_current": false,
+      "summary": "Accepted research on behavioural intrusion detection for cloud environments using a public intrusion dataset.",
+      "bullets": [
+        "Compared tree-based and kernel classifiers.",
+        "Learned behavioural signatures instead of static byte patterns to catch novel attacks.",
+        "Reported 95%+ accuracy with a low false-positive rate."
+      ],
+      "tags": [
+        "research",
+        "security",
+        "ml"
+      ],
+      "url": "https://example.com/#publication",
+      "metric": "95%+ accuracy · low false-positive rate",
+      "metric_how_measured": "Evaluated tree-based and kernel classifiers on a public intrusion dataset; reported test-set metrics.",
+      "metric_link": "https://example.com/#publication",
+      "sort_order": 10,
+      "skills": {
+        "python": 3,
+        "ml": 3,
+        "cybersecurity": 3,
+        "data-analysis": 3,
+        "network-security": 2
+      }
+    },
+    {
+      "seed_key": "cert-oracle-apex",
+      "kind": "certification",
+      "title": "Oracle APEX Cloud Developer",
+      "organization": "Oracle",
+      "location": null,
+      "start_date": "2025-10-01",
+      "end_date": "2027-10-01",
+      "is_current": false,
+      "summary": "Professional certification covering Oracle APEX cloud application development.",
+      "bullets": [],
+      "tags": [
+        "certification",
+        "cloud",
+        "oracle"
+      ],
+      "url": "https://example.com/Oracle_APEX_Cert.pdf",
+      "metric": null,
+      "metric_how_measured": null,
+      "metric_link": null,
+      "sort_order": 10,
+      "skills": {
+        "oracle-apex": 2
+      }
+    },
+    {
+      "seed_key": "cert-nptel-dsa",
+      "kind": "certification",
+      "title": "DSA using Java",
+      "organization": "NPTEL",
+      "location": null,
+      "start_date": "2025-11-01",
+      "end_date": "2025-11-01",
+      "is_current": false,
+      "summary": "NPTEL certification in data structures and algorithms using Java.",
+      "bullets": [],
+      "tags": [
+        "certification",
+        "dsa",
+        "java"
+      ],
+      "url": "https://example.com/NPTEL_DSA_Java.pdf",
+      "metric": null,
+      "metric_how_measured": null,
+      "metric_link": null,
+      "sort_order": 20,
+      "skills": {
+        "dsa": 3,
+        "java": 3
+      }
+    },
+    {
+      "seed_key": "cert-nptel-dbms",
+      "kind": "certification",
+      "title": "Database Management System",
+      "organization": "NPTEL",
+      "location": null,
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-01",
+      "is_current": false,
+      "summary": "NPTEL certification covering relational databases, SQL and DBMS fundamentals.",
+      "bullets": [],
+      "tags": [
+        "certification",
+        "dbms",
+        "sql"
+      ],
+      "url": "https://example.com/NPTEL_DBMS.pdf",
+      "metric": null,
+      "metric_how_measured": null,
+      "metric_link": null,
+      "sort_order": 30,
+      "skills": {
+        "dbms": 3,
+        "sql": 3
+      }
+    },
+    {
+      "seed_key": "cert-nptel-oop",
+      "kind": "certification",
+      "title": "OOP Fundamentals",
+      "organization": "NPTEL",
+      "location": null,
+      "start_date": "2025-04-01",
+      "end_date": "2025-04-01",
+      "is_current": false,
+      "summary": "NPTEL certification covering object-oriented programming fundamentals.",
+      "bullets": [],
+      "tags": [
+        "certification",
+        "oop"
+      ],
+      "url": "https://example.com/NPTEL_OOP.pdf",
+      "metric": null,
+      "metric_how_measured": null,
+      "metric_link": null,
+      "sort_order": 40,
+      "skills": {
+        "oop": 3
+      }
+    },
+    {
+      "seed_key": "cert-c-greatlearning",
+      "kind": "certification",
+      "title": "C for Beginners",
+      "organization": "Great Learning",
+      "location": null,
+      "start_date": "2024-08-01",
+      "end_date": "2024-08-01",
+      "is_current": false,
+      "summary": "Foundational C programming certification.",
+      "bullets": [],
+      "tags": [
+        "certification",
+        "c"
+      ],
+      "url": "https://example.com/Great_Learning_C.pdf",
+      "metric": null,
+      "metric_how_measured": null,
+      "metric_link": null,
+      "sort_order": 50,
+      "skills": {
+        "c": 2
+      }
+    },
+    {
+      "seed_key": "cert-c-bit",
+      "kind": "certification",
+      "title": "Programming in C",
+      "organization": "Example Institute of Technology",
+      "location": null,
+      "start_date": "2025-04-01",
+      "end_date": "2025-04-01",
+      "is_current": false,
+      "summary": "Programming-in-C certification from Example Institute of Technology.",
+      "bullets": [],
+      "tags": [
+        "certification",
+        "c"
+      ],
+      "url": "https://example.com/C_Language_BIT_Cert.pdf",
+      "metric": null,
+      "metric_how_measured": null,
+      "metric_link": null,
+      "sort_order": 60,
+      "skills": {
+        "c": 2
+      }
+    },
+    {
+      "seed_key": "achievement-deans-list-4",
+      "kind": "achievement",
+      "title": "Dean's List — Semester 4",
+      "organization": "Example Institute of Technology",
+      "location": null,
+      "start_date": "2026-06-01",
+      "end_date": "2026-06-01",
+      "is_current": false,
+      "summary": "Recognised among the top performers of the cohort for semester 4.",
+      "bullets": [],
+      "tags": [
+        "achievement",
+        "academics"
+      ],
+      "url": "https://example.com/#achievements",
+      "metric": "SGPA 8.60",
+      "metric_how_measured": "Example Institute semester 4 result.",
+      "metric_link": "https://example.com/#achievements",
+      "sort_order": 10,
+      "skills": {}
+    },
+    {
+      "seed_key": "achievement-deans-list-2",
+      "kind": "achievement",
+      "title": "Dean's List — Semester 2",
+      "organization": "Example Institute of Technology",
+      "location": null,
+      "start_date": "2025-06-01",
+      "end_date": "2025-06-01",
+      "is_current": false,
+      "summary": "Recognised among the top performers of the cohort for semester 2.",
+      "bullets": [],
+      "tags": [
+        "achievement",
+        "academics"
+      ],
+      "url": "https://example.com/#achievements",
+      "metric": "SGPA 9.10",
+      "metric_how_measured": "Example Institute semester 2 result.",
+      "metric_link": "https://example.com/#achievements",
+      "sort_order": 20,
+      "skills": {}
+    },
+    {
+      "seed_key": "achievement-deans-list-1",
+      "kind": "achievement",
+      "title": "Dean's List — Semester 1",
+      "organization": "Example Institute of Technology",
+      "location": null,
+      "start_date": "2025-01-01",
+      "end_date": "2025-01-01",
+      "is_current": false,
+      "summary": "Recognised among the top performers of the cohort for semester 1.",
+      "bullets": [],
+      "tags": [
+        "achievement",
+        "academics"
+      ],
+      "url": "https://example.com/#achievements",
+      "metric": "SGPA 8.90",
+      "metric_how_measured": "Example Institute semester 1 result.",
+      "metric_link": "https://example.com/#achievements",
+      "sort_order": 30,
+      "skills": {}
+    },
+    {
+      "seed_key": "achievement-hackathon",
+      "kind": "achievement",
+      "title": "Hackathon 2.0 — Certificate of Participation",
+      "organization": "Example Developers Club",
+      "location": null,
+      "start_date": null,
+      "end_date": null,
+      "is_current": false,
+      "summary": "Participated in the Hackathon 2.0 hackathon.",
+      "bullets": [],
+      "tags": [
+        "achievement",
+        "hackathon"
+      ],
+      "url": "https://example.com/Hackathon_Certificate.pdf",
+      "metric": null,
+      "metric_how_measured": null,
+      "metric_link": null,
+      "sort_order": 40,
+      "skills": {}
+    }
+  ]
+}
