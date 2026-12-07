@@ -104,7 +104,7 @@ function Arrow() {
 export default async function HomePage() {
   const token = await getSessionToken();
   const hasSession = Boolean(token);
-  const entryHref = hasSession ? "/resume" : "/login?next=/resume";
+  const entryHref = "/login?next=/resume";
 
   return (
     <main className="welcome-page">
@@ -301,7 +301,7 @@ export default async function HomePage() {
         <nav aria-label="Footer">
           <a href="#proof">Proof room</a>
           <a href="#system">System</a>
-          <Link href={hasSession ? "/resume" : `/login?next=/resume`}>
+          <Link href="/login?next=/resume">
             {hasSession ? "Workspace" : "Sign in"}
           </Link>
         </nav>

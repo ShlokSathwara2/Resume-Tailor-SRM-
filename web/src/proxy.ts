@@ -11,16 +11,11 @@ export function proxy(request: NextRequest) {
   const isProtected = PROTECTED_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix),
   );
-  const isLogin = pathname === "/login";
 
   if (!hasSession && isProtected) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("next", `${pathname}${search}`);
     return NextResponse.redirect(loginUrl);
-  }
-
-  if (hasSession && isLogin) {
-    return NextResponse.redirect(new URL("/companies", request.url));
   }
 
   return NextResponse.next();

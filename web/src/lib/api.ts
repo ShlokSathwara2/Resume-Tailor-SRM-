@@ -138,6 +138,10 @@ export async function fetchCompanies(
   return (await response.json()) as CompanyListResponse;
 }
 
+export async function fetchCurrentUser(token: string): Promise<{ email: string }> {
+  return apiRequest<{ email: string }>("/api/auth/me", token, { method: "GET" });
+}
+
 export async function fetchResume(token: string): Promise<ResumeResponse> {
   return apiRequest<ResumeResponse>("/api/resume", token, { method: "GET" });
 }

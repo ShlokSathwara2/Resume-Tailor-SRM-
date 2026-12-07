@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { BrandMark } from "@/components/brand-mark";
 import { LoginBackdrop, LoginWordmark } from "@/components/login-visuals";
+import { fetchCurrentUser } from "@/lib/api";
+import { getSessionToken } from "@/lib/session";
 
 import { LoginForm } from "./login-form";
 
@@ -26,13 +29,25 @@ function first(value: string | string[] | undefined): string {
 function safeNext(value: string): string {
   return value.startsWith("/") && !value.startsWith("//")
     ? value
-    : "/companies";
+    : "/resume";
 }
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
   const next = safeNext(first(params.next));
   const expired = first(params.expired) === "1";
+
+  const token = await getSessionToken();
+  if (token) {
+    let authenticated = false;
+    try {
+      await fetchCurrentUser(token);
+      authenticated = true;
+    } catch {
+      // Treat an unreadable or expired session as signed out.
+    }
+    if (authenticated) redirect(next);
+  }
 
   return (
     <main className="relative isolate flex min-h-screen flex-col overflow-hidden">

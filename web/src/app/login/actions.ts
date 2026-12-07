@@ -11,10 +11,10 @@ export type LoginState = {
 };
 
 function safeNext(value: FormDataEntryValue | null): string {
-  if (typeof value !== "string") return "/companies";
+  if (typeof value !== "string") return "/resume";
   return value.startsWith("/") && !value.startsWith("//")
     ? value
-    : "/companies";
+    : "/resume";
 }
 
 export async function loginAction(
