@@ -2,10 +2,22 @@ import "server-only";
 
 import type { CompanyListResponse, TokenResponse } from "./types";
 
-const API_URL = (process.env.API_URL ?? "http://127.0.0.1:8000").replace(
-  /\/+$/,
-  "",
-);
+// On Vercel Services this is injected by the `web` -> `resume-tailor-api`
+// binding. Read it per request rather than at module load so the binding is
+// resolved at function runtime.
+function apiUrl(): string {
+  const configured =
+    process.env.API_URL ??
+    (process.env.NODE_ENV === "development"
+      ? "http://127.0.0.1:8000"
+      : undefined);
+
+  if (!configured) {
+    throw new Error("API_URL is not configured");
+  }
+
+  return configured.replace(/\/+$/, "");
+}
 
 export class ApiError extends Error {
   readonly status: number;
@@ -25,7 +37,7 @@ export async function login(
   email: string,
   password: string,
 ): Promise<LoginResult> {
-  const response = await fetch(`${API_URL}/api/auth/login`, {
+  const response = await fetch(`${apiUrl()}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
@@ -43,7 +55,7 @@ export async function fetchCompanies(
   token: string,
   searchParams: URLSearchParams,
 ): Promise<CompanyListResponse> {
-  const url = new URL(`${API_URL}/api/companies`);
+  const url = new URL(`${apiUrl()}/api/companies`);
   url.search = searchParams.toString();
 
   const response = await fetch(url, {
