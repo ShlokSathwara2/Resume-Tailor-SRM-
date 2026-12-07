@@ -1,0 +1,29 @@
+{
+ "generatedAt": "2026-12-07T14:00:55.048Z",
+ "source": "SRMIST Student Portal — Placement Insight Dashboard",
+ "inputs": {
+  "placements": 1061,
+  "canonicalCompanies": 611,
+  "taxonomySkills": 34,
+  "overrideCompanies": 84
+ },
+ "counts": {
+  "companies": 611,
+  "tier1": 40,
+  "tier2": 284,
+  "tier3": 287,
+  "aliases": 635,
+  "roles": 1048,
+  "cseRoles": 925,
+  "coreRoles": 123,
+  "interns": 286,
+  "skills": 34,
+  "requirements": 2018,
+  "compBands": 27,
+  "eligibilityRules": 8
+ },
+ "warnings": {
+  "missingOverrideKeys": [],
+  "aliasCollisions": []
+ }
+}

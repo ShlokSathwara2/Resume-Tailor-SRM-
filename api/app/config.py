@@ -1,0 +1,57 @@
+from __future__ import annotations
+
+from functools import lru_cache
+
+from pydantic import Field, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Runtime configuration. Secrets come from environment variables only."""
+
+    model_config = SettingsConfigDict(
+        env_file=(".env", "../.env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    environment: str = "development"
+    database_url: str = Field(..., min_length=1)
+    migration_database_url: str | None = None
+    app_email: str = Field(..., min_length=3)
+    app_password_hash: str = Field(..., min_length=20)
+    auth_secret: str = Field(..., min_length=32)
+    allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    access_token_ttl_seconds: int = Field(default=60 * 60 * 24 * 7, ge=300)
+    app_reader_password: str | None = None
+
+    @property
+    def origins(self) -> list[str]:
+        return [origin.strip() for origin in self.allowed_origins.split(",") if origin.strip()]
+
+    @property
+    def migration_url(self) -> str:
+        return self.migration_database_url or self.database_url
+
+    @field_validator("auth_secret")
+    @classmethod
+    def reject_placeholder_secret(cls, value: str) -> str:
+        if value.lower().startswith(("change-me", "replace-me", "dev-secret")):
+            raise ValueError("AUTH_SECRET must be a random value, not a placeholder")
+        return value
+
+    @field_validator("app_password_hash")
+    @classmethod
+    def require_argon2_hash(cls, value: str) -> str:
+        if not value.startswith("$argon2"):
+            raise ValueError(
+                "APP_PASSWORD_HASH must be an argon2 hash; generate one with "
+                "`python -m app.cli hash-password`"
+            )
+        return value
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

@@ -1,0 +1,116 @@
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+TEST_EMAIL = "test@example.com"
+TEST_PASSWORD = "correct-horse-battery-staple"
+
+
+def test_health(client: TestClient) -> None:
+    response = client.get("/api/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "database": "ok"}
+
+
+def test_login_rejects_wrong_password(client: TestClient) -> None:
+    response = client.post(
+        "/api/auth/login",
+        json={"email": TEST_EMAIL, "password": "definitely-wrong"},
+    )
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Invalid email or password"
+
+
+def test_login_rejects_wrong_email(client: TestClient) -> None:
+    response = client.post(
+        "/api/auth/login",
+        json={"email": "someone@example.com", "password": TEST_PASSWORD},
+    )
+    assert response.status_code == 401
+
+
+def test_me_returns_logged_in_user(client: TestClient, auth_headers: dict[str, str]) -> None:
+    response = client.get("/api/auth/me", headers=auth_headers)
+    assert response.status_code == 200
+    assert response.json() == {"email": TEST_EMAIL}
+
+
+def test_companies_requires_auth(client: TestClient) -> None:
+    assert client.get("/api/companies").status_code == 401
+
+
+def test_companies_default_is_cse_and_all_batches(
+    client: TestClient, auth_headers: dict[str, str]
+) -> None:
+    response = client.get("/api/companies?limit=200", headers=auth_headers)
+    assert response.status_code == 200, response.text
+    body = response.json()
+
+    # Default is CSE-only, but it is not restricted to the newest batch.
+    assert body["total"] == 558
+    assert body["items"]
+    assert any(2024 in item["batches"] for item in body["items"])
+
+    # A 2024-only company remains searchable and visible without a batch filter.
+    amdocs = client.get("/api/companies?q=amdocs&limit=10", headers=auth_headers).json()
+    assert amdocs["total"] == 1
+    assert amdocs["items"][0]["name"] == "Amdocs"
+    assert amdocs["items"][0]["batches"] == [2024]
+
+
+def test_companies_batch_filter_is_optional(
+    client: TestClient, auth_headers: dict[str, str]
+) -> None:
+    unfiltered = client.get("/api/companies?limit=1", headers=auth_headers).json()
+    batch_2024 = client.get("/api/companies?batch=2024&limit=1", headers=auth_headers).json()
+    batch_2027 = client.get("/api/companies?batch=2027&limit=1", headers=auth_headers).json()
+
+    assert unfiltered["total"] > batch_2024["total"] > 0
+    assert unfiltered["total"] > batch_2027["total"] > 0
+
+
+def test_cse_only_false_includes_core_only_companies(
+    client: TestClient, auth_headers: dict[str, str]
+) -> None:
+    cse_only = client.get("/api/companies?limit=1", headers=auth_headers).json()
+    all_companies = client.get(
+        "/api/companies?limit=1&cse_only=false", headers=auth_headers
+    ).json()
+
+    assert cse_only["total"] == 558
+    assert all_companies["total"] == 611
+
+
+def test_segment_tier_and_alias_search(
+    client: TestClient, auth_headers: dict[str, str]
+) -> None:
+    response = client.get(
+        "/api/companies?segment=IT%20Services%20%2F%20SI&limit=20",
+        headers=auth_headers,
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["total"] > 0
+    assert all(item["segment"] == "IT Services / SI" for item in body["items"])
+
+    tier_one = client.get(
+        "/api/companies?tier=1&limit=100&cse_only=false", headers=auth_headers
+    ).json()
+    assert tier_one["total"] == 40
+    assert all(item["tier"] == 1 for item in tier_one["items"])
+
+    # Search accepts portal spellings, not just canonical names.
+    alias = client.get(
+        "/api/companies?q=amazon%20web%20services&limit=10", headers=auth_headers
+    ).json()
+    assert alias["total"] >= 1
+
+
+def test_facets_and_comp_flags(client: TestClient, auth_headers: dict[str, str]) -> None:
+    body = client.get("/api/companies?limit=1", headers=auth_headers).json()
+    facets = body["facets"]
+    assert {item["value"] for item in facets["tiers"]} == {1, 2, 3}
+    assert any(item["value"] == 2027 for item in facets["batches"])
+
+    known = client.get("/api/companies?q=google&limit=10", headers=auth_headers).json()
+    assert known["total"] >= 1

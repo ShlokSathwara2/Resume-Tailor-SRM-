@@ -1,0 +1,230 @@
+[
+ {
+  "company_key": "samsung prism",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 26.8,
+  "high": 48,
+  "flag": "verify",
+  "notes": "Samsung PRISM; headline range from the package table"
+ },
+ {
+  "company_key": "twilio",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 26.8,
+  "high": 26.8,
+  "flag": "ok"
+ },
+ {
+  "company_key": "oracle financial software",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 26,
+  "high": 26,
+  "flag": "ok",
+  "notes": "OFSS"
+ },
+ {
+  "company_key": "western digital",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 22,
+  "high": 22,
+  "flag": "ok"
+ },
+ {
+  "company_key": "servicenow",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 21,
+  "high": 21,
+  "flag": "ok"
+ },
+ {
+  "company_key": "sap labs",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 20,
+  "high": 20,
+  "flag": "ok"
+ },
+ {
+  "company_key": "increff",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 20,
+  "high": 20,
+  "flag": "ok"
+ },
+ {
+  "company_key": "optum",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 20,
+  "high": 20,
+  "flag": "ok"
+ },
+ {
+  "company_key": "proactively",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 20,
+  "high": 20,
+  "flag": "ok"
+ },
+ {
+  "company_key": "booking holdings",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 20,
+  "high": 20,
+  "flag": "ok"
+ },
+ {
+  "company_key": "zs associates",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 15.6,
+  "high": 20,
+  "flag": "ok"
+ },
+ {
+  "company_key": "juspay",
+  "batch": 2026,
+  "kind": "ctc_lpa",
+  "low": 11,
+  "high": 27,
+  "flag": "ok"
+ },
+ {
+  "company_key": "akamai",
+  "batch": 2025,
+  "kind": "ctc_lpa",
+  "low": 20,
+  "high": 20,
+  "flag": "ok"
+ },
+ {
+  "company_key": "electronic arts ea",
+  "batch": 2025,
+  "kind": "ctc_lpa",
+  "low": 20,
+  "high": 20,
+  "flag": "ok"
+ },
+ {
+  "company_key": "kuddle",
+  "batch": 2025,
+  "kind": "ctc_lpa",
+  "low": 20,
+  "high": 20,
+  "flag": "ok",
+  "notes": "Plus 40k stipend per the roadmap"
+ },
+ {
+  "company_key": "plateup",
+  "batch": 2025,
+  "kind": "ctc_lpa",
+  "low": 20,
+  "high": 20,
+  "flag": "ok"
+ },
+ {
+  "company_key": "ion",
+  "batch": 2025,
+  "kind": "ctc_lpa",
+  "low": 17.3,
+  "high": 17.3,
+  "flag": "ok",
+  "notes": "Ion Group"
+ },
+ {
+  "company_key": "flipkart",
+  "batch": 2025,
+  "kind": "ctc_lpa",
+  "low": 16.5,
+  "high": 16.5,
+  "flag": "ok"
+ },
+ {
+  "company_key": "bread financial",
+  "batch": 2025,
+  "kind": "ctc_lpa",
+  "low": 14,
+  "high": 16,
+  "flag": "ok"
+ },
+ {
+  "company_key": "google",
+  "batch": null,
+  "kind": "stipend_month",
+  "low": 145000,
+  "high": 165000,
+  "flag": "verify",
+  "notes": "Intern stipend; batch not stated in the roadmap"
+ },
+ {
+  "company_key": "microsoft",
+  "batch": null,
+  "kind": "stipend_month",
+  "low": 125000,
+  "high": 125000,
+  "flag": "verify",
+  "notes": "Intern stipend; batch not stated in the roadmap"
+ },
+ {
+  "company_key": "wells fargo",
+  "batch": null,
+  "kind": "stipend_month",
+  "low": 90000,
+  "high": 90000,
+  "flag": "verify",
+  "notes": "Intern stipend; batch not stated in the roadmap"
+ },
+ {
+  "company_key": "morgan stanley",
+  "batch": null,
+  "kind": "stipend_month",
+  "low": 87000,
+  "high": 87000,
+  "flag": "verify",
+  "notes": "Intern stipend; batch not stated in the roadmap"
+ },
+ {
+  "company_key": "amazon",
+  "batch": null,
+  "kind": "stipend_month",
+  "low": 70000,
+  "high": 70000,
+  "flag": "verify",
+  "notes": "Intern stipend; batch not stated in the roadmap"
+ },
+ {
+  "company_key": "covalent",
+  "batch": null,
+  "kind": "ctc_lpa",
+  "low": 30,
+  "high": 66,
+  "flag": "outlier",
+  "notes": "Special-role outlier; verify before trusting"
+ },
+ {
+  "company_key": "virtusa",
+  "batch": null,
+  "kind": "ctc_lpa",
+  "low": 48,
+  "high": 48,
+  "flag": "verify",
+  "notes": "Looks like a special-role outlier; verify before trusting"
+ },
+ {
+  "company_key": "idfc first bank",
+  "batch": null,
+  "kind": "ctc_lpa",
+  "low": 10.2,
+  "high": 10.2,
+  "flag": "verify",
+  "notes": "Portal value 1020000 read as ₹10.2 LPA"
+ }
+]

@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage.xml
+htmlcov/
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# local data / database
+pgdata/
+*.log
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
+.neon

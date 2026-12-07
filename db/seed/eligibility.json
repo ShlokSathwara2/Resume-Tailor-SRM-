@@ -1,0 +1,98 @@
+[
+ {
+  "company_key": "acies global",
+  "min_10th": 85,
+  "min_12th": 85,
+  "min_cgpa": null,
+  "either_or": false,
+  "max_backlogs": null,
+  "branches": null,
+  "notes": "Strict 85% cutoff reported for Acies",
+  "source_type": "user-provided",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "xperi",
+  "min_10th": 80,
+  "min_12th": 80,
+  "min_cgpa": 8,
+  "either_or": true,
+  "max_backlogs": null,
+  "branches": null,
+  "notes": "80% OR 8.0 CGPA",
+  "source_type": "user-provided",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "zoom info",
+  "min_10th": 80,
+  "min_12th": 80,
+  "min_cgpa": 8,
+  "either_or": true,
+  "max_backlogs": null,
+  "branches": null,
+  "notes": "80% OR 8.0 CGPA",
+  "source_type": "user-provided",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "ion",
+  "min_10th": 75,
+  "min_12th": 75,
+  "min_cgpa": 7.5,
+  "either_or": true,
+  "max_backlogs": null,
+  "branches": null,
+  "notes": "75% OR 7.5 CGPA (Ion Group)",
+  "source_type": "user-provided",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "devrev prograd",
+  "min_10th": 75,
+  "min_12th": 75,
+  "min_cgpa": 7.5,
+  "either_or": true,
+  "max_backlogs": null,
+  "branches": null,
+  "notes": "75% OR 7.5 CGPA (DevRev)",
+  "source_type": "user-provided",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "warner bros discovery",
+  "min_10th": 75,
+  "min_12th": 75,
+  "min_cgpa": 7.5,
+  "either_or": true,
+  "max_backlogs": null,
+  "branches": null,
+  "notes": "75% OR 7.5 CGPA (Warner Bros. Discovery)",
+  "source_type": "user-provided",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "electronic arts ea",
+  "min_10th": null,
+  "min_12th": null,
+  "min_cgpa": 7.5,
+  "either_or": false,
+  "max_backlogs": null,
+  "branches": null,
+  "notes": "7.5 CGPA cutoff reported for EA",
+  "source_type": "user-provided",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "accenture",
+  "min_10th": 40,
+  "min_12th": 40,
+  "min_cgpa": null,
+  "either_or": false,
+  "max_backlogs": null,
+  "branches": null,
+  "notes": "Lowest reported cutoff in the table (40%)",
+  "source_type": "user-provided",
+  "last_verified": "2026-12-07"
+ }
+]

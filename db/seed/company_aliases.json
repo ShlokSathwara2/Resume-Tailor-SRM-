@@ -1,0 +1,3812 @@
+[
+ {
+  "company_key": "1 stop ai",
+  "alias": "1 Stop.Ai",
+  "normalized_alias": "1 stop ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "3d product development",
+  "alias": "3D Product Development Pvt. Ltd.",
+  "normalized_alias": "3d product development",
+  "source": "portal"
+ },
+ {
+  "company_key": "5c network",
+  "alias": "5C Network Private Limited",
+  "normalized_alias": "5c network",
+  "source": "portal"
+ },
+ {
+  "company_key": "7 eleven gsc",
+  "alias": "7-Eleven GSC",
+  "normalized_alias": "7 eleven gsc",
+  "source": "portal"
+ },
+ {
+  "company_key": "91squarefeet & rdash",
+  "alias": "91squarefeet & Rdash",
+  "normalized_alias": "91squarefeet & rdash",
+  "source": "portal"
+ },
+ {
+  "company_key": "a o smith water products",
+  "alias": "A.O. Smith India Water Products Pvt. Ltd.",
+  "normalized_alias": "a o smith water products",
+  "source": "portal"
+ },
+ {
+  "company_key": "ab inbev",
+  "alias": "AB InBev",
+  "normalized_alias": "ab inbev",
+  "source": "portal"
+ },
+ {
+  "company_key": "abbott healthcare",
+  "alias": "Abbott Healthcare Pvt. Ltd.",
+  "normalized_alias": "abbott healthcare",
+  "source": "portal"
+ },
+ {
+  "company_key": "abg",
+  "alias": "ABG",
+  "normalized_alias": "abg",
+  "source": "portal"
+ },
+ {
+  "company_key": "accenture",
+  "alias": "Accenture",
+  "normalized_alias": "accenture",
+  "source": "portal"
+ },
+ {
+  "company_key": "access meditech",
+  "alias": "Access Meditech",
+  "normalized_alias": "access meditech",
+  "source": "portal"
+ },
+ {
+  "company_key": "accolite",
+  "alias": "Accolite",
+  "normalized_alias": "accolite",
+  "source": "portal"
+ },
+ {
+  "company_key": "acg world",
+  "alias": "ACG World",
+  "normalized_alias": "acg world",
+  "source": "portal"
+ },
+ {
+  "company_key": "achievers live medical",
+  "alias": "Achievers Live Medical Solutions",
+  "normalized_alias": "achievers live medical",
+  "source": "portal"
+ },
+ {
+  "company_key": "acies global",
+  "alias": "Acies",
+  "normalized_alias": "acies",
+  "source": "canonical"
+ },
+ {
+  "company_key": "acies global",
+  "alias": "Acies Global",
+  "normalized_alias": "acies global",
+  "source": "portal"
+ },
+ {
+  "company_key": "acmegrade",
+  "alias": "ACMEGRADE",
+  "normalized_alias": "acmegrade",
+  "source": "portal"
+ },
+ {
+  "company_key": "acxiom consulting",
+  "alias": "Acxiom consulting",
+  "normalized_alias": "acxiom consulting",
+  "source": "portal"
+ },
+ {
+  "company_key": "aditya birla capital",
+  "alias": "Aditya Birla Capital",
+  "normalized_alias": "aditya birla capital",
+  "source": "portal"
+ },
+ {
+  "company_key": "adobe",
+  "alias": "Adobe",
+  "normalized_alias": "adobe",
+  "source": "portal"
+ },
+ {
+  "company_key": "ador welding",
+  "alias": "Ador Welding Ltd",
+  "normalized_alias": "ador welding",
+  "source": "portal"
+ },
+ {
+  "company_key": "adp",
+  "alias": "ADP India Pvt Ltd",
+  "normalized_alias": "adp",
+  "source": "portal"
+ },
+ {
+  "company_key": "aethereus consulting",
+  "alias": "Aethereus Consulting",
+  "normalized_alias": "aethereus consulting",
+  "source": "portal"
+ },
+ {
+  "company_key": "afcons infrastructure",
+  "alias": "Afcons Infrastructure Ltd.",
+  "normalized_alias": "afcons infrastructure",
+  "source": "portal"
+ },
+ {
+  "company_key": "affinsys ai",
+  "alias": "Affinsys AI Pvt Ltd",
+  "normalized_alias": "affinsys ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "afford medical",
+  "alias": "Afford Medical Technologies",
+  "normalized_alias": "afford medical",
+  "source": "portal"
+ },
+ {
+  "company_key": "agira",
+  "alias": "Agira Technologies",
+  "normalized_alias": "agira",
+  "source": "portal"
+ },
+ {
+  "company_key": "aidash",
+  "alias": "AiDash",
+  "normalized_alias": "aidash",
+  "source": "portal"
+ },
+ {
+  "company_key": "aionsi",
+  "alias": "AIonSi",
+  "normalized_alias": "aionsi",
+  "source": "portal"
+ },
+ {
+  "company_key": "airial advanced manufacturing",
+  "alias": "Airial Advanced Manufacturing Pvt.Ltd",
+  "normalized_alias": "airial advanced manufacturing",
+  "source": "portal"
+ },
+ {
+  "company_key": "airspan",
+  "alias": "Airspan",
+  "normalized_alias": "airspan",
+  "source": "portal"
+ },
+ {
+  "company_key": "airtel",
+  "alias": "Airtel",
+  "normalized_alias": "airtel",
+  "source": "portal"
+ },
+ {
+  "company_key": "airtribe",
+  "alias": "Airtribe Private Limited",
+  "normalized_alias": "airtribe",
+  "source": "portal"
+ },
+ {
+  "company_key": "akamai",
+  "alias": "Akamai Technologies",
+  "normalized_alias": "akamai",
+  "source": "portal"
+ },
+ {
+  "company_key": "algo university",
+  "alias": "Algo University",
+  "normalized_alias": "algo university",
+  "source": "portal"
+ },
+ {
+  "company_key": "alight",
+  "alias": "Alight",
+  "normalized_alias": "alight",
+  "source": "portal"
+ },
+ {
+  "company_key": "alstom",
+  "alias": "Alstom",
+  "normalized_alias": "alstom",
+  "source": "portal"
+ },
+ {
+  "company_key": "amadeus labs",
+  "alias": "Amadeus Labs",
+  "normalized_alias": "amadeus labs",
+  "source": "portal"
+ },
+ {
+  "company_key": "amagi",
+  "alias": "Amagi",
+  "normalized_alias": "amagi",
+  "source": "portal"
+ },
+ {
+  "company_key": "amantya",
+  "alias": "Amantya Technologies",
+  "normalized_alias": "amantya",
+  "source": "portal"
+ },
+ {
+  "company_key": "amazon",
+  "alias": "Amazon",
+  "normalized_alias": "amazon",
+  "source": "portal"
+ },
+ {
+  "company_key": "amazon",
+  "alias": "Amazon Web Services",
+  "normalized_alias": "amazon web",
+  "source": "manual"
+ },
+ {
+  "company_key": "amdocs",
+  "alias": "Amdocs",
+  "normalized_alias": "amdocs",
+  "source": "portal"
+ },
+ {
+  "company_key": "amura health",
+  "alias": "Amura health",
+  "normalized_alias": "amura health",
+  "source": "portal"
+ },
+ {
+  "company_key": "anand",
+  "alias": "Anand Group",
+  "normalized_alias": "anand",
+  "source": "portal"
+ },
+ {
+  "company_key": "applus idiada",
+  "alias": "Applus IDIADA Group",
+  "normalized_alias": "applus idiada",
+  "source": "portal"
+ },
+ {
+  "company_key": "appviewx",
+  "alias": "AppViewX",
+  "normalized_alias": "appviewx",
+  "source": "portal"
+ },
+ {
+  "company_key": "aptiv",
+  "alias": "APTIV",
+  "normalized_alias": "aptiv",
+  "source": "portal"
+ },
+ {
+  "company_key": "arcon",
+  "alias": "ARCON",
+  "normalized_alias": "arcon",
+  "source": "portal"
+ },
+ {
+  "company_key": "arm embedded",
+  "alias": "ARM Embedded Technologies Pvt. Ltd.",
+  "normalized_alias": "arm embedded",
+  "source": "portal"
+ },
+ {
+  "company_key": "asahi glass",
+  "alias": "Asahi India Glass Ltd.",
+  "normalized_alias": "asahi glass",
+  "source": "portal"
+ },
+ {
+  "company_key": "ascendion",
+  "alias": "Ascendion",
+  "normalized_alias": "ascendion",
+  "source": "portal"
+ },
+ {
+  "company_key": "ashiana housing",
+  "alias": "Ashiana Housing Ltd.",
+  "normalized_alias": "ashiana housing",
+  "source": "portal"
+ },
+ {
+  "company_key": "asian paints",
+  "alias": "Asian paints",
+  "normalized_alias": "asian paints",
+  "source": "portal"
+ },
+ {
+  "company_key": "astrazeneca s",
+  "alias": "AstraZeneca`s",
+  "normalized_alias": "astrazeneca s",
+  "source": "portal"
+ },
+ {
+  "company_key": "ather energy",
+  "alias": "ATHER ENERGY",
+  "normalized_alias": "ather energy",
+  "source": "portal"
+ },
+ {
+  "company_key": "audree infotech",
+  "alias": "Audree Infotech Pvt Ltd",
+  "normalized_alias": "audree infotech",
+  "source": "portal"
+ },
+ {
+  "company_key": "avasoft",
+  "alias": "AVASOFT",
+  "normalized_alias": "avasoft",
+  "source": "portal"
+ },
+ {
+  "company_key": "avl",
+  "alias": "AVL India Pvt. Ltd",
+  "normalized_alias": "avl",
+  "source": "portal"
+ },
+ {
+  "company_key": "avniro",
+  "alias": "Avniro Group",
+  "normalized_alias": "avniro",
+  "source": "portal"
+ },
+ {
+  "company_key": "azentio",
+  "alias": "Azentio",
+  "normalized_alias": "azentio",
+  "source": "portal"
+ },
+ {
+  "company_key": "b arm medical",
+  "alias": "B-ARM MEDICAL TECHNOLOGIES",
+  "normalized_alias": "b arm medical",
+  "source": "portal"
+ },
+ {
+  "company_key": "bahwan cybertek",
+  "alias": "Bahwan cybertek",
+  "normalized_alias": "bahwan cybertek",
+  "source": "portal"
+ },
+ {
+  "company_key": "bain capability network",
+  "alias": "Bain Capability Network",
+  "normalized_alias": "bain capability network",
+  "source": "portal"
+ },
+ {
+  "company_key": "bajaj finserv",
+  "alias": "Bajaj Finserv Ltd",
+  "normalized_alias": "bajaj finserv",
+  "source": "portal"
+ },
+ {
+  "company_key": "bajaj finserv health",
+  "alias": "Bajaj Finserv Health Limited",
+  "normalized_alias": "bajaj finserv health",
+  "source": "portal"
+ },
+ {
+  "company_key": "bank of america",
+  "alias": "Bank of America",
+  "normalized_alias": "bank of america",
+  "source": "portal"
+ },
+ {
+  "company_key": "barclays",
+  "alias": "Barclays",
+  "normalized_alias": "barclays",
+  "source": "portal"
+ },
+ {
+  "company_key": "base automation",
+  "alias": "Base Automation Technologies Pvt Ltd",
+  "normalized_alias": "base automation",
+  "source": "portal"
+ },
+ {
+  "company_key": "baton systems",
+  "alias": "Baton Systems",
+  "normalized_alias": "baton systems",
+  "source": "portal"
+ },
+ {
+  "company_key": "beckman coulter diagnostics",
+  "alias": "BECKMAN COULTER DIAGNOSTICS",
+  "normalized_alias": "beckman coulter diagnostics",
+  "source": "portal"
+ },
+ {
+  "company_key": "benext",
+  "alias": "BENEXT",
+  "normalized_alias": "benext",
+  "source": "portal"
+ },
+ {
+  "company_key": "bes consultants",
+  "alias": "Bes Consultants Pvt Ltd",
+  "normalized_alias": "bes consultants",
+  "source": "portal"
+ },
+ {
+  "company_key": "bharat fih",
+  "alias": "Bharat FIH Ltd",
+  "normalized_alias": "bharat fih",
+  "source": "portal"
+ },
+ {
+  "company_key": "biorad medisys",
+  "alias": "BIORAD MEDISYS",
+  "normalized_alias": "biorad medisys",
+  "source": "portal"
+ },
+ {
+  "company_key": "bitcs",
+  "alias": "BITCS",
+  "normalized_alias": "bitcs",
+  "source": "portal"
+ },
+ {
+  "company_key": "blinkit",
+  "alias": "Blinkit",
+  "normalized_alias": "blinkit",
+  "source": "portal"
+ },
+ {
+  "company_key": "bmw techworks",
+  "alias": "BMW Techworks",
+  "normalized_alias": "bmw techworks",
+  "source": "portal"
+ },
+ {
+  "company_key": "bnp paribas",
+  "alias": "BNP Paribas",
+  "normalized_alias": "bnp paribas",
+  "source": "portal"
+ },
+ {
+  "company_key": "bny mellon",
+  "alias": "BNY Mellon",
+  "normalized_alias": "bny mellon",
+  "source": "portal"
+ },
+ {
+  "company_key": "boeing",
+  "alias": "Boeing",
+  "normalized_alias": "boeing",
+  "source": "portal"
+ },
+ {
+  "company_key": "boltzmann labs",
+  "alias": "Boltzmann Labs",
+  "normalized_alias": "boltzmann labs",
+  "source": "portal"
+ },
+ {
+  "company_key": "booking holdings",
+  "alias": "Booking.com",
+  "normalized_alias": "booking com",
+  "source": "manual"
+ },
+ {
+  "company_key": "booking holdings",
+  "alias": "BOOKING HOLDINGS",
+  "normalized_alias": "booking holdings",
+  "source": "portal"
+ },
+ {
+  "company_key": "bosch",
+  "alias": "Bosch Ltd.",
+  "normalized_alias": "bosch",
+  "source": "portal"
+ },
+ {
+  "company_key": "botminds ai",
+  "alias": "Botminds.ai",
+  "normalized_alias": "botminds ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "bread financial",
+  "alias": "Bread Financial",
+  "normalized_alias": "bread financial",
+  "source": "portal"
+ },
+ {
+  "company_key": "brigade",
+  "alias": "Brigade Group",
+  "normalized_alias": "brigade",
+  "source": "portal"
+ },
+ {
+  "company_key": "british telecom bt",
+  "alias": "British Telecom (BT)",
+  "normalized_alias": "british telecom bt",
+  "source": "portal"
+ },
+ {
+  "company_key": "broadridge",
+  "alias": "Broadridge",
+  "normalized_alias": "broadridge",
+  "source": "portal"
+ },
+ {
+  "company_key": "byjus s",
+  "alias": "Byjus`s",
+  "normalized_alias": "byjus s",
+  "source": "portal"
+ },
+ {
+  "company_key": "c dot",
+  "alias": "C-Dot",
+  "normalized_alias": "c dot",
+  "source": "portal"
+ },
+ {
+  "company_key": "cams",
+  "alias": "CAMS",
+  "normalized_alias": "cams",
+  "source": "portal"
+ },
+ {
+  "company_key": "camsonline",
+  "alias": "Camsonline",
+  "normalized_alias": "camsonline",
+  "source": "portal"
+ },
+ {
+  "company_key": "capgemini",
+  "alias": "Capgemini",
+  "normalized_alias": "capgemini",
+  "source": "portal"
+ },
+ {
+  "company_key": "capslock marketplaces voiceclub",
+  "alias": "Capslock Marketplaces Private Limited (VoiceClub)",
+  "normalized_alias": "capslock marketplaces voiceclub",
+  "source": "portal"
+ },
+ {
+  "company_key": "care monitor",
+  "alias": "Care Monitor",
+  "normalized_alias": "care monitor",
+  "source": "portal"
+ },
+ {
+  "company_key": "catalog",
+  "alias": "CATALOG",
+  "normalized_alias": "catalog",
+  "source": "portal"
+ },
+ {
+  "company_key": "caterpillar",
+  "alias": "Caterpillar",
+  "normalized_alias": "caterpillar",
+  "source": "portal"
+ },
+ {
+  "company_key": "celebal",
+  "alias": "CELEBAL Technologies",
+  "normalized_alias": "celebal",
+  "source": "portal"
+ },
+ {
+  "company_key": "centific",
+  "alias": "Centific",
+  "normalized_alias": "centific",
+  "source": "portal"
+ },
+ {
+  "company_key": "centrico",
+  "alias": "Centrico",
+  "normalized_alias": "centrico",
+  "source": "portal"
+ },
+ {
+  "company_key": "ceridian",
+  "alias": "Ceridian",
+  "normalized_alias": "ceridian",
+  "source": "portal"
+ },
+ {
+  "company_key": "chart industries",
+  "alias": "Chart Industries",
+  "normalized_alias": "chart industries",
+  "source": "portal"
+ },
+ {
+  "company_key": "chipsmart",
+  "alias": "Chipsmart Technologies",
+  "normalized_alias": "chipsmart",
+  "source": "portal"
+ },
+ {
+  "company_key": "cholamandalam investment and finance",
+  "alias": "Cholamandalam Investment and Finance Company Ltd.",
+  "normalized_alias": "cholamandalam investment and finance",
+  "source": "portal"
+ },
+ {
+  "company_key": "citi bank",
+  "alias": "Citi Bank",
+  "normalized_alias": "citi bank",
+  "source": "portal"
+ },
+ {
+  "company_key": "cleartax",
+  "alias": "Cleartax",
+  "normalized_alias": "cleartax",
+  "source": "portal"
+ },
+ {
+  "company_key": "cloudlex",
+  "alias": "Cloudlex",
+  "normalized_alias": "cloudlex",
+  "source": "portal"
+ },
+ {
+  "company_key": "cme",
+  "alias": "CME",
+  "normalized_alias": "cme",
+  "source": "portal"
+ },
+ {
+  "company_key": "coca cola",
+  "alias": "Coca-Cola India Private Limited",
+  "normalized_alias": "coca cola",
+  "source": "portal"
+ },
+ {
+  "company_key": "codemate ai",
+  "alias": "Codemate.ai",
+  "normalized_alias": "codemate ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "codetru",
+  "alias": "Codetru",
+  "normalized_alias": "codetru",
+  "source": "portal"
+ },
+ {
+  "company_key": "codewalla",
+  "alias": "Codewalla",
+  "normalized_alias": "codewalla",
+  "source": "portal"
+ },
+ {
+  "company_key": "coding ninjas",
+  "alias": "Coding Ninjas",
+  "normalized_alias": "coding ninjas",
+  "source": "portal"
+ },
+ {
+  "company_key": "codity ai",
+  "alias": "Codity.ai",
+  "normalized_alias": "codity ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "coffee day beverages",
+  "alias": "Coffee Day Beverages",
+  "normalized_alias": "coffee day beverages",
+  "source": "portal"
+ },
+ {
+  "company_key": "coffee day global",
+  "alias": "Coffee Day Global Ltd",
+  "normalized_alias": "coffee day global",
+  "source": "portal"
+ },
+ {
+  "company_key": "cognex",
+  "alias": "Cognex",
+  "normalized_alias": "cognex",
+  "source": "portal"
+ },
+ {
+  "company_key": "cognizant",
+  "alias": "Cognizant",
+  "normalized_alias": "cognizant",
+  "source": "portal"
+ },
+ {
+  "company_key": "commonwealth bank of australia",
+  "alias": "Commonwealth Bank of Australia",
+  "normalized_alias": "commonwealth bank of australia",
+  "source": "portal"
+ },
+ {
+  "company_key": "commscope",
+  "alias": "CommScope",
+  "normalized_alias": "commscope",
+  "source": "portal"
+ },
+ {
+  "company_key": "commvault",
+  "alias": "COMMVAULT",
+  "normalized_alias": "commvault",
+  "source": "portal"
+ },
+ {
+  "company_key": "computacenter",
+  "alias": "Computacenter India Private Limited",
+  "normalized_alias": "computacenter",
+  "source": "portal"
+ },
+ {
+  "company_key": "comviva",
+  "alias": "Comviva",
+  "normalized_alias": "comviva",
+  "source": "portal"
+ },
+ {
+  "company_key": "conga",
+  "alias": "conga",
+  "normalized_alias": "conga",
+  "source": "portal"
+ },
+ {
+  "company_key": "continental automotive components",
+  "alias": "Continental Automotive Components (India) Pvt Ltd",
+  "normalized_alias": "continental automotive components",
+  "source": "portal"
+ },
+ {
+  "company_key": "contlo",
+  "alias": "Contlo",
+  "normalized_alias": "contlo",
+  "source": "portal"
+ },
+ {
+  "company_key": "corizo",
+  "alias": "CORIZO",
+  "normalized_alias": "corizo",
+  "source": "portal"
+ },
+ {
+  "company_key": "covalent",
+  "alias": "Covalent",
+  "normalized_alias": "covalent",
+  "source": "portal"
+ },
+ {
+  "company_key": "cprime",
+  "alias": "Cprime Technologies India Pvt Ltd",
+  "normalized_alias": "cprime",
+  "source": "portal"
+ },
+ {
+  "company_key": "cradle point",
+  "alias": "Cradle point",
+  "normalized_alias": "cradle point",
+  "source": "portal"
+ },
+ {
+  "company_key": "cummins",
+  "alias": "Cummins",
+  "normalized_alias": "cummins",
+  "source": "portal"
+ },
+ {
+  "company_key": "curelink",
+  "alias": "Curelink",
+  "normalized_alias": "curelink",
+  "source": "portal"
+ },
+ {
+  "company_key": "cyraacs",
+  "alias": "Cyraacs",
+  "normalized_alias": "cyraacs",
+  "source": "portal"
+ },
+ {
+  "company_key": "cyware labs",
+  "alias": "Cyware Labs",
+  "normalized_alias": "cyware labs",
+  "source": "portal"
+ },
+ {
+  "company_key": "d e shaw &",
+  "alias": "D E Shaw & Co",
+  "normalized_alias": "d e shaw &",
+  "source": "portal"
+ },
+ {
+  "company_key": "dar international for engineering consultancy",
+  "alias": "DAR International For Engineering Consultancy",
+  "normalized_alias": "dar international for engineering consultancy",
+  "source": "portal"
+ },
+ {
+  "company_key": "databricks",
+  "alias": "Databricks",
+  "normalized_alias": "databricks",
+  "source": "portal"
+ },
+ {
+  "company_key": "datazymes",
+  "alias": "Datazymes",
+  "normalized_alias": "datazymes",
+  "source": "portal"
+ },
+ {
+  "company_key": "dayananda sagar university",
+  "alias": "Dayananda Sagar University",
+  "normalized_alias": "dayananda sagar university",
+  "source": "portal"
+ },
+ {
+  "company_key": "deccan ai",
+  "alias": "Deccan AI",
+  "normalized_alias": "deccan ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "dell",
+  "alias": "Dell Technologies",
+  "normalized_alias": "dell",
+  "source": "portal"
+ },
+ {
+  "company_key": "deloitte",
+  "alias": "Deloitte India",
+  "normalized_alias": "deloitte",
+  "source": "portal"
+ },
+ {
+  "company_key": "dematic engineering",
+  "alias": "Dematic Engineering",
+  "normalized_alias": "dematic engineering",
+  "source": "portal"
+ },
+ {
+  "company_key": "devrev prograd",
+  "alias": "DevRev",
+  "normalized_alias": "devrev",
+  "source": "manual"
+ },
+ {
+  "company_key": "devrev prograd",
+  "alias": "DEVREV-Prograd",
+  "normalized_alias": "devrev prograd",
+  "source": "portal"
+ },
+ {
+  "company_key": "dexian",
+  "alias": "Dexian India Technologies Pvt. Ltd.",
+  "normalized_alias": "dexian",
+  "source": "portal"
+ },
+ {
+  "company_key": "dexterity edtech",
+  "alias": "Dexterity Edtech Pvt Ltd",
+  "normalized_alias": "dexterity edtech",
+  "source": "portal"
+ },
+ {
+  "company_key": "diageo",
+  "alias": "Diageo India",
+  "normalized_alias": "diageo",
+  "source": "portal"
+ },
+ {
+  "company_key": "digit insurance",
+  "alias": "Digit Insurance",
+  "normalized_alias": "digit insurance",
+  "source": "portal"
+ },
+ {
+  "company_key": "dixon",
+  "alias": "Dixon Technologies",
+  "normalized_alias": "dixon",
+  "source": "portal"
+ },
+ {
+  "company_key": "doodleblue innovations",
+  "alias": "DOODLEBLUE INNOVATIONS",
+  "normalized_alias": "doodleblue innovations",
+  "source": "portal"
+ },
+ {
+  "company_key": "dow chemical international",
+  "alias": "Dow Chemical International Pvt Ltd",
+  "normalized_alias": "dow chemical international",
+  "source": "portal"
+ },
+ {
+  "company_key": "dr agarwal",
+  "alias": "Dr Agarwal",
+  "normalized_alias": "dr agarwal",
+  "source": "portal"
+ },
+ {
+  "company_key": "dr lal pathlabs",
+  "alias": "Dr. Lal Pathlabs Pvt Ltd",
+  "normalized_alias": "dr lal pathlabs",
+  "source": "portal"
+ },
+ {
+  "company_key": "dtici",
+  "alias": "DTICI",
+  "normalized_alias": "dtici",
+  "source": "portal"
+ },
+ {
+  "company_key": "e emphasys systems",
+  "alias": "e-Emphasys Systems Pvt Ltd",
+  "normalized_alias": "e emphasys systems",
+  "source": "portal"
+ },
+ {
+  "company_key": "electronic arts ea",
+  "alias": "EA",
+  "normalized_alias": "ea",
+  "source": "manual"
+ },
+ {
+  "company_key": "ecolab global",
+  "alias": "Ecolab Global Services Private Limited",
+  "normalized_alias": "ecolab global",
+  "source": "portal"
+ },
+ {
+  "company_key": "electricpe",
+  "alias": "ElectricPe",
+  "normalized_alias": "electricpe",
+  "source": "portal"
+ },
+ {
+  "company_key": "electronic arts ea",
+  "alias": "Electronic Arts",
+  "normalized_alias": "electronic arts",
+  "source": "manual"
+ },
+ {
+  "company_key": "electronic arts ea",
+  "alias": "Electronic Arts (Ea)",
+  "normalized_alias": "electronic arts ea",
+  "source": "portal"
+ },
+ {
+  "company_key": "elemica",
+  "alias": "Elemica",
+  "normalized_alias": "elemica",
+  "source": "portal"
+ },
+ {
+  "company_key": "elgi",
+  "alias": "ELGI",
+  "normalized_alias": "elgi",
+  "source": "portal"
+ },
+ {
+  "company_key": "embedur",
+  "alias": "EmbedUR",
+  "normalized_alias": "embedur",
+  "source": "portal"
+ },
+ {
+  "company_key": "encora",
+  "alias": "Encora",
+  "normalized_alias": "encora",
+  "source": "portal"
+ },
+ {
+  "company_key": "epam",
+  "alias": "EPAM",
+  "normalized_alias": "epam",
+  "source": "portal"
+ },
+ {
+  "company_key": "ericsson",
+  "alias": "Ericsson",
+  "normalized_alias": "ericsson",
+  "source": "portal"
+ },
+ {
+  "company_key": "errgo",
+  "alias": "Errgo",
+  "normalized_alias": "errgo",
+  "source": "portal"
+ },
+ {
+  "company_key": "escorts kubota",
+  "alias": "Escorts Kubota Ltd.",
+  "normalized_alias": "escorts kubota",
+  "source": "portal"
+ },
+ {
+  "company_key": "et medialabs",
+  "alias": "ET MediaLabs",
+  "normalized_alias": "et medialabs",
+  "source": "portal"
+ },
+ {
+  "company_key": "euler motors",
+  "alias": "Euler Motors Pvt. Ltd.",
+  "normalized_alias": "euler motors",
+  "source": "portal"
+ },
+ {
+  "company_key": "eventhq",
+  "alias": "EventHQ",
+  "normalized_alias": "eventhq",
+  "source": "portal"
+ },
+ {
+  "company_key": "evernorth",
+  "alias": "Evernorth",
+  "normalized_alias": "evernorth",
+  "source": "portal"
+ },
+ {
+  "company_key": "evobi automations",
+  "alias": "Evobi Automations",
+  "normalized_alias": "evobi automations",
+  "source": "portal"
+ },
+ {
+  "company_key": "exide industries",
+  "alias": "Exide Industries Limited",
+  "normalized_alias": "exide industries",
+  "source": "portal"
+ },
+ {
+  "company_key": "ey",
+  "alias": "EY GDS",
+  "normalized_alias": "ey",
+  "source": "portal"
+ },
+ {
+  "company_key": "factwise",
+  "alias": "FactWise",
+  "normalized_alias": "factwise",
+  "source": "portal"
+ },
+ {
+  "company_key": "farmako healthcare",
+  "alias": "Farmako Healthcare Private Limited",
+  "normalized_alias": "farmako healthcare",
+  "source": "portal"
+ },
+ {
+  "company_key": "faurecia",
+  "alias": "Faurecia",
+  "normalized_alias": "faurecia",
+  "source": "portal"
+ },
+ {
+  "company_key": "federal bank",
+  "alias": "Federal Bank",
+  "normalized_alias": "federal bank",
+  "source": "portal"
+ },
+ {
+  "company_key": "fidelity investments",
+  "alias": "Fidelity",
+  "normalized_alias": "fidelity",
+  "source": "manual"
+ },
+ {
+  "company_key": "fidelity investments",
+  "alias": "Fidelity Investments",
+  "normalized_alias": "fidelity investments",
+  "source": "portal"
+ },
+ {
+  "company_key": "fincare small finance bank",
+  "alias": "Fincare Small Finance Bank",
+  "normalized_alias": "fincare small finance bank",
+  "source": "portal"
+ },
+ {
+  "company_key": "finzly",
+  "alias": "Finzly",
+  "normalized_alias": "finzly",
+  "source": "portal"
+ },
+ {
+  "company_key": "fis global",
+  "alias": "FIS Global",
+  "normalized_alias": "fis global",
+  "source": "portal"
+ },
+ {
+  "company_key": "fiserv",
+  "alias": "Fiserv",
+  "normalized_alias": "fiserv",
+  "source": "portal"
+ },
+ {
+  "company_key": "fisher & paykel healthcare",
+  "alias": "Fisher & Paykel Healthcare",
+  "normalized_alias": "fisher & paykel healthcare",
+  "source": "portal"
+ },
+ {
+  "company_key": "flam",
+  "alias": "FLAM",
+  "normalized_alias": "flam",
+  "source": "portal"
+ },
+ {
+  "company_key": "fleet studio",
+  "alias": "Fleet Studio Technologies Pvt Ltd",
+  "normalized_alias": "fleet studio",
+  "source": "portal"
+ },
+ {
+  "company_key": "flipkart",
+  "alias": "Flipkart",
+  "normalized_alias": "flipkart",
+  "source": "portal"
+ },
+ {
+  "company_key": "flowserve",
+  "alias": "Flowserve",
+  "normalized_alias": "flowserve",
+  "source": "portal"
+ },
+ {
+  "company_key": "ford",
+  "alias": "Ford",
+  "normalized_alias": "ford",
+  "source": "portal"
+ },
+ {
+  "company_key": "ford motors",
+  "alias": "FORD MOTORS PVT LTD",
+  "normalized_alias": "ford motors",
+  "source": "portal"
+ },
+ {
+  "company_key": "forma",
+  "alias": "FORMA INDIA",
+  "normalized_alias": "forma",
+  "source": "portal"
+ },
+ {
+  "company_key": "foxconn yuzhan",
+  "alias": "Foxconn Yuzhan Technology",
+  "normalized_alias": "foxconn yuzhan",
+  "source": "portal"
+ },
+ {
+  "company_key": "fractal analytics",
+  "alias": "Fractal Analytics",
+  "normalized_alias": "fractal analytics",
+  "source": "portal"
+ },
+ {
+  "company_key": "freshworks",
+  "alias": "FRESHWORKS",
+  "normalized_alias": "freshworks",
+  "source": "portal"
+ },
+ {
+  "company_key": "full creative",
+  "alias": "Full Creative",
+  "normalized_alias": "full creative",
+  "source": "portal"
+ },
+ {
+  "company_key": "gala",
+  "alias": "GALA INDIA GROUP",
+  "normalized_alias": "gala",
+  "source": "portal"
+ },
+ {
+  "company_key": "gallagher security",
+  "alias": "Gallagher Security Pvt Ltd",
+  "normalized_alias": "gallagher security",
+  "source": "portal"
+ },
+ {
+  "company_key": "ganit",
+  "alias": "Ganit INC",
+  "normalized_alias": "ganit",
+  "source": "portal"
+ },
+ {
+  "company_key": "gartner",
+  "alias": "Gartner India",
+  "normalized_alias": "gartner",
+  "source": "portal"
+ },
+ {
+  "company_key": "gavs",
+  "alias": "GAVS Technologies Pvt. Ltd",
+  "normalized_alias": "gavs",
+  "source": "portal"
+ },
+ {
+  "company_key": "ge digital",
+  "alias": "GE Digital",
+  "normalized_alias": "ge digital",
+  "source": "portal"
+ },
+ {
+  "company_key": "ge healthcare",
+  "alias": "GE Healthcare",
+  "normalized_alias": "ge healthcare",
+  "source": "portal"
+ },
+ {
+  "company_key": "ge vernova",
+  "alias": "GE Vernova",
+  "normalized_alias": "ge vernova",
+  "source": "portal"
+ },
+ {
+  "company_key": "gen digital",
+  "alias": "Gen Digital",
+  "normalized_alias": "gen digital",
+  "source": "portal"
+ },
+ {
+  "company_key": "genpact",
+  "alias": "Genpact",
+  "normalized_alias": "genpact",
+  "source": "portal"
+ },
+ {
+  "company_key": "genpact service now",
+  "alias": "Genpact (Service Now)",
+  "normalized_alias": "genpact service now",
+  "source": "portal"
+ },
+ {
+  "company_key": "gensol",
+  "alias": "Gensol Group",
+  "normalized_alias": "gensol",
+  "source": "portal"
+ },
+ {
+  "company_key": "genspark",
+  "alias": "GENSPARK",
+  "normalized_alias": "genspark",
+  "source": "portal"
+ },
+ {
+  "company_key": "genworx ai",
+  "alias": "Genworx.Ai Technology Solutions Private Limited",
+  "normalized_alias": "genworx ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "geta ai labs",
+  "alias": "Geta.ai Labs Pvt Ltd",
+  "normalized_alias": "geta ai labs",
+  "source": "portal"
+ },
+ {
+  "company_key": "gigamon",
+  "alias": "Gigamon Solutions",
+  "normalized_alias": "gigamon",
+  "source": "portal"
+ },
+ {
+  "company_key": "global logic",
+  "alias": "Global Logic",
+  "normalized_alias": "global logic",
+  "source": "portal"
+ },
+ {
+  "company_key": "glorious insight",
+  "alias": "Glorious Insight",
+  "normalized_alias": "glorious insight",
+  "source": "portal"
+ },
+ {
+  "company_key": "glowlogics",
+  "alias": "GlowLogics",
+  "normalized_alias": "glowlogics",
+  "source": "portal"
+ },
+ {
+  "company_key": "go marble ai",
+  "alias": "Go Marble AI",
+  "normalized_alias": "go marble ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "godrej & boyce",
+  "alias": "Godrej & Boyce",
+  "normalized_alias": "godrej & boyce",
+  "source": "portal"
+ },
+ {
+  "company_key": "goodix",
+  "alias": "GOODIX INDIA",
+  "normalized_alias": "goodix",
+  "source": "portal"
+ },
+ {
+  "company_key": "google",
+  "alias": "Google",
+  "normalized_alias": "google",
+  "source": "portal"
+ },
+ {
+  "company_key": "gpi",
+  "alias": "Gpi India",
+  "normalized_alias": "gpi",
+  "source": "portal"
+ },
+ {
+  "company_key": "greaves electric mobility",
+  "alias": "Greaves Electric Mobility Private Limited",
+  "normalized_alias": "greaves electric mobility",
+  "source": "portal"
+ },
+ {
+  "company_key": "greyb research",
+  "alias": "GreyB Research Pvt Ltd",
+  "normalized_alias": "greyb research",
+  "source": "portal"
+ },
+ {
+  "company_key": "grindwell norton saint gobain",
+  "alias": "Grindwell Norton (Saint Gobain)",
+  "normalized_alias": "grindwell norton saint gobain",
+  "source": "portal"
+ },
+ {
+  "company_key": "guidehouse",
+  "alias": "Guidehouse",
+  "normalized_alias": "guidehouse",
+  "source": "portal"
+ },
+ {
+  "company_key": "guidewire software",
+  "alias": "Guidewire Software",
+  "normalized_alias": "guidewire software",
+  "source": "portal"
+ },
+ {
+  "company_key": "gulf asia engineering and projects",
+  "alias": "GULF ASIA ENGINEERING AND PROJECTS PRIVATE LIMITED",
+  "normalized_alias": "gulf asia engineering and projects",
+  "source": "portal"
+ },
+ {
+  "company_key": "gulf contracting",
+  "alias": "Gulf Contracting Company",
+  "normalized_alias": "gulf contracting",
+  "source": "portal"
+ },
+ {
+  "company_key": "hansa",
+  "alias": "HANSA SOLUTIONS",
+  "normalized_alias": "hansa",
+  "source": "portal"
+ },
+ {
+  "company_key": "happy fox",
+  "alias": "Happy fox",
+  "normalized_alias": "happy fox",
+  "source": "portal"
+ },
+ {
+  "company_key": "harman",
+  "alias": "Harman",
+  "normalized_alias": "harman",
+  "source": "portal"
+ },
+ {
+  "company_key": "havells",
+  "alias": "Havells India ltd",
+  "normalized_alias": "havells",
+  "source": "portal"
+ },
+ {
+  "company_key": "hcl",
+  "alias": "HCL Technologies",
+  "normalized_alias": "hcl",
+  "source": "portal"
+ },
+ {
+  "company_key": "hcl",
+  "alias": "HCLTech",
+  "normalized_alias": "hcltech",
+  "source": "canonical"
+ },
+ {
+  "company_key": "hero",
+  "alias": "Hero Group",
+  "normalized_alias": "hero",
+  "source": "portal"
+ },
+ {
+  "company_key": "hero fincorp",
+  "alias": "Hero FinCorp",
+  "normalized_alias": "hero fincorp",
+  "source": "portal"
+ },
+ {
+  "company_key": "heromotors",
+  "alias": "HeroMotors",
+  "normalized_alias": "heromotors",
+  "source": "portal"
+ },
+ {
+  "company_key": "hevo data",
+  "alias": "Hevo Data",
+  "normalized_alias": "hevo data",
+  "source": "portal"
+ },
+ {
+  "company_key": "hewlett packard enterprise hpe",
+  "alias": "Hewlett Packard Enterprise",
+  "normalized_alias": "hewlett packard enterprise",
+  "source": "manual"
+ },
+ {
+  "company_key": "hewlett packard enterprise hpe",
+  "alias": "Hewlett Packard Enterprise India Pvt Ltd (HPE)",
+  "normalized_alias": "hewlett packard enterprise hpe",
+  "source": "portal"
+ },
+ {
+  "company_key": "hexaware",
+  "alias": "Hexaware Technologies Limited",
+  "normalized_alias": "hexaware",
+  "source": "portal"
+ },
+ {
+  "company_key": "high radius",
+  "alias": "High Radius Technologies",
+  "normalized_alias": "high radius",
+  "source": "portal"
+ },
+ {
+  "company_key": "hike",
+  "alias": "Hike",
+  "normalized_alias": "hike",
+  "source": "portal"
+ },
+ {
+  "company_key": "hindustan unilever",
+  "alias": "Hindustan Unilever Limited",
+  "normalized_alias": "hindustan unilever",
+  "source": "portal"
+ },
+ {
+  "company_key": "hitachi energy",
+  "alias": "Hitachi Energy",
+  "normalized_alias": "hitachi energy",
+  "source": "portal"
+ },
+ {
+  "company_key": "honda cars",
+  "alias": "Honda Cars India Ltd.",
+  "normalized_alias": "honda cars",
+  "source": "portal"
+ },
+ {
+  "company_key": "honda r&d",
+  "alias": "Honda R&D",
+  "normalized_alias": "honda r&d",
+  "source": "portal"
+ },
+ {
+  "company_key": "honeywell",
+  "alias": "Honeywell",
+  "normalized_alias": "honeywell",
+  "source": "portal"
+ },
+ {
+  "company_key": "honeywell core",
+  "alias": "HONEYWELL (CORE)",
+  "normalized_alias": "honeywell core",
+  "source": "portal"
+ },
+ {
+  "company_key": "honeywell phase ii",
+  "alias": "HONEYWELL Phase II",
+  "normalized_alias": "honeywell phase ii",
+  "source": "portal"
+ },
+ {
+  "company_key": "hp",
+  "alias": "HP Inc",
+  "normalized_alias": "hp",
+  "source": "portal"
+ },
+ {
+  "company_key": "hewlett packard enterprise hpe",
+  "alias": "HPE",
+  "normalized_alias": "hpe",
+  "source": "canonical"
+ },
+ {
+  "company_key": "hsbc",
+  "alias": "HSBC",
+  "normalized_alias": "hsbc",
+  "source": "portal"
+ },
+ {
+  "company_key": "hyosung t&d",
+  "alias": "Hyosung T&D",
+  "normalized_alias": "hyosung t&d",
+  "source": "portal"
+ },
+ {
+  "company_key": "hyperverge",
+  "alias": "Hyperverge",
+  "normalized_alias": "hyperverge",
+  "source": "portal"
+ },
+ {
+  "company_key": "hyundai autoever",
+  "alias": "HYUNDAI AUTOEVER",
+  "normalized_alias": "hyundai autoever",
+  "source": "portal"
+ },
+ {
+  "company_key": "hyundai r&d",
+  "alias": "Hyundai R&D.",
+  "normalized_alias": "hyundai r&d",
+  "source": "portal"
+ },
+ {
+  "company_key": "ibm",
+  "alias": "IBM",
+  "normalized_alias": "ibm",
+  "source": "portal"
+ },
+ {
+  "company_key": "icici home finance",
+  "alias": "ICICI Home Finance",
+  "normalized_alias": "icici home finance",
+  "source": "portal"
+ },
+ {
+  "company_key": "icon resources",
+  "alias": "Icon Resources",
+  "normalized_alias": "icon resources",
+  "source": "portal"
+ },
+ {
+  "company_key": "idfc first bank",
+  "alias": "IDFC",
+  "normalized_alias": "idfc",
+  "source": "manual"
+ },
+ {
+  "company_key": "idfc first bank",
+  "alias": "IDFC First Bank",
+  "normalized_alias": "idfc first bank",
+  "source": "portal"
+ },
+ {
+  "company_key": "ifb industries",
+  "alias": "IFB Industries",
+  "normalized_alias": "ifb industries",
+  "source": "portal"
+ },
+ {
+  "company_key": "illumine industries",
+  "alias": "Illumine Industries",
+  "normalized_alias": "illumine industries",
+  "source": "portal"
+ },
+ {
+  "company_key": "impelsys",
+  "alias": "Impelsys India Pvt Ltd",
+  "normalized_alias": "impelsys",
+  "source": "portal"
+ },
+ {
+  "company_key": "incedo",
+  "alias": "incedo",
+  "normalized_alias": "incedo",
+  "source": "portal"
+ },
+ {
+  "company_key": "increff",
+  "alias": "Increff",
+  "normalized_alias": "increff",
+  "source": "portal"
+ },
+ {
+  "company_key": "indegene",
+  "alias": "Indegene",
+  "normalized_alias": "indegene",
+  "source": "portal"
+ },
+ {
+  "company_key": "indexnine",
+  "alias": "IndexNine",
+  "normalized_alias": "indexnine",
+  "source": "portal"
+ },
+ {
+  "company_key": "indo mim",
+  "alias": "Indo-MIM Pvt Ltd",
+  "normalized_alias": "indo mim",
+  "source": "portal"
+ },
+ {
+  "company_key": "infineon",
+  "alias": "Infineon Technologies",
+  "normalized_alias": "infineon",
+  "source": "portal"
+ },
+ {
+  "company_key": "informatica",
+  "alias": "Informatica",
+  "normalized_alias": "informatica",
+  "source": "portal"
+ },
+ {
+  "company_key": "infosys",
+  "alias": "Infosys",
+  "normalized_alias": "infosys",
+  "source": "portal"
+ },
+ {
+  "company_key": "infra market",
+  "alias": "Infra Market",
+  "normalized_alias": "infra market",
+  "source": "portal"
+ },
+ {
+  "company_key": "innowell engineering",
+  "alias": "Innowell Engineering",
+  "normalized_alias": "innowell engineering",
+  "source": "portal"
+ },
+ {
+  "company_key": "inry",
+  "alias": "INRY",
+  "normalized_alias": "inry",
+  "source": "portal"
+ },
+ {
+  "company_key": "intel",
+  "alias": "Intel",
+  "normalized_alias": "intel",
+  "source": "portal"
+ },
+ {
+  "company_key": "intellect design arena",
+  "alias": "Intellect Design Arena",
+  "normalized_alias": "intellect design arena",
+  "source": "portal"
+ },
+ {
+  "company_key": "intellectpartners consulting llp",
+  "alias": "IntellectPartners Consulting LLP",
+  "normalized_alias": "intellectpartners consulting llp",
+  "source": "portal"
+ },
+ {
+  "company_key": "intellipaat software",
+  "alias": "Intellipaat Software Solutions Pvt Ltd",
+  "normalized_alias": "intellipaat software",
+  "source": "portal"
+ },
+ {
+  "company_key": "interactgen",
+  "alias": "InteractGEN",
+  "normalized_alias": "interactgen",
+  "source": "portal"
+ },
+ {
+  "company_key": "ibm",
+  "alias": "International Business Machines",
+  "normalized_alias": "international business machines",
+  "source": "manual"
+ },
+ {
+  "company_key": "internz learn",
+  "alias": "Internz Learn",
+  "normalized_alias": "internz learn",
+  "source": "portal"
+ },
+ {
+  "company_key": "intuitive cloud",
+  "alias": "Intuitive Cloud",
+  "normalized_alias": "intuitive cloud",
+  "source": "portal"
+ },
+ {
+  "company_key": "ion",
+  "alias": "Ion Group",
+  "normalized_alias": "ion",
+  "source": "portal"
+ },
+ {
+  "company_key": "irm energy",
+  "alias": "IRM ENERGY LIMITED",
+  "normalized_alias": "irm energy",
+  "source": "portal"
+ },
+ {
+  "company_key": "isieindia",
+  "alias": "ISIEINDIA",
+  "normalized_alias": "isieindia",
+  "source": "portal"
+ },
+ {
+  "company_key": "isuzu motors",
+  "alias": "Isuzu Motors India Private Limited",
+  "normalized_alias": "isuzu motors",
+  "source": "portal"
+ },
+ {
+  "company_key": "itc",
+  "alias": "ITC Limited",
+  "normalized_alias": "itc",
+  "source": "portal"
+ },
+ {
+  "company_key": "ivykids formerly known as yellow class",
+  "alias": "Ivykids (formerly known as Yellow Class)",
+  "normalized_alias": "ivykids formerly known as yellow class",
+  "source": "portal"
+ },
+ {
+  "company_key": "jpmorgan",
+  "alias": "J.P. Morgan",
+  "normalized_alias": "j p morgan",
+  "source": "manual"
+ },
+ {
+  "company_key": "jatayu unmanned systems",
+  "alias": "Jatayu Unmanned Systems",
+  "normalized_alias": "jatayu unmanned systems",
+  "source": "portal"
+ },
+ {
+  "company_key": "jk fenner",
+  "alias": "Jk Fenner",
+  "normalized_alias": "jk fenner",
+  "source": "portal"
+ },
+ {
+  "company_key": "john deere",
+  "alias": "John Deere",
+  "normalized_alias": "john deere",
+  "source": "portal"
+ },
+ {
+  "company_key": "johnson & johnson",
+  "alias": "Johnson & Johnson",
+  "normalized_alias": "johnson & johnson",
+  "source": "portal"
+ },
+ {
+  "company_key": "jpmorgan",
+  "alias": "JPM",
+  "normalized_alias": "jpm",
+  "source": "manual"
+ },
+ {
+  "company_key": "jpmorgan",
+  "alias": "JP Morgan Chase & Co.",
+  "normalized_alias": "jpmorgan",
+  "source": "portal"
+ },
+ {
+  "company_key": "jsw",
+  "alias": "JSW Group",
+  "normalized_alias": "jsw",
+  "source": "portal"
+ },
+ {
+  "company_key": "juego studio",
+  "alias": "Juego Studio Private Limited",
+  "normalized_alias": "juego studio",
+  "source": "portal"
+ },
+ {
+  "company_key": "junglee games",
+  "alias": "JUNGLEE GAMES",
+  "normalized_alias": "junglee games",
+  "source": "portal"
+ },
+ {
+  "company_key": "jupiter meta",
+  "alias": "Jupiter Meta",
+  "normalized_alias": "jupiter meta",
+  "source": "portal"
+ },
+ {
+  "company_key": "juspay",
+  "alias": "JUSPAY",
+  "normalized_alias": "juspay",
+  "source": "portal"
+ },
+ {
+  "company_key": "k s venkatraman &",
+  "alias": "K.S. Venkatraman & Co. Pvt. Ltd",
+  "normalized_alias": "k s venkatraman &",
+  "source": "portal"
+ },
+ {
+  "company_key": "k&a engineering consulting p c",
+  "alias": "K&A Engineering Consulting P.C.",
+  "normalized_alias": "k&a engineering consulting p c",
+  "source": "portal"
+ },
+ {
+  "company_key": "kaleris",
+  "alias": "Kaleris",
+  "normalized_alias": "kaleris",
+  "source": "portal"
+ },
+ {
+  "company_key": "kalvium",
+  "alias": "Kalvium",
+  "normalized_alias": "kalvium",
+  "source": "portal"
+ },
+ {
+  "company_key": "kazam ev tech",
+  "alias": "Kazam EV Tech Pvt",
+  "normalized_alias": "kazam ev tech",
+  "source": "portal"
+ },
+ {
+  "company_key": "keio bus",
+  "alias": "KEIO BUS",
+  "normalized_alias": "keio bus",
+  "source": "portal"
+ },
+ {
+  "company_key": "keka",
+  "alias": "Keka",
+  "normalized_alias": "keka",
+  "source": "portal"
+ },
+ {
+  "company_key": "kesseboehmer",
+  "alias": "Kesseboehmer",
+  "normalized_alias": "kesseboehmer",
+  "source": "portal"
+ },
+ {
+  "company_key": "keyence",
+  "alias": "Keyence India Pvt Ltd",
+  "normalized_alias": "keyence",
+  "source": "portal"
+ },
+ {
+  "company_key": "keysight",
+  "alias": "Keysight",
+  "normalized_alias": "keysight",
+  "source": "portal"
+ },
+ {
+  "company_key": "khimji ramdas llc",
+  "alias": "Khimji Ramdas LLC",
+  "normalized_alias": "khimji ramdas llc",
+  "source": "portal"
+ },
+ {
+  "company_key": "kickdrum",
+  "alias": "Kickdrum",
+  "normalized_alias": "kickdrum",
+  "source": "portal"
+ },
+ {
+  "company_key": "kinaxis",
+  "alias": "Kinaxis",
+  "normalized_alias": "kinaxis",
+  "source": "portal"
+ },
+ {
+  "company_key": "kpit",
+  "alias": "KPIT Technologies",
+  "normalized_alias": "kpit",
+  "source": "portal"
+ },
+ {
+  "company_key": "kpmg",
+  "alias": "KPMG India",
+  "normalized_alias": "kpmg",
+  "source": "portal"
+ },
+ {
+  "company_key": "kreditbee",
+  "alias": "KREDITBEE",
+  "normalized_alias": "kreditbee",
+  "source": "portal"
+ },
+ {
+  "company_key": "kuddle",
+  "alias": "Kuddle",
+  "normalized_alias": "kuddle",
+  "source": "portal"
+ },
+ {
+  "company_key": "kynhood",
+  "alias": "Kynhood Technologies Pvt. Ltd.",
+  "normalized_alias": "kynhood",
+  "source": "portal"
+ },
+ {
+  "company_key": "l&t",
+  "alias": "L&T Technology Services.",
+  "normalized_alias": "l&t",
+  "source": "portal"
+ },
+ {
+  "company_key": "latentview analytics",
+  "alias": "LatentView Analytics",
+  "normalized_alias": "latentview analytics",
+  "source": "portal"
+ },
+ {
+  "company_key": "laulagun bearings",
+  "alias": "Laulagun Bearings India Private Limited",
+  "normalized_alias": "laulagun bearings",
+  "source": "portal"
+ },
+ {
+  "company_key": "lava international",
+  "alias": "Lava International",
+  "normalized_alias": "lava international",
+  "source": "portal"
+ },
+ {
+  "company_key": "leadsquared",
+  "alias": "Leadsquared",
+  "normalized_alias": "leadsquared",
+  "source": "portal"
+ },
+ {
+  "company_key": "leap finance outleap",
+  "alias": "Leap Finance (Outleap Technologies Pvt ltd)",
+  "normalized_alias": "leap finance outleap",
+  "source": "portal"
+ },
+ {
+  "company_key": "linde",
+  "alias": "Linde India Limited",
+  "normalized_alias": "linde",
+  "source": "portal"
+ },
+ {
+  "company_key": "livestockify",
+  "alias": "LIVESTOCKIFY",
+  "normalized_alias": "livestockify",
+  "source": "portal"
+ },
+ {
+  "company_key": "lmteq",
+  "alias": "LMTEQ",
+  "normalized_alias": "lmteq",
+  "source": "portal"
+ },
+ {
+  "company_key": "locobuzz",
+  "alias": "LOCOBUZZ Solutions Pvt Ltd",
+  "normalized_alias": "locobuzz",
+  "source": "portal"
+ },
+ {
+  "company_key": "lti mindtree",
+  "alias": "LTI MINDTREE",
+  "normalized_alias": "lti mindtree",
+  "source": "portal"
+ },
+ {
+  "company_key": "lumenci",
+  "alias": "Lumenci",
+  "normalized_alias": "lumenci",
+  "source": "portal"
+ },
+ {
+  "company_key": "maatrum",
+  "alias": "Maatrum Technologies",
+  "normalized_alias": "maatrum",
+  "source": "portal"
+ },
+ {
+  "company_key": "mad street den",
+  "alias": "Mad Street Den",
+  "normalized_alias": "mad street den",
+  "source": "portal"
+ },
+ {
+  "company_key": "magna automotive",
+  "alias": "Magna Automotive India",
+  "normalized_alias": "magna automotive",
+  "source": "portal"
+ },
+ {
+  "company_key": "mahindra & mahindra",
+  "alias": "Mahindra & Mahindra",
+  "normalized_alias": "mahindra & mahindra",
+  "source": "portal"
+ },
+ {
+  "company_key": "maq software",
+  "alias": "Maq Software",
+  "normalized_alias": "maq software",
+  "source": "portal"
+ },
+ {
+  "company_key": "markets and markets",
+  "alias": "Markets and Markets",
+  "normalized_alias": "markets and markets",
+  "source": "portal"
+ },
+ {
+  "company_key": "marut air system",
+  "alias": "Marut Air System",
+  "normalized_alias": "marut air system",
+  "source": "portal"
+ },
+ {
+  "company_key": "maruti suzuki",
+  "alias": "Maruti Suzuki",
+  "normalized_alias": "maruti suzuki",
+  "source": "portal"
+ },
+ {
+  "company_key": "marwadi university",
+  "alias": "MARWADI UNIVERSITY",
+  "normalized_alias": "marwadi university",
+  "source": "portal"
+ },
+ {
+  "company_key": "mastec infotrellis",
+  "alias": "MASTEC INFOTRELLIS",
+  "normalized_alias": "mastec infotrellis",
+  "source": "portal"
+ },
+ {
+  "company_key": "mathco",
+  "alias": "Mathco",
+  "normalized_alias": "mathco",
+  "source": "portal"
+ },
+ {
+  "company_key": "mavenberg innovations",
+  "alias": "Mavenberg Innovations",
+  "normalized_alias": "mavenberg innovations",
+  "source": "portal"
+ },
+ {
+  "company_key": "maximl labs",
+  "alias": "Maximl Labs",
+  "normalized_alias": "maximl labs",
+  "source": "portal"
+ },
+ {
+  "company_key": "medtronic",
+  "alias": "Medtronic",
+  "normalized_alias": "medtronic",
+  "source": "portal"
+ },
+ {
+  "company_key": "megha engineering & infrastructures",
+  "alias": "Megha Engineering & Infrastructures LTd",
+  "normalized_alias": "megha engineering & infrastructures",
+  "source": "portal"
+ },
+ {
+  "company_key": "merilytics",
+  "alias": "Merilytics",
+  "normalized_alias": "merilytics",
+  "source": "portal"
+ },
+ {
+  "company_key": "meritto",
+  "alias": "Meritto",
+  "normalized_alias": "meritto",
+  "source": "portal"
+ },
+ {
+  "company_key": "microchip",
+  "alias": "Microchip Technology",
+  "normalized_alias": "microchip",
+  "source": "portal"
+ },
+ {
+  "company_key": "microland",
+  "alias": "Microland Limited",
+  "normalized_alias": "microland",
+  "source": "portal"
+ },
+ {
+  "company_key": "micron",
+  "alias": "Micron Technology",
+  "normalized_alias": "micron",
+  "source": "portal"
+ },
+ {
+  "company_key": "microsoft",
+  "alias": "Microsoft",
+  "normalized_alias": "microsoft",
+  "source": "portal"
+ },
+ {
+  "company_key": "miebach",
+  "alias": "Miebach",
+  "normalized_alias": "miebach",
+  "source": "portal"
+ },
+ {
+  "company_key": "mindgate",
+  "alias": "Mindgate",
+  "normalized_alias": "mindgate",
+  "source": "portal"
+ },
+ {
+  "company_key": "mindsprint",
+  "alias": "MINDSPRINT",
+  "normalized_alias": "mindsprint",
+  "source": "portal"
+ },
+ {
+  "company_key": "minfy",
+  "alias": "Minfy Technologies",
+  "normalized_alias": "minfy",
+  "source": "portal"
+ },
+ {
+  "company_key": "mintair",
+  "alias": "Mintair Corp",
+  "normalized_alias": "mintair",
+  "source": "portal"
+ },
+ {
+  "company_key": "miq digital",
+  "alias": "MiQ Digital India Pvt Ltd",
+  "normalized_alias": "miq digital",
+  "source": "portal"
+ },
+ {
+  "company_key": "mirafra",
+  "alias": "Mirafra Technologies",
+  "normalized_alias": "mirafra",
+  "source": "portal"
+ },
+ {
+  "company_key": "misumi",
+  "alias": "Misumi",
+  "normalized_alias": "misumi",
+  "source": "portal"
+ },
+ {
+  "company_key": "mitsogo",
+  "alias": "Mitsogo",
+  "normalized_alias": "mitsogo",
+  "source": "portal"
+ },
+ {
+  "company_key": "moller maersk",
+  "alias": "Moller Maersk",
+  "normalized_alias": "moller maersk",
+  "source": "portal"
+ },
+ {
+  "company_key": "morgan stanley",
+  "alias": "Morgan Stanley",
+  "normalized_alias": "morgan stanley",
+  "source": "portal"
+ },
+ {
+  "company_key": "morphle labs",
+  "alias": "Morphle Labs",
+  "normalized_alias": "morphle labs",
+  "source": "portal"
+ },
+ {
+  "company_key": "movate",
+  "alias": "Movate",
+  "normalized_alias": "movate",
+  "source": "portal"
+ },
+ {
+  "company_key": "moveinsync",
+  "alias": "Moveinsync",
+  "normalized_alias": "moveinsync",
+  "source": "portal"
+ },
+ {
+  "company_key": "movidu",
+  "alias": "Movidu Technologies",
+  "normalized_alias": "movidu",
+  "source": "portal"
+ },
+ {
+  "company_key": "mphasis",
+  "alias": "Mphasis",
+  "normalized_alias": "mphasis",
+  "source": "portal"
+ },
+ {
+  "company_key": "msci",
+  "alias": "MSCI",
+  "normalized_alias": "msci",
+  "source": "portal"
+ },
+ {
+  "company_key": "mu sigma",
+  "alias": "Mu Sigma",
+  "normalized_alias": "mu sigma",
+  "source": "portal"
+ },
+ {
+  "company_key": "mufg global",
+  "alias": "MUFG Global Services",
+  "normalized_alias": "mufg global",
+  "source": "portal"
+ },
+ {
+  "company_key": "my digital",
+  "alias": "My Digital",
+  "normalized_alias": "my digital",
+  "source": "portal"
+ },
+ {
+  "company_key": "my equation",
+  "alias": "My Equation",
+  "normalized_alias": "my equation",
+  "source": "portal"
+ },
+ {
+  "company_key": "mycaptain",
+  "alias": "MyCaptain",
+  "normalized_alias": "mycaptain",
+  "source": "portal"
+ },
+ {
+  "company_key": "myk laticrete",
+  "alias": "MYK Laticrete India Pvt Ltd",
+  "normalized_alias": "myk laticrete",
+  "source": "portal"
+ },
+ {
+  "company_key": "myways ai",
+  "alias": "MyWays.ai",
+  "normalized_alias": "myways ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "natwest",
+  "alias": "Natwest Group",
+  "normalized_alias": "natwest",
+  "source": "portal"
+ },
+ {
+  "company_key": "navin s",
+  "alias": "Navin`s",
+  "normalized_alias": "navin s",
+  "source": "portal"
+ },
+ {
+  "company_key": "ncc",
+  "alias": "NCC Limited",
+  "normalized_alias": "ncc",
+  "source": "portal"
+ },
+ {
+  "company_key": "neeyamo",
+  "alias": "NEEYAMO",
+  "normalized_alias": "neeyamo",
+  "source": "portal"
+ },
+ {
+  "company_key": "netsmartz infotech",
+  "alias": "NETSMARTZ INFOTECH",
+  "normalized_alias": "netsmartz infotech",
+  "source": "portal"
+ },
+ {
+  "company_key": "netweb",
+  "alias": "Netweb Technologies",
+  "normalized_alias": "netweb",
+  "source": "portal"
+ },
+ {
+  "company_key": "new street tech",
+  "alias": "New Street Tech",
+  "normalized_alias": "new street tech",
+  "source": "portal"
+ },
+ {
+  "company_key": "nielseniq",
+  "alias": "Nielseniq",
+  "normalized_alias": "nielseniq",
+  "source": "portal"
+ },
+ {
+  "company_key": "nilkamal",
+  "alias": "NILKAMAL",
+  "normalized_alias": "nilkamal",
+  "source": "portal"
+ },
+ {
+  "company_key": "ninestars",
+  "alias": "Ninestars",
+  "normalized_alias": "ninestars",
+  "source": "portal"
+ },
+ {
+  "company_key": "nmtronics",
+  "alias": "NMTronics",
+  "normalized_alias": "nmtronics",
+  "source": "portal"
+ },
+ {
+  "company_key": "nokia",
+  "alias": "Nokia",
+  "normalized_alias": "nokia",
+  "source": "portal"
+ },
+ {
+  "company_key": "novartis healthcare",
+  "alias": "Novartis Healthcare Pvt. Ltd.",
+  "normalized_alias": "novartis healthcare",
+  "source": "portal"
+ },
+ {
+  "company_key": "novus hi tech robotic systemz",
+  "alias": "Novus Hi-Tech Robotic Systemz Pvt Ltd",
+  "normalized_alias": "novus hi tech robotic systemz",
+  "source": "portal"
+ },
+ {
+  "company_key": "nowpurchase",
+  "alias": "NowPurchase",
+  "normalized_alias": "nowpurchase",
+  "source": "portal"
+ },
+ {
+  "company_key": "nurix ai",
+  "alias": "Nurix AI",
+  "normalized_alias": "nurix ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "nuvoco vistas",
+  "alias": "Nuvoco Vistas corporation",
+  "normalized_alias": "nuvoco vistas",
+  "source": "portal"
+ },
+ {
+  "company_key": "nyalazone",
+  "alias": "Nyalazone Solutions Private Limited",
+  "normalized_alias": "nyalazone",
+  "source": "portal"
+ },
+ {
+  "company_key": "oracle financial software",
+  "alias": "OFSS",
+  "normalized_alias": "ofss",
+  "source": "canonical"
+ },
+ {
+  "company_key": "onebanc",
+  "alias": "OneBanc",
+  "normalized_alias": "onebanc",
+  "source": "portal"
+ },
+ {
+  "company_key": "onefin",
+  "alias": "Onefin",
+  "normalized_alias": "onefin",
+  "source": "portal"
+ },
+ {
+  "company_key": "onepaper research analysts",
+  "alias": "OnePaper Research Analysts Private Limited",
+  "normalized_alias": "onepaper research analysts",
+  "source": "portal"
+ },
+ {
+  "company_key": "onward",
+  "alias": "Onward Technologies Ltd",
+  "normalized_alias": "onward",
+  "source": "portal"
+ },
+ {
+  "company_key": "openinapp",
+  "alias": "OpeninApp",
+  "normalized_alias": "openinapp",
+  "source": "portal"
+ },
+ {
+  "company_key": "opentext",
+  "alias": "OpenText",
+  "normalized_alias": "opentext",
+  "source": "portal"
+ },
+ {
+  "company_key": "optimeyes ai",
+  "alias": "OptimEyes. AI",
+  "normalized_alias": "optimeyes ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "optum",
+  "alias": "OPTUM",
+  "normalized_alias": "optum",
+  "source": "portal"
+ },
+ {
+  "company_key": "oracle",
+  "alias": "Oracle",
+  "normalized_alias": "oracle",
+  "source": "portal"
+ },
+ {
+  "company_key": "oracle financial software",
+  "alias": "Oracle Financial Software Services Ltd.",
+  "normalized_alias": "oracle financial software",
+  "source": "portal"
+ },
+ {
+  "company_key": "orient electric",
+  "alias": "Orient Electric",
+  "normalized_alias": "orient electric",
+  "source": "portal"
+ },
+ {
+  "company_key": "origin medical",
+  "alias": "Origin Medical",
+  "normalized_alias": "origin medical",
+  "source": "portal"
+ },
+ {
+  "company_key": "orion governance",
+  "alias": "Orion Governance",
+  "normalized_alias": "orion governance",
+  "source": "portal"
+ },
+ {
+  "company_key": "osfin",
+  "alias": "Osfin",
+  "normalized_alias": "osfin",
+  "source": "portal"
+ },
+ {
+  "company_key": "pando",
+  "alias": "pando",
+  "normalized_alias": "pando",
+  "source": "portal"
+ },
+ {
+  "company_key": "pandocorp",
+  "alias": "PandoCorp",
+  "normalized_alias": "pandocorp",
+  "source": "portal"
+ },
+ {
+  "company_key": "parul university",
+  "alias": "Parul University",
+  "normalized_alias": "parul university",
+  "source": "portal"
+ },
+ {
+  "company_key": "paypal",
+  "alias": "PayPal",
+  "normalized_alias": "paypal",
+  "source": "portal"
+ },
+ {
+  "company_key": "pcbl tn",
+  "alias": "PCBL",
+  "normalized_alias": "pcbl",
+  "source": "canonical"
+ },
+ {
+  "company_key": "pcbl tn",
+  "alias": "PCBL (TN) Limited",
+  "normalized_alias": "pcbl tn",
+  "source": "portal"
+ },
+ {
+  "company_key": "pd service",
+  "alias": "PD TECHNOLOGY SERVICE",
+  "normalized_alias": "pd service",
+  "source": "portal"
+ },
+ {
+  "company_key": "peerisland",
+  "alias": "PeerIsland",
+  "normalized_alias": "peerisland",
+  "source": "portal"
+ },
+ {
+  "company_key": "peninsular research operation",
+  "alias": "Peninsular Research Operation",
+  "normalized_alias": "peninsular research operation",
+  "source": "portal"
+ },
+ {
+  "company_key": "peoplehum",
+  "alias": "Peoplehum",
+  "normalized_alias": "peoplehum",
+  "source": "portal"
+ },
+ {
+  "company_key": "pepperfry",
+  "alias": "Pepperfry",
+  "normalized_alias": "pepperfry",
+  "source": "portal"
+ },
+ {
+  "company_key": "pharmaace",
+  "alias": "PharmaAce",
+  "normalized_alias": "pharmaace",
+  "source": "portal"
+ },
+ {
+  "company_key": "philips",
+  "alias": "Philips",
+  "normalized_alias": "philips",
+  "source": "portal"
+ },
+ {
+  "company_key": "pibit ai",
+  "alias": "Pibit.ai",
+  "normalized_alias": "pibit ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "pickyourtrail",
+  "alias": "Pickyourtrail",
+  "normalized_alias": "pickyourtrail",
+  "source": "portal"
+ },
+ {
+  "company_key": "pine labs",
+  "alias": "Pine Labs",
+  "normalized_alias": "pine labs",
+  "source": "portal"
+ },
+ {
+  "company_key": "pingsafe",
+  "alias": "PingSafe",
+  "normalized_alias": "pingsafe",
+  "source": "portal"
+ },
+ {
+  "company_key": "planetspark",
+  "alias": "PLANETSPARK",
+  "normalized_alias": "planetspark",
+  "source": "portal"
+ },
+ {
+  "company_key": "plateup",
+  "alias": "Plateup",
+  "normalized_alias": "plateup",
+  "source": "portal"
+ },
+ {
+  "company_key": "play simple games",
+  "alias": "Play Simple Games",
+  "normalized_alias": "play simple games",
+  "source": "portal"
+ },
+ {
+  "company_key": "plintron",
+  "alias": "Plintron",
+  "normalized_alias": "plintron",
+  "source": "portal"
+ },
+ {
+  "company_key": "polycab",
+  "alias": "Polycab India",
+  "normalized_alias": "polycab",
+  "source": "portal"
+ },
+ {
+  "company_key": "porter",
+  "alias": "Porter",
+  "normalized_alias": "porter",
+  "source": "portal"
+ },
+ {
+  "company_key": "poshmark",
+  "alias": "Poshmark",
+  "normalized_alias": "poshmark",
+  "source": "portal"
+ },
+ {
+  "company_key": "potpie ai",
+  "alias": "Potpie AI",
+  "normalized_alias": "potpie ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "precisely software & data",
+  "alias": "Precisely Software & Data India Private Limited",
+  "normalized_alias": "precisely software & data",
+  "source": "portal"
+ },
+ {
+  "company_key": "predigle",
+  "alias": "Predigle India",
+  "normalized_alias": "predigle",
+  "source": "portal"
+ },
+ {
+  "company_key": "preludesys",
+  "alias": "PreludeSys India Ltd",
+  "normalized_alias": "preludesys",
+  "source": "portal"
+ },
+ {
+  "company_key": "prism johnson",
+  "alias": "Prism Johnson Ltd.",
+  "normalized_alias": "prism johnson",
+  "source": "portal"
+ },
+ {
+  "company_key": "prithivi pratap buildcon",
+  "alias": "Prithivi Pratap Buildcon",
+  "normalized_alias": "prithivi pratap buildcon",
+  "source": "portal"
+ },
+ {
+  "company_key": "proactively",
+  "alias": "Proactively Inc.",
+  "normalized_alias": "proactively",
+  "source": "portal"
+ },
+ {
+  "company_key": "prodapt",
+  "alias": "Prodapt",
+  "normalized_alias": "prodapt",
+  "source": "portal"
+ },
+ {
+  "company_key": "prospira automotive products",
+  "alias": "Prospira India Automotive Products Pvt Ltd",
+  "normalized_alias": "prospira automotive products",
+  "source": "portal"
+ },
+ {
+  "company_key": "providence",
+  "alias": "Providence",
+  "normalized_alias": "providence",
+  "source": "portal"
+ },
+ {
+  "company_key": "pwc",
+  "alias": "PwC Acceleration Center",
+  "normalized_alias": "pwc",
+  "source": "portal"
+ },
+ {
+  "company_key": "qicap markets llp",
+  "alias": "QICAP Markets LLP",
+  "normalized_alias": "qicap markets llp",
+  "source": "portal"
+ },
+ {
+  "company_key": "quantiphi",
+  "alias": "Quantiphi",
+  "normalized_alias": "quantiphi",
+  "source": "portal"
+ },
+ {
+  "company_key": "quest global",
+  "alias": "Quest Global",
+  "normalized_alias": "quest global",
+  "source": "portal"
+ },
+ {
+  "company_key": "qugates",
+  "alias": "QuGates Technologies",
+  "normalized_alias": "qugates",
+  "source": "portal"
+ },
+ {
+  "company_key": "rajsriya automotive industries",
+  "alias": "Rajsriya Automotive Industries",
+  "normalized_alias": "rajsriya automotive industries",
+  "source": "portal"
+ },
+ {
+  "company_key": "rakuten enterprise",
+  "alias": "Rakuten India Enterprise Pvt Ltd",
+  "normalized_alias": "rakuten enterprise",
+  "source": "portal"
+ },
+ {
+  "company_key": "ramco systems",
+  "alias": "Ramco systems",
+  "normalized_alias": "ramco systems",
+  "source": "portal"
+ },
+ {
+  "company_key": "raptee energy",
+  "alias": "RAPTEE ENERGY PVT. LTD",
+  "normalized_alias": "raptee energy",
+  "source": "portal"
+ },
+ {
+  "company_key": "rapyuta robotics",
+  "alias": "Rapyuta Robotics",
+  "normalized_alias": "rapyuta robotics",
+  "source": "portal"
+ },
+ {
+  "company_key": "ratebotai",
+  "alias": "RateBotAi",
+  "normalized_alias": "ratebotai",
+  "source": "portal"
+ },
+ {
+  "company_key": "razorpay",
+  "alias": "Razorpay",
+  "normalized_alias": "razorpay",
+  "source": "portal"
+ },
+ {
+  "company_key": "rdc concrete",
+  "alias": "RDC Concrete (India) Pvt Ltd",
+  "normalized_alias": "rdc concrete",
+  "source": "portal"
+ },
+ {
+  "company_key": "red bus",
+  "alias": "Red bus",
+  "normalized_alias": "red bus",
+  "source": "portal"
+ },
+ {
+  "company_key": "relanto global",
+  "alias": "Relanto Global Pvt Ltd",
+  "normalized_alias": "relanto global",
+  "source": "portal"
+ },
+ {
+  "company_key": "reliance industries",
+  "alias": "Reliance Industries Limited",
+  "normalized_alias": "reliance industries",
+  "source": "portal"
+ },
+ {
+  "company_key": "renault nissan and business center",
+  "alias": "Renault Nissan Technology and Business Center India",
+  "normalized_alias": "renault nissan and business center",
+  "source": "portal"
+ },
+ {
+  "company_key": "renault nissan tech",
+  "alias": "Renault Nissan Tech",
+  "normalized_alias": "renault nissan tech",
+  "source": "portal"
+ },
+ {
+  "company_key": "resonous",
+  "alias": "Resonous Technologies Pvt. Ltd.",
+  "normalized_alias": "resonous",
+  "source": "portal"
+ },
+ {
+  "company_key": "ribbon communications",
+  "alias": "Ribbon Communications",
+  "normalized_alias": "ribbon communications",
+  "source": "portal"
+ },
+ {
+  "company_key": "richpanel",
+  "alias": "Richpanel",
+  "normalized_alias": "richpanel",
+  "source": "portal"
+ },
+ {
+  "company_key": "rinex",
+  "alias": "Rinex Technologies Pvt. Ltd",
+  "normalized_alias": "rinex",
+  "source": "portal"
+ },
+ {
+  "company_key": "rnf",
+  "alias": "RNF TECHNOLOGIES",
+  "normalized_alias": "rnf",
+  "source": "portal"
+ },
+ {
+  "company_key": "roche",
+  "alias": "Roche",
+  "normalized_alias": "roche",
+  "source": "portal"
+ },
+ {
+  "company_key": "rockman industries",
+  "alias": "Rockman Industries Ltd",
+  "normalized_alias": "rockman industries",
+  "source": "portal"
+ },
+ {
+  "company_key": "rolon seals",
+  "alias": "ROLON SEALS",
+  "normalized_alias": "rolon seals",
+  "source": "portal"
+ },
+ {
+  "company_key": "royal enfield",
+  "alias": "Royal Enfield",
+  "normalized_alias": "royal enfield",
+  "source": "portal"
+ },
+ {
+  "company_key": "rtcamp",
+  "alias": "rtCamp",
+  "normalized_alias": "rtcamp",
+  "source": "portal"
+ },
+ {
+  "company_key": "s&p global",
+  "alias": "S&P Global",
+  "normalized_alias": "s&p global",
+  "source": "portal"
+ },
+ {
+  "company_key": "sabre",
+  "alias": "Sabre",
+  "normalized_alias": "sabre",
+  "source": "portal"
+ },
+ {
+  "company_key": "sahaj software",
+  "alias": "Sahaj Software Solutions",
+  "normalized_alias": "sahaj software",
+  "source": "portal"
+ },
+ {
+  "company_key": "salarybox",
+  "alias": "SalaryBox",
+  "normalized_alias": "salarybox",
+  "source": "portal"
+ },
+ {
+  "company_key": "salescode ai",
+  "alias": "Salescode.Ai",
+  "normalized_alias": "salescode ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "samsung electromechanisam",
+  "alias": "Samsung Electro-Mechanics",
+  "normalized_alias": "samsung electro mechanics",
+  "source": "canonical"
+ },
+ {
+  "company_key": "samsung electromechanisam",
+  "alias": "Samsung Electromechanisam",
+  "normalized_alias": "samsung electromechanisam",
+  "source": "portal"
+ },
+ {
+  "company_key": "samsung prism",
+  "alias": "Samsung Prism",
+  "normalized_alias": "samsung prism",
+  "source": "portal"
+ },
+ {
+  "company_key": "samsung prism",
+  "alias": "Samsung SRI-B",
+  "normalized_alias": "samsung sri b",
+  "source": "manual"
+ },
+ {
+  "company_key": "sancraft industries",
+  "alias": "Sancraft Industries Pvt. Ltd",
+  "normalized_alias": "sancraft industries",
+  "source": "portal"
+ },
+ {
+  "company_key": "sandisk",
+  "alias": "Sandisk",
+  "normalized_alias": "sandisk",
+  "source": "portal"
+ },
+ {
+  "company_key": "sanmina",
+  "alias": "Sanmina",
+  "normalized_alias": "sanmina",
+  "source": "portal"
+ },
+ {
+  "company_key": "sap labs",
+  "alias": "SAP",
+  "normalized_alias": "sap",
+  "source": "manual"
+ },
+ {
+  "company_key": "sap labs",
+  "alias": "SAP Labs India",
+  "normalized_alias": "sap labs",
+  "source": "portal"
+ },
+ {
+  "company_key": "scaler",
+  "alias": "Scaler",
+  "normalized_alias": "scaler",
+  "source": "portal"
+ },
+ {
+  "company_key": "scaler academy",
+  "alias": "Scaler Academy",
+  "normalized_alias": "scaler academy",
+  "source": "portal"
+ },
+ {
+  "company_key": "schlumberger slb",
+  "alias": "Schlumberger (SLB)",
+  "normalized_alias": "schlumberger slb",
+  "source": "portal"
+ },
+ {
+  "company_key": "schneider electric",
+  "alias": "Schneider Electric",
+  "normalized_alias": "schneider electric",
+  "source": "portal"
+ },
+ {
+  "company_key": "scientific games",
+  "alias": "Scientific Games",
+  "normalized_alias": "scientific games",
+  "source": "portal"
+ },
+ {
+  "company_key": "scientific research instruments",
+  "alias": "Scientific Research Instruments company pvt ltd",
+  "normalized_alias": "scientific research instruments",
+  "source": "portal"
+ },
+ {
+  "company_key": "seagate",
+  "alias": "seagate technology",
+  "normalized_alias": "seagate",
+  "source": "portal"
+ },
+ {
+  "company_key": "servicenow",
+  "alias": "ServiceNow",
+  "normalized_alias": "servicenow",
+  "source": "portal"
+ },
+ {
+  "company_key": "shell",
+  "alias": "SHELL",
+  "normalized_alias": "shell",
+  "source": "portal"
+ },
+ {
+  "company_key": "shelter",
+  "alias": "India Shelter",
+  "normalized_alias": "shelter",
+  "source": "portal"
+ },
+ {
+  "company_key": "shipsy",
+  "alias": "Shipsy",
+  "normalized_alias": "shipsy",
+  "source": "portal"
+ },
+ {
+  "company_key": "shm",
+  "alias": "SHM Group",
+  "normalized_alias": "shm",
+  "source": "portal"
+ },
+ {
+  "company_key": "shree cement",
+  "alias": "Shree Cement",
+  "normalized_alias": "shree cement",
+  "source": "portal"
+ },
+ {
+  "company_key": "siemens",
+  "alias": "Siemens Limited",
+  "normalized_alias": "siemens",
+  "source": "portal"
+ },
+ {
+  "company_key": "siemens energy",
+  "alias": "Siemens Energy",
+  "normalized_alias": "siemens energy",
+  "source": "portal"
+ },
+ {
+  "company_key": "signify innovation labs",
+  "alias": "Signify Innovation Labs",
+  "normalized_alias": "signify innovation labs",
+  "source": "portal"
+ },
+ {
+  "company_key": "simple energy",
+  "alias": "Simple Energy",
+  "normalized_alias": "simple energy",
+  "source": "portal"
+ },
+ {
+  "company_key": "skinseoul pte",
+  "alias": "Skinseoul Pte. Ltd",
+  "normalized_alias": "skinseoul pte",
+  "source": "portal"
+ },
+ {
+  "company_key": "skyhigh security",
+  "alias": "Skyhigh Security",
+  "normalized_alias": "skyhigh security",
+  "source": "portal"
+ },
+ {
+  "company_key": "slb cameron manufacturing",
+  "alias": "SLB (Cameron Manufacturing India Pvt Ltd)",
+  "normalized_alias": "slb cameron manufacturing",
+  "source": "portal"
+ },
+ {
+  "company_key": "smcc construction",
+  "alias": "SMCC Construction India Ltd",
+  "normalized_alias": "smcc construction",
+  "source": "portal"
+ },
+ {
+  "company_key": "sobha constructions",
+  "alias": "Sobha constructions",
+  "normalized_alias": "sobha constructions",
+  "source": "portal"
+ },
+ {
+  "company_key": "societe generale",
+  "alias": "Societe Generale",
+  "normalized_alias": "societe generale",
+  "source": "portal"
+ },
+ {
+  "company_key": "sonata software",
+  "alias": "Sonata Software Limited",
+  "normalized_alias": "sonata software",
+  "source": "portal"
+ },
+ {
+  "company_key": "sony software centre",
+  "alias": "Sony India Software Centre Limited",
+  "normalized_alias": "sony software centre",
+  "source": "portal"
+ },
+ {
+  "company_key": "sophos",
+  "alias": "Sophos Technologies Pvt Ltd",
+  "normalized_alias": "sophos",
+  "source": "portal"
+ },
+ {
+  "company_key": "spense",
+  "alias": "Spense",
+  "normalized_alias": "spense",
+  "source": "portal"
+ },
+ {
+  "company_key": "spic",
+  "alias": "SPIC LIMITED",
+  "normalized_alias": "spic",
+  "source": "portal"
+ },
+ {
+  "company_key": "sprinklr",
+  "alias": "Sprinklr",
+  "normalized_alias": "sprinklr",
+  "source": "portal"
+ },
+ {
+  "company_key": "squadcast",
+  "alias": "SquadCast",
+  "normalized_alias": "squadcast",
+  "source": "portal"
+ },
+ {
+  "company_key": "srf",
+  "alias": "SRF Limited",
+  "normalized_alias": "srf",
+  "source": "portal"
+ },
+ {
+  "company_key": "sri chaitanya educational institutions",
+  "alias": "SRI CHAITANYA EDUCATIONAL INSTITUTIONS",
+  "normalized_alias": "sri chaitanya educational institutions",
+  "source": "portal"
+ },
+ {
+  "company_key": "srm",
+  "alias": "SRM Technologies",
+  "normalized_alias": "srm",
+  "source": "portal"
+ },
+ {
+  "company_key": "standard chartered global business",
+  "alias": "Standard Chartered Global Business Services Private Limited",
+  "normalized_alias": "standard chartered global business",
+  "source": "portal"
+ },
+ {
+  "company_key": "star health",
+  "alias": "Star Health",
+  "normalized_alias": "star health",
+  "source": "portal"
+ },
+ {
+  "company_key": "state street",
+  "alias": "State Street Corporation",
+  "normalized_alias": "state street",
+  "source": "portal"
+ },
+ {
+  "company_key": "stellantis",
+  "alias": "Stellantis",
+  "normalized_alias": "stellantis",
+  "source": "portal"
+ },
+ {
+  "company_key": "straive",
+  "alias": "Straive",
+  "normalized_alias": "straive",
+  "source": "portal"
+ },
+ {
+  "company_key": "stratbeans",
+  "alias": "Stratbeans",
+  "normalized_alias": "stratbeans",
+  "source": "portal"
+ },
+ {
+  "company_key": "stratbeans consulting",
+  "alias": "Stratbeans Consulting",
+  "normalized_alias": "stratbeans consulting",
+  "source": "portal"
+ },
+ {
+  "company_key": "strides pharma",
+  "alias": "Strides Pharma",
+  "normalized_alias": "strides pharma",
+  "source": "portal"
+ },
+ {
+  "company_key": "stryker",
+  "alias": "Stryker India Pvt Ltd.",
+  "normalized_alias": "stryker",
+  "source": "portal"
+ },
+ {
+  "company_key": "subros lmited",
+  "alias": "Subros Lmited",
+  "normalized_alias": "subros lmited",
+  "source": "portal"
+ },
+ {
+  "company_key": "sun life global",
+  "alias": "Sun Life Global Solutions",
+  "normalized_alias": "sun life global",
+  "source": "portal"
+ },
+ {
+  "company_key": "sutherland",
+  "alias": "Sutherland",
+  "normalized_alias": "sutherland",
+  "source": "portal"
+ },
+ {
+  "company_key": "swym",
+  "alias": "Swym Corporation",
+  "normalized_alias": "swym",
+  "source": "portal"
+ },
+ {
+  "company_key": "sybyl",
+  "alias": "Sybyl Limited",
+  "normalized_alias": "sybyl",
+  "source": "portal"
+ },
+ {
+  "company_key": "synaptics",
+  "alias": "Synaptics",
+  "normalized_alias": "synaptics",
+  "source": "portal"
+ },
+ {
+  "company_key": "syrma sgs",
+  "alias": "Syrma SGS",
+  "normalized_alias": "syrma sgs",
+  "source": "portal"
+ },
+ {
+  "company_key": "ta digital",
+  "alias": "TA DIGITAL",
+  "normalized_alias": "ta digital",
+  "source": "portal"
+ },
+ {
+  "company_key": "tata",
+  "alias": "TATA Technologies",
+  "normalized_alias": "tata",
+  "source": "portal"
+ },
+ {
+  "company_key": "tata advanced systems",
+  "alias": "Tata Advanced Systems Limited",
+  "normalized_alias": "tata advanced systems",
+  "source": "portal"
+ },
+ {
+  "company_key": "tata communications",
+  "alias": "Tata Communications Ltd.",
+  "normalized_alias": "tata communications",
+  "source": "portal"
+ },
+ {
+  "company_key": "tata consultancy",
+  "alias": "Tata Consultancy Services",
+  "normalized_alias": "tata consultancy",
+  "source": "portal"
+ },
+ {
+  "company_key": "tata consulting engineers",
+  "alias": "Tata Consulting Engineers",
+  "normalized_alias": "tata consulting engineers",
+  "source": "portal"
+ },
+ {
+  "company_key": "tata electronics",
+  "alias": "TATA Electronics",
+  "normalized_alias": "tata electronics",
+  "source": "portal"
+ },
+ {
+  "company_key": "tata er&d",
+  "alias": "Tata Technologies ER&D",
+  "normalized_alias": "tata er&d",
+  "source": "portal"
+ },
+ {
+  "company_key": "tata motors",
+  "alias": "Tata Motors",
+  "normalized_alias": "tata motors",
+  "source": "portal"
+ },
+ {
+  "company_key": "tata power",
+  "alias": "Tata Power Limited",
+  "normalized_alias": "tata power",
+  "source": "portal"
+ },
+ {
+  "company_key": "tata steel",
+  "alias": "Tata Steel",
+  "normalized_alias": "tata steel",
+  "source": "portal"
+ },
+ {
+  "company_key": "tata consultancy",
+  "alias": "TCS",
+  "normalized_alias": "tcs",
+  "source": "canonical"
+ },
+ {
+  "company_key": "te connectivity",
+  "alias": "TE Connectivity",
+  "normalized_alias": "te connectivity",
+  "source": "portal"
+ },
+ {
+  "company_key": "teceze",
+  "alias": "TECEZE",
+  "normalized_alias": "teceze",
+  "source": "portal"
+ },
+ {
+  "company_key": "tech mahindra",
+  "alias": "Tech Mahindra",
+  "normalized_alias": "tech mahindra",
+  "source": "portal"
+ },
+ {
+  "company_key": "techvantage ai",
+  "alias": "Techvantage.ai",
+  "normalized_alias": "techvantage ai",
+  "source": "portal"
+ },
+ {
+  "company_key": "temenos",
+  "alias": "Temenos",
+  "normalized_alias": "temenos",
+  "source": "portal"
+ },
+ {
+  "company_key": "texas instruments",
+  "alias": "Texas Instruments India Pvt. Ltd.",
+  "normalized_alias": "texas instruments",
+  "source": "portal"
+ },
+ {
+  "company_key": "think41",
+  "alias": "Think41",
+  "normalized_alias": "think41",
+  "source": "portal"
+ },
+ {
+  "company_key": "thinklance edutech",
+  "alias": "Thinklance edutech",
+  "normalized_alias": "thinklance edutech",
+  "source": "portal"
+ },
+ {
+  "company_key": "tiger analytics",
+  "alias": "Tiger Analytics",
+  "normalized_alias": "tiger analytics",
+  "source": "portal"
+ },
+ {
+  "company_key": "tmrw",
+  "alias": "TMRW",
+  "normalized_alias": "tmrw",
+  "source": "portal"
+ },
+ {
+  "company_key": "to new",
+  "alias": "To The New",
+  "normalized_alias": "to new",
+  "source": "portal"
+ },
+ {
+  "company_key": "tonik bank",
+  "alias": "Tonik Bank",
+  "normalized_alias": "tonik bank",
+  "source": "portal"
+ },
+ {
+  "company_key": "toro center",
+  "alias": "Toro Technology Center India",
+  "normalized_alias": "toro center",
+  "source": "portal"
+ },
+ {
+  "company_key": "torrent gas",
+  "alias": "Torrent Gas Private Limited",
+  "normalized_alias": "torrent gas",
+  "source": "portal"
+ },
+ {
+  "company_key": "toshiba",
+  "alias": "Toshiba",
+  "normalized_alias": "toshiba",
+  "source": "portal"
+ },
+ {
+  "company_key": "tpi composites",
+  "alias": "TPI Composites",
+  "normalized_alias": "tpi composites",
+  "source": "portal"
+ },
+ {
+  "company_key": "tredence analytics",
+  "alias": "Tredence",
+  "normalized_alias": "tredence",
+  "source": "canonical"
+ },
+ {
+  "company_key": "tredence analytics",
+  "alias": "Tredence Analytics Solutions Pvt. Ltd.",
+  "normalized_alias": "tredence analytics",
+  "source": "portal"
+ },
+ {
+  "company_key": "tresvista",
+  "alias": "TresVista",
+  "normalized_alias": "tresvista",
+  "source": "portal"
+ },
+ {
+  "company_key": "trianz",
+  "alias": "Trianz",
+  "normalized_alias": "trianz",
+  "source": "portal"
+ },
+ {
+  "company_key": "trilogy innovations",
+  "alias": "Trilogy Innovations",
+  "normalized_alias": "trilogy innovations",
+  "source": "portal"
+ },
+ {
+  "company_key": "trimble",
+  "alias": "TRIMBLE",
+  "normalized_alias": "trimble",
+  "source": "portal"
+ },
+ {
+  "company_key": "truestate",
+  "alias": "TRUESTATE",
+  "normalized_alias": "truestate",
+  "source": "portal"
+ },
+ {
+  "company_key": "tube investments murugappa",
+  "alias": "Tube Investments - Murugappa Group",
+  "normalized_alias": "tube investments murugappa",
+  "source": "portal"
+ },
+ {
+  "company_key": "turing",
+  "alias": "Turing",
+  "normalized_alias": "turing",
+  "source": "portal"
+ },
+ {
+  "company_key": "tvs motors",
+  "alias": "TVS motors",
+  "normalized_alias": "tvs motors",
+  "source": "portal"
+ },
+ {
+  "company_key": "twilio",
+  "alias": "TWILIO",
+  "normalized_alias": "twilio",
+  "source": "portal"
+ },
+ {
+  "company_key": "ubs business",
+  "alias": "UBS Business Solutions India Pvt Ltd",
+  "normalized_alias": "ubs business",
+  "source": "portal"
+ },
+ {
+  "company_key": "udemy",
+  "alias": "Udemy",
+  "normalized_alias": "udemy",
+  "source": "portal"
+ },
+ {
+  "company_key": "uipath",
+  "alias": "UiPath",
+  "normalized_alias": "uipath",
+  "source": "portal"
+ },
+ {
+  "company_key": "ukg",
+  "alias": "UKG",
+  "normalized_alias": "ukg",
+  "source": "portal"
+ },
+ {
+  "company_key": "unacademy",
+  "alias": "Unacademy",
+  "normalized_alias": "unacademy",
+  "source": "portal"
+ },
+ {
+  "company_key": "unicommerce",
+  "alias": "Unicommerce",
+  "normalized_alias": "unicommerce",
+  "source": "portal"
+ },
+ {
+  "company_key": "unistring tech",
+  "alias": "Unistring Tech Solutions",
+  "normalized_alias": "unistring tech",
+  "source": "portal"
+ },
+ {
+  "company_key": "unisys",
+  "alias": "Unisys",
+  "normalized_alias": "unisys",
+  "source": "portal"
+ },
+ {
+  "company_key": "uno minda",
+  "alias": "UNO Minda",
+  "normalized_alias": "uno minda",
+  "source": "portal"
+ },
+ {
+  "company_key": "unschool",
+  "alias": "unschool",
+  "normalized_alias": "unschool",
+  "source": "portal"
+ },
+ {
+  "company_key": "uptroop",
+  "alias": "Uptroop Private limited",
+  "normalized_alias": "uptroop",
+  "source": "portal"
+ },
+ {
+  "company_key": "ust",
+  "alias": "UST",
+  "normalized_alias": "ust",
+  "source": "portal"
+ },
+ {
+  "company_key": "va tech wabag",
+  "alias": "VA Tech Wabag",
+  "normalized_alias": "va tech wabag",
+  "source": "portal"
+ },
+ {
+  "company_key": "valeo",
+  "alias": "Valeo",
+  "normalized_alias": "valeo",
+  "source": "portal"
+ },
+ {
+  "company_key": "value creed",
+  "alias": "Value Creed",
+  "normalized_alias": "value creed",
+  "source": "portal"
+ },
+ {
+  "company_key": "valuelabs",
+  "alias": "ValueLabs",
+  "normalized_alias": "valuelabs",
+  "source": "portal"
+ },
+ {
+  "company_key": "varroc",
+  "alias": "Varroc Group",
+  "normalized_alias": "varroc",
+  "source": "portal"
+ },
+ {
+  "company_key": "vcomply",
+  "alias": "VComply Technologies",
+  "normalized_alias": "vcomply",
+  "source": "portal"
+ },
+ {
+  "company_key": "vedantu",
+  "alias": "VEDANTU",
+  "normalized_alias": "vedantu",
+  "source": "portal"
+ },
+ {
+  "company_key": "verizon",
+  "alias": "Verizon",
+  "normalized_alias": "verizon",
+  "source": "portal"
+ },
+ {
+  "company_key": "vickybytes",
+  "alias": "VickyBytes",
+  "normalized_alias": "vickybytes",
+  "source": "portal"
+ },
+ {
+  "company_key": "victopia labs",
+  "alias": "Victopia Labs",
+  "normalized_alias": "victopia labs",
+  "source": "portal"
+ },
+ {
+  "company_key": "vikram solar",
+  "alias": "Vikram Solar Ltd",
+  "normalized_alias": "vikram solar",
+  "source": "portal"
+ },
+ {
+  "company_key": "virbhu",
+  "alias": "Virbhu India Pvt Ltd.",
+  "normalized_alias": "virbhu",
+  "source": "portal"
+ },
+ {
+  "company_key": "virtusa",
+  "alias": "Virtusa",
+  "normalized_alias": "virtusa",
+  "source": "portal"
+ },
+ {
+  "company_key": "visa",
+  "alias": "Visa",
+  "normalized_alias": "visa",
+  "source": "portal"
+ },
+ {
+  "company_key": "visteon",
+  "alias": "Visteon Corporation",
+  "normalized_alias": "visteon",
+  "source": "portal"
+ },
+ {
+  "company_key": "vivriti capital",
+  "alias": "Vivriti Capital",
+  "normalized_alias": "vivriti capital",
+  "source": "portal"
+ },
+ {
+  "company_key": "volante",
+  "alias": "Volante Technologies",
+  "normalized_alias": "volante",
+  "source": "portal"
+ },
+ {
+  "company_key": "volvo",
+  "alias": "Volvo",
+  "normalized_alias": "volvo",
+  "source": "portal"
+ },
+ {
+  "company_key": "wabtec",
+  "alias": "Wabtec Corporation",
+  "normalized_alias": "wabtec",
+  "source": "portal"
+ },
+ {
+  "company_key": "warner bros discovery",
+  "alias": "Warner Bros Discovery",
+  "normalized_alias": "warner bros discovery",
+  "source": "portal"
+ },
+ {
+  "company_key": "warner bros discovery",
+  "alias": "WBD",
+  "normalized_alias": "wbd",
+  "source": "manual"
+ },
+ {
+  "company_key": "wells fargo",
+  "alias": "Wells Fargo",
+  "normalized_alias": "wells fargo",
+  "source": "portal"
+ },
+ {
+  "company_key": "wellsfargo",
+  "alias": "WellsFargo",
+  "normalized_alias": "wellsfargo",
+  "source": "portal"
+ },
+ {
+  "company_key": "western digital",
+  "alias": "WESTERN DIGITAL",
+  "normalized_alias": "western digital",
+  "source": "portal"
+ },
+ {
+  "company_key": "whirlpool",
+  "alias": "Whirlpool",
+  "normalized_alias": "whirlpool",
+  "source": "portal"
+ },
+ {
+  "company_key": "wsp",
+  "alias": "WSP",
+  "normalized_alias": "wsp",
+  "source": "portal"
+ },
+ {
+  "company_key": "xcmg",
+  "alias": "XCMG",
+  "normalized_alias": "xcmg",
+  "source": "portal"
+ },
+ {
+  "company_key": "xeno",
+  "alias": "Xeno",
+  "normalized_alias": "xeno",
+  "source": "portal"
+ },
+ {
+  "company_key": "xperi",
+  "alias": "Xperi INC",
+  "normalized_alias": "xperi",
+  "source": "portal"
+ },
+ {
+  "company_key": "yamaha motors",
+  "alias": "Yamaha Motors India",
+  "normalized_alias": "yamaha motors",
+  "source": "portal"
+ },
+ {
+  "company_key": "yubi",
+  "alias": "Yubi",
+  "normalized_alias": "yubi",
+  "source": "portal"
+ },
+ {
+  "company_key": "yuzhan",
+  "alias": "Yuzhan Technology",
+  "normalized_alias": "yuzhan",
+  "source": "portal"
+ },
+ {
+  "company_key": "zensar",
+  "alias": "Zensar Technologies",
+  "normalized_alias": "zensar",
+  "source": "portal"
+ },
+ {
+  "company_key": "zeta",
+  "alias": "ZETA",
+  "normalized_alias": "zeta",
+  "source": "portal"
+ },
+ {
+  "company_key": "zf",
+  "alias": "ZF Group",
+  "normalized_alias": "zf",
+  "source": "portal"
+ },
+ {
+  "company_key": "zf center",
+  "alias": "ZF India Technology Center",
+  "normalized_alias": "zf center",
+  "source": "portal"
+ },
+ {
+  "company_key": "zifo rnd",
+  "alias": "Zifo RnD Solutions",
+  "normalized_alias": "zifo rnd",
+  "source": "portal"
+ },
+ {
+  "company_key": "zoom info",
+  "alias": "ZOOM INFO",
+  "normalized_alias": "zoom info",
+  "source": "portal"
+ },
+ {
+  "company_key": "zoom rx",
+  "alias": "zoom Rx",
+  "normalized_alias": "zoom rx",
+  "source": "portal"
+ },
+ {
+  "company_key": "zoom info",
+  "alias": "ZoomInfo",
+  "normalized_alias": "zoominfo",
+  "source": "canonical"
+ },
+ {
+  "company_key": "zorang",
+  "alias": "Zorang",
+  "normalized_alias": "zorang",
+  "source": "portal"
+ },
+ {
+  "company_key": "zs associates",
+  "alias": "ZS",
+  "normalized_alias": "zs",
+  "source": "canonical"
+ },
+ {
+  "company_key": "zs associates",
+  "alias": "ZS Associates",
+  "normalized_alias": "zs associates",
+  "source": "portal"
+ },
+ {
+  "company_key": "zsassociatesindia",
+  "alias": "ZSAssociatesIndia Pvt. Ltd.",
+  "normalized_alias": "zsassociatesindia",
+  "source": "portal"
+ },
+ {
+  "company_key": "ztt",
+  "alias": "ZTT India",
+  "normalized_alias": "ztt",
+  "source": "portal"
+ },
+ {
+  "company_key": "zuper",
+  "alias": "Zuper",
+  "normalized_alias": "zuper",
+  "source": "portal"
+ }
+]

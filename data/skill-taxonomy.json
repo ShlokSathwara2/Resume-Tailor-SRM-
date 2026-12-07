@@ -1,0 +1,685 @@
+{
+  "levels": [
+    { "level": 1, "name": "Awareness", "tagline": "Know the vocabulary", "can": "Recognise the concepts, read related code/docs, and ask sensible questions." },
+    { "level": 2, "name": "Working", "tagline": "Build with docs open", "can": "Ship small features using references and explain the basics in an interview." },
+    { "level": 3, "name": "Interview-ready", "tagline": "Solve unaided", "can": "Solve standard problems from scratch, explain trade-offs, and debug independently." },
+    { "level": 4, "name": "Specialist", "tagline": "Design under constraints", "can": "Design and optimise real systems, handle edge cases, and defend decisions at depth." }
+  ],
+  "skills": [
+    {
+      "id": "dsa",
+      "name": "Data Structures & Algorithms",
+      "category": "DSA & Problem Solving",
+      "icon": "{}",
+      "keywords": ["data structures?", "algorithms?", "dsa", "leetcode", "dynamic programming", "graph", "trees?", "recursion", "time complexity", "competitive programming", "problem solving"],
+      "why": "The first filter in almost every software interview. Product companies test it directly; service companies use it to shortlist.",
+      "levels": {
+        "1": "Know arrays, strings, stacks, queues, maps and Big-O notation.",
+        "2": "Solve easy problems on arrays/strings/hashing; know when to use a map or stack.",
+        "3": "Solve medium problems on trees, graphs, DP, binary search and heaps; state complexity before coding.",
+        "4": "Handle hard graph/DP problems, optimise from brute force, and prove correctness under time pressure."
+      },
+      "resources": [
+        { "title": "Striver A2Z DSA Sheet", "url": "https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/", "cost": "free" },
+        { "title": "NeetCode 150", "url": "https://neetcode.io/practice", "cost": "free" },
+        { "title": "CP-Algorithms", "url": "https://cp-algorithms.com/", "cost": "free" }
+      ],
+      "resumeKeywords": ["Data Structures", "Algorithms", "Problem Solving", "Time Complexity"]
+    },
+    {
+      "id": "oop",
+      "name": "OOP & Design Principles",
+      "category": "CS Fundamentals",
+      "icon": "◫",
+      "keywords": ["object oriented", "object-oriented", "oop", "oops", "solid principles?", "design patterns?", "inheritance", "polymorphism", "encapsulation"],
+      "why": "Every Java/C#/.NET backend and most product interviews assume it. It is also the bridge to low-level design.",
+      "levels": {
+        "1": "Explain class, object, inheritance, polymorphism, abstraction and encapsulation.",
+        "2": "Model a small domain with classes and interfaces; apply composition over inheritance.",
+        "3": "Apply SOLID and 3–4 design patterns to a real feature; defend the trade-offs.",
+        "4": "Design extensible modules and refactor legacy code safely; spot pattern misuse."
+      },
+      "resources": [
+        { "title": "Refactoring.Guru — Design Patterns", "url": "https://refactoring.guru/design-patterns", "cost": "free" },
+        { "title": "Baeldung — OOP in Java", "url": "https://www.baeldung.com/java-oop", "cost": "free" },
+        { "title": "Head First Object-Oriented Analysis & Design", "url": "https://www.oreilly.com/library/view/head-first-object-oriented/9780596803394/", "cost": "paid book" }
+      ],
+      "resumeKeywords": ["OOP", "SOLID", "Design Patterns", "Clean Code"]
+    },
+    {
+      "id": "dbms",
+      "name": "DBMS & SQL",
+      "category": "CS Fundamentals",
+      "icon": "▤",
+      "keywords": ["dbms", "sql", "mysql", "postgres", "postgresql", "pl/sql", "plsql", "nosql", "mongodb", "rdbms", "database design", "normalization", "oracle 12c"],
+      "why": "Backend, data and consulting roles all test joins, indexing and schema design. It is the most reused skill after DSA.",
+      "levels": {
+        "1": "Write SELECT/WHERE/ORDER BY; know tables, keys and relationships.",
+        "2": "Write joins, group by, subqueries; design a normalised 3–4 table schema.",
+        "3": "Explain indexes, transactions, ACID, isolation levels and query plans; optimise a slow query.",
+        "4": "Design for scale: sharding, replication, NoSQL trade-offs, and data migration strategy."
+      },
+      "resources": [
+        { "title": "SQLBolt (interactive)", "url": "https://sqlbolt.com/", "cost": "free" },
+        { "title": "Mode SQL Tutorial", "url": "https://mode.com/sql-tutorial/", "cost": "free" },
+        { "title": "CMU 15-445 Database Systems", "url": "https://15445.courses.cs.cmu.edu/", "cost": "free" }
+      ],
+      "resumeKeywords": ["SQL", "DBMS", "Database Design", "Query Optimization"]
+    },
+    {
+      "id": "os",
+      "name": "Operating Systems",
+      "category": "CS Fundamentals",
+      "icon": "▣",
+      "keywords": ["operating systems?", "os concepts", "process", "threads?", "memory management", "virtual memory", "deadlock", "scheduling", "system calls?"],
+      "why": "Asked in core CS interviews and embedded/systems roles; also explains concurrency bugs you will debug at work.",
+      "levels": {
+        "1": "Know what a process, thread, syscall and context switch are.",
+        "2": "Explain process vs thread, scheduling basics, and how virtual memory works.",
+        "3": "Reason about deadlocks, synchronisation, paging and I/O; read a simple strace.",
+        "4": "Debug contention and memory issues in production; reason about kernel/user-space boundaries."
+      },
+      "resources": [
+        { "title": "OSTEP (free book)", "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/", "cost": "free" },
+        { "title": "Neso Academy — OS Playlist", "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O", "cost": "free" },
+        { "title": "GfG Operating Systems", "url": "https://www.geeksforgeeks.org/operating-systems/", "cost": "free" }
+      ],
+      "resumeKeywords": ["Operating Systems", "Multithreading", "Concurrency", "Linux"]
+    },
+    {
+      "id": "cn",
+      "name": "Computer Networks",
+      "category": "CS Fundamentals",
+      "icon": "⇄",
+      "keywords": ["computer networks?", "networking", "tcp/ip", "tcp", "osi", "dns", "http", "https", "sockets?", "ccna", "network security", "load balancer"],
+      "why": "Backend, cloud, security and IT-support roles ask it. It is also the base for system design.",
+      "levels": {
+        "1": "Know OSI/TCP-IP layers, IP vs TCP vs UDP, DNS and HTTP basics.",
+        "2": "Explain a browser request end-to-end; use curl and read status codes/headers.",
+        "3": "Reason about TLS, load balancing, latency and retries; debug a failing HTTP call.",
+        "4": "Design multi-region traffic, CDNs and failure domains; analyse packet captures."
+      },
+      "resources": [
+        { "title": "Computer Networking: A Top-Down Approach", "url": "https://gaia.cs.umass.edu/kurose_ross/index.php", "cost": "free site" },
+        { "title": "GfG Computer Networks", "url": "https://www.geeksforgeeks.org/computer-network-tutorials/", "cost": "free" },
+        { "title": "Cisco Networking Basics", "url": "https://skillsforall.com/course/networking-basics", "cost": "free" }
+      ],
+      "resumeKeywords": ["Computer Networks", "TCP/IP", "HTTP", "REST"]
+    },
+    {
+      "id": "system-design",
+      "name": "System Design (HLD/LLD)",
+      "category": "CS Fundamentals",
+      "icon": "◈",
+      "keywords": ["system design", "scalable", "scalability", "microservices?", "distributed systems?", "high level design", "low level design", "hld", "lld", "architecture", "design patterns"],
+      "why": "Separates SDE-1 hires from senior screens and appears in almost every product-company JD.",
+      "levels": {
+        "1": "Know the vocabulary: horizontal vs vertical scaling, cache, queue, load balancer.",
+        "2": "Design a URL shortener / todo API with a database and cache; estimate basic capacity.",
+        "3": "Design Instagram-lite / chat / rate limiter: API, schema, caching, queues, failure handling.",
+        "4": "Defend consistency, sharding, multi-region and cost trade-offs; design for 10× growth."
+      },
+      "resources": [
+        { "title": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer", "cost": "free" },
+        { "title": "ByteByteGo — System Design", "url": "https://bytebytego.com/", "cost": "freemium" },
+        { "title": "Designing Data-Intensive Applications", "url": "https://dataintensive.net/", "cost": "paid book" }
+      ],
+      "resumeKeywords": ["System Design", "Microservices", "Scalability", "Distributed Systems"]
+    },
+    {
+      "id": "java",
+      "name": "Java / JVM",
+      "category": "Languages",
+      "icon": "☕",
+      "keywords": ["java", "j2ee", "core java", "spring boot", "spring", "hibernate", "jpa", "jvm"],
+      "why": "The default language of service companies (TCS, Infosys, Capgemini) and many banking/product backends.",
+      "levels": {
+        "1": "Write classes, loops, collections and exception handling.",
+        "2": "Use streams, generics, Maven/Gradle and JDBC; build a CRUD API.",
+        "3": "Explain JVM memory/GC, collections internals, concurrency basics; build Spring Boot + JPA services.",
+        "4": "Tune JVM performance, design thread-safe services, and review production incidents."
+      },
+      "resources": [
+        { "title": "Java Programming MOOC (Univ. of Helsinki)", "url": "https://java-programming.mooc.fi/", "cost": "free" },
+        { "title": "dev.java — Learn Java", "url": "https://dev.java/learn/", "cost": "free" },
+        { "title": "Spring Boot Guides", "url": "https://spring.io/guides", "cost": "free" }
+      ],
+      "resumeKeywords": ["Java", "Spring Boot", "JPA", "JVM"]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "Languages",
+      "icon": "🐍",
+      "keywords": ["python", "django", "flask", "fastapi", "pandas", "numpy"],
+      "why": "Standard for data/AI, scripting and rapid backend work; increasingly the interview language of choice.",
+      "levels": {
+        "1": "Write functions, lists/dicts, comprehensions and file I/O.",
+        "2": "Build a small script/API; use virtualenv, pip and requests.",
+        "3": "Write clean modular code, tests and a FastAPI/Flask service; know GIL and generators.",
+        "4": "Profile and optimise pipelines, design packaging and async services."
+      },
+      "resources": [
+        { "title": "The Python Tutorial", "url": "https://docs.python.org/3/tutorial/", "cost": "free" },
+        { "title": "Real Python", "url": "https://realpython.com/", "cost": "freemium" },
+        { "title": "FastAPI Tutorial", "url": "https://fastapi.tiangolo.com/tutorial/", "cost": "free" }
+      ],
+      "resumeKeywords": ["Python", "FastAPI", "Automation", "Pandas"]
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "category": "Languages",
+      "icon": "++",
+      "keywords": ["c\\+\\+", "cpp", "stl"],
+      "why": "Preferred for competitive programming, HFT, gaming, embedded and performance-critical roles.",
+      "levels": {
+        "1": "Write classes, vectors, strings and basic I/O.",
+        "2": "Use STL containers/algorithms and references; solve easy problems.",
+        "3": "Use pointers, move semantics, templates and STL fluently in contests/interviews.",
+        "4": "Reason about memory layout, RAII, cache behaviour and lock-free patterns."
+      },
+      "resources": [
+        { "title": "LearnCpp", "url": "https://www.learncpp.com/", "cost": "free" },
+        { "title": "cppreference", "url": "https://en.cppreference.com/w/", "cost": "free" },
+        { "title": "Striver C++ STL", "url": "https://takeuforward.org/c-plus-plus/", "cost": "free" }
+      ],
+      "resumeKeywords": ["C++", "STL", "Performance"]
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "category": "Languages",
+      "icon": "C",
+      "keywords": ["c programming", "c language", "c/c\\+\\+", "embedded c"],
+      "why": "Core for embedded, firmware, OS and some automotive roles; also builds memory-level intuition.",
+      "levels": {
+        "1": "Write loops, functions, arrays and structs.",
+        "2": "Use pointers, malloc/free and file I/O without leaks.",
+        "3": "Debug memory bugs, explain undefined behaviour and use make/gdb.",
+        "4": "Write interrupt-safe/embedded firmware and reason about memory constraints."
+      },
+      "resources": [
+        { "title": "GfG C Programming", "url": "https://www.geeksforgeeks.org/c-programming-language/", "cost": "free" },
+        { "title": "Neso Academy — C", "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRggZZgYpPMUxdY1CYkZtARR", "cost": "free" },
+        { "title": "Beej's Guide to C", "url": "https://beej.us/guide/bgc/", "cost": "free" }
+      ],
+      "resumeKeywords": ["C", "Embedded C", "Pointers", "Memory Management"]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript / TypeScript",
+      "category": "Languages",
+      "icon": "JS",
+      "keywords": ["javascript", "typescript", "node.js", "nodejs", "react", "angular", "vue", "next.js", "jquery"],
+      "why": "The language of the web; required for frontend, full-stack and many product roles.",
+      "levels": {
+        "1": "Write functions, arrays/objects, DOM basics and fetch.",
+        "2": "Build a small React/Node app; handle async/await and modules.",
+        "3": "Explain event loop, closures, promises, TypeScript types and component state.",
+        "4": "Design reusable frontend architecture or Node services; optimise bundle/runtime."
+      },
+      "resources": [
+        { "title": "javascript.info", "url": "https://javascript.info/", "cost": "free" },
+        { "title": "MDN JavaScript Guide", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", "cost": "free" },
+        { "title": "React — Learn", "url": "https://react.dev/learn", "cost": "free" }
+      ],
+      "resumeKeywords": ["JavaScript", "TypeScript", "React", "Node.js"]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "category": "Languages",
+      "icon": "Go",
+      "keywords": ["golang", "go language", "go developer"],
+      "why": "Common in cloud, infra and fintech backends; a differentiator for product roles.",
+      "levels": {
+        "1": "Write functions, structs, slices and maps.",
+        "2": "Build a small HTTP service; handle errors and modules.",
+        "3": "Use goroutines/channels correctly and write table-driven tests.",
+        "4": "Design concurrent services, profile allocations and review for races."
+      },
+      "resources": [
+        { "title": "A Tour of Go", "url": "https://go.dev/tour/", "cost": "free" },
+        { "title": "Effective Go", "url": "https://go.dev/doc/effective_go", "cost": "free" }
+      ],
+      "resumeKeywords": ["Go", "Golang", "Concurrency"]
+    },
+    {
+      "id": "csharp",
+      "name": "C# / .NET",
+      "category": "Languages",
+      "icon": "C#",
+      "keywords": ["c#", "\\.net", "dotnet", "asp.net", "entity framework"],
+      "why": "Backend stack at Microsoft-partner companies, banking and enterprise product teams.",
+      "levels": {
+        "1": "Write classes, collections and LINQ basics.",
+        "2": "Build a CRUD API with ASP.NET and Entity Framework.",
+        "3": "Explain async/await, DI, middleware and EF performance.",
+        "4": "Design multi-service .NET systems and optimise hot paths."
+      },
+      "resources": [
+        { "title": "Microsoft Learn — C#", "url": "https://learn.microsoft.com/en-us/dotnet/csharp/", "cost": "free" },
+        { "title": "ASP.NET Core Tutorials", "url": "https://learn.microsoft.com/en-us/aspnet/core/tutorials/", "cost": "free" }
+      ],
+      "resumeKeywords": ["C#", ".NET", "ASP.NET", "Entity Framework"]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend Engineering",
+      "category": "Engineering",
+      "icon": "▤",
+      "keywords": ["frontend", "front-end", "front end", "html", "css", "responsive design", "accessibility", "ui development", "web development"],
+      "why": "Every product company needs it; strong UI engineers are scarcer than backend generalists.",
+      "levels": {
+        "1": "Build a static page with semantic HTML and CSS.",
+        "2": "Build a responsive multi-page UI; use Flexbox/Grid and fetch data.",
+        "3": "Ship a React app with routing, state, forms and accessibility.",
+        "4": "Own design systems, performance budgets and cross-browser edge cases."
+      },
+      "resources": [
+        { "title": "MDN — Learn Web Development", "url": "https://developer.mozilla.org/en-US/docs/Learn", "cost": "free" },
+        { "title": "web.dev — Learn", "url": "https://web.dev/learn", "cost": "free" },
+        { "title": "Frontend Mentor", "url": "https://www.frontendmentor.io/", "cost": "freemium" }
+      ],
+      "resumeKeywords": ["HTML5", "CSS3", "React", "Responsive Design"]
+    },
+    {
+      "id": "backend",
+      "name": "Backend Engineering",
+      "category": "Engineering",
+      "icon": "◧",
+      "keywords": ["backend", "back-end", "back end", "rest api", "restful", "api development", "spring boot", "node.js", "django", "flask", "microservices?"],
+      "why": "The largest technical role family in the dataset. Almost every product role expects API + DB fluency.",
+      "levels": {
+        "1": "Understand HTTP verbs, JSON and a basic server.",
+        "2": "Build a CRUD REST API with auth and validation.",
+        "3": "Design APIs with pagination, caching, logging and tests; use a queue where needed.",
+        "4": "Design idempotent, observable, horizontally scalable services and handle failures."
+      },
+      "resources": [
+        { "title": "roadmap.sh — Backend", "url": "https://roadmap.sh/backend", "cost": "free" },
+        { "title": "Node.js — Learn", "url": "https://nodejs.org/en/learn", "cost": "free" },
+        { "title": "Spring Guides", "url": "https://spring.io/guides", "cost": "free" }
+      ],
+      "resumeKeywords": ["REST API", "Backend", "Microservices", "Node.js"]
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile Development",
+      "category": "Engineering",
+      "icon": "▢",
+      "keywords": ["android", "ios", "flutter", "react native", "swift", "kotlin", "mobile app", "objective c"],
+      "why": "A smaller but well-paid track; often open to strong CSE generalists.",
+      "levels": {
+        "1": "Know the mobile lifecycle and basic UI components.",
+        "2": "Build a screen with navigation and API calls.",
+        "3": "Ship a Play Store/App Store app with offline storage and state handling.",
+        "4": "Optimise startup, memory and release pipelines; handle platform edge cases."
+      },
+      "resources": [
+        { "title": "Android Developers — Guides", "url": "https://developer.android.com/guide", "cost": "free" },
+        { "title": "React Native — Docs", "url": "https://reactnative.dev/docs/getting-started", "cost": "free" },
+        { "title": "Flutter — Get Started", "url": "https://docs.flutter.dev/get-started", "cost": "free" }
+      ],
+      "resumeKeywords": ["Android", "Flutter", "React Native", "Mobile Apps"]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud Platforms",
+      "category": "Cloud & Ops",
+      "icon": "☁",
+      "keywords": ["aws", "azure", "gcp", "google cloud", "cloud platform", "cloud computing", "ec2", "s3", "lambda", "cloud-native"],
+      "why": "Now assumed for backend/devops roles and explicitly listed in a large share of JDs.",
+      "levels": {
+        "1": "Know compute/storage/networking primitives of one provider.",
+        "2": "Deploy a small app with a managed DB and object storage; use IAM basics.",
+        "3": "Design a 3-tier cloud app with autoscaling, monitoring and cost awareness.",
+        "4": "Architect multi-service, multi-region systems with security and DR."
+      },
+      "resources": [
+        { "title": "AWS Skill Builder (free tier)", "url": "https://skillbuilder.aws/", "cost": "free" },
+        { "title": "Microsoft Learn — Azure", "url": "https://learn.microsoft.com/en-us/training/azure/", "cost": "free" },
+        { "title": "Google Cloud Skills Boost", "url": "https://www.cloudskillsboost.google/", "cost": "freemium" }
+      ],
+      "resumeKeywords": ["AWS", "Azure", "Cloud", "Serverless"]
+    },
+    {
+      "id": "devops",
+      "name": "DevOps & CI/CD",
+      "category": "Cloud & Ops",
+      "icon": "⚙",
+      "keywords": ["devops", "docker", "kubernetes", "k8s", "jenkins", "ci/cd", "cicd", "terraform", "ansible", "github actions", "gitlab ci"],
+      "why": "Platform/SRE roles demand it; backend roles increasingly expect Docker + CI basics.",
+      "levels": {
+        "1": "Understand containers, images and a CI pipeline.",
+        "2": "Dockerise an app and run a basic GitHub Actions workflow.",
+        "3": "Write a multi-stage Dockerfile, deploy to a cluster and add monitoring.",
+        "4": "Design IaC, rollout/rollback, secrets and observability for production."
+      },
+      "resources": [
+        { "title": "Docker — Get Started", "url": "https://docs.docker.com/get-started/", "cost": "free" },
+        { "title": "Kubernetes Tutorials", "url": "https://kubernetes.io/docs/tutorials/", "cost": "free" },
+        { "title": "roadmap.sh — DevOps", "url": "https://roadmap.sh/devops", "cost": "free" }
+      ],
+      "resumeKeywords": ["Docker", "Kubernetes", "CI/CD", "Terraform"]
+    },
+    {
+      "id": "linux",
+      "name": "Linux / Shell",
+      "category": "Cloud & Ops",
+      "icon": "🐧",
+      "keywords": ["linux", "unix", "shell scripting", "bash", "ubuntu", "rhel"],
+      "why": "You will deploy and debug on Linux in any backend/infra role. Also common in support engineer JDs.",
+      "levels": {
+        "1": "Navigate the filesystem and use common commands.",
+        "2": "Write a small bash script; manage permissions and processes.",
+        "3": "Debug CPU/memory/network issues with top/ps/ss/tail; use cron and systemd.",
+        "4": "Harden servers, tune kernels/limits and automate fleet operations."
+      },
+      "resources": [
+        { "title": "Linux Journey", "url": "https://linuxjourney.com/", "cost": "free" },
+        { "title": "OverTheWire Bandit", "url": "https://overthewire.org/wargames/bandit/", "cost": "free" },
+        { "title": "Ubuntu Tutorials", "url": "https://ubuntu.com/tutorials", "cost": "free" }
+      ],
+      "resumeKeywords": ["Linux", "Bash", "Shell Scripting"]
+    },
+    {
+      "id": "git",
+      "name": "Git & Version Control",
+      "category": "Cloud & Ops",
+      "icon": "⎇",
+      "keywords": ["git", "github", "gitlab", "bitbucket", "version control"],
+      "why": "Non-negotiable day-one skill; interviewers ask how you handle branches, conflicts and reviews.",
+      "levels": {
+        "1": "Clone, commit, push and pull.",
+        "2": "Branch, merge, resolve conflicts and write useful commit messages.",
+        "3": "Rebase, cherry-pick, bisect and use PR review workflow.",
+        "4": "Design branching strategy, hooks and monorepo/release workflows."
+      },
+      "resources": [
+        { "title": "Pro Git (free book)", "url": "https://git-scm.com/book/en/v2", "cost": "free" },
+        { "title": "Learn Git Branching", "url": "https://learngitbranching.js.org/", "cost": "free" },
+        { "title": "GitHub Skills", "url": "https://skills.github.com/", "cost": "free" }
+      ],
+      "resumeKeywords": ["Git", "GitHub", "Version Control", "Code Review"]
+    },
+    {
+      "id": "testing",
+      "name": "Testing & QA Automation",
+      "category": "Cloud & Ops",
+      "icon": "✓",
+      "keywords": ["testing", "qa", "selenium", "automation testing", "test cases?", "unit test", "pytest", "junit", "playwright", "manual testing", "quality assurance"],
+      "why": "Every serious team wants engineers who test; QA/SDET roles are a lower-competition entry point.",
+      "levels": {
+        "1": "Know test levels and write a simple unit test.",
+        "2": "Write unit + integration tests with mocks for a CRUD app.",
+        "3": "Automate E2E with Playwright/Selenium and wire tests into CI.",
+        "4": "Design test strategy, flakiness controls and performance/regression suites."
+      },
+      "resources": [
+        { "title": "Playwright — Docs", "url": "https://playwright.dev/docs/intro", "cost": "free" },
+        { "title": "Selenium — Docs", "url": "https://www.selenium.dev/documentation/", "cost": "free" },
+        { "title": "pytest — Docs", "url": "https://docs.pytest.org/en/stable/", "cost": "free" }
+      ],
+      "resumeKeywords": ["Unit Testing", "Automation", "Playwright", "Selenium"]
+    },
+    {
+      "id": "security",
+      "name": "Cybersecurity",
+      "category": "Cloud & Ops",
+      "icon": "🛡",
+      "keywords": ["cybersecurity", "cyber security", "security", "firewall", "penetration", "vulnerability", "siem", "soc", "encryption", "owasp", "network security"],
+      "why": "Growing demand in banking/IT; certifications and labs matter more than a degree here.",
+      "levels": {
+        "1": "Know CIA triad, common attacks and OWASP Top 10.",
+        "2": "Use a vulnerability scanner and explain authn/authz basics.",
+        "3": "Complete labs on web/network exploitation and write a clear report.",
+        "4": "Design defence-in-depth, threat models and incident response."
+      },
+      "resources": [
+        { "title": "TryHackMe", "url": "https://tryhackme.com/", "cost": "freemium" },
+        { "title": "OWASP Top 10", "url": "https://owasp.org/www-project-top-ten/", "cost": "free" },
+        { "title": "PortSwigger Web Security Academy", "url": "https://portswigger.net/web-security", "cost": "free" }
+      ],
+      "resumeKeywords": ["Cybersecurity", "OWASP", "Penetration Testing", "SIEM"]
+    },
+    {
+      "id": "ml",
+      "name": "Machine Learning",
+      "category": "Data & AI",
+      "icon": "◉",
+      "keywords": ["machine learning", "\\bml\\b", "supervised", "regression", "classification", "scikit", "tensorflow", "pytorch", "model training", "statistics"],
+      "why": "Core requirement for data scientist/ML engineer roles; a plus for backend roles in AI-first companies.",
+      "levels": {
+        "1": "Know supervised vs unsupervised and train/test split.",
+        "2": "Train and evaluate a model on tabular data with scikit-learn.",
+        "3": "Explain bias/variance, metrics, feature engineering and validation strategy.",
+        "4": "Design production ML pipelines, monitor drift and optimise models end-to-end."
+      },
+      "resources": [
+        { "title": "Andrew Ng — ML Specialization (audit)", "url": "https://www.coursera.org/specializations/machine-learning-introduction", "cost": "free audit" },
+        { "title": "scikit-learn User Guide", "url": "https://scikit-learn.org/stable/user_guide.html", "cost": "free" },
+        { "title": "Kaggle Learn", "url": "https://www.kaggle.com/learn", "cost": "free" }
+      ],
+      "resumeKeywords": ["Machine Learning", "scikit-learn", "Model Evaluation", "Python"]
+    },
+    {
+      "id": "genai",
+      "name": "AI / GenAI & LLMs",
+      "category": "Data & AI",
+      "icon": "✦",
+      "keywords": ["genai", "generative ai", "\\bllms?\\b", "large language models?", "nlp", "prompt engineering", "langchain", "\\brag\\b", "transformers", "computer vision", "deep learning", "ai/ml", "artificial intelligence"],
+      "why": "The fastest-growing keyword in 2025–27 JDs. Even non-AI roles now ask for 'familiarity with AI tools'.",
+      "levels": {
+        "1": "Use ChatGPT/Copilot effectively and know hallucination/limitations.",
+        "2": "Call an LLM API and build a simple RAG or classification script.",
+        "3": "Build a RAG app with embeddings, evaluation and guardrails.",
+        "4": "Fine-tune/optimise models, design evals and production AI systems."
+      },
+      "resources": [
+        { "title": "DeepLearning.AI Short Courses", "url": "https://www.deeplearning.ai/short-courses/", "cost": "free" },
+        { "title": "Hugging Face Course", "url": "https://huggingface.co/learn", "cost": "free" },
+        { "title": "Prompt Engineering Guide", "url": "https://www.promptingguide.ai/", "cost": "free" }
+      ],
+      "resumeKeywords": ["Generative AI", "LLM", "RAG", "Prompt Engineering"]
+    },
+    {
+      "id": "data-engineering",
+      "name": "Data Engineering",
+      "category": "Data & AI",
+      "icon": "⛁",
+      "keywords": ["data engineer", "etl", "elt", "spark", "pyspark", "hadoop", "kafka", "data pipeline", "snowflake", "databricks", "big data", "data warehouse", "data lake"],
+      "why": "A high-pay, lower-competition track that values SQL + Python + pipeline thinking over DSA.",
+      "levels": {
+        "1": "Know batch vs streaming and the ETL lifecycle.",
+        "2": "Build a small pipeline: ingest CSV/API → transform → warehouse table.",
+        "3": "Use Spark/Kafka, partitioning and orchestration (Airflow) on a real dataset.",
+        "4": "Design reliable, idempotent, cost-efficient pipelines with SLA and lineage."
+      },
+      "resources": [
+        { "title": "DataTalksClub DE Zoomcamp", "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp", "cost": "free" },
+        { "title": "Spark Docs", "url": "https://spark.apache.org/docs/latest/", "cost": "free" },
+        { "title": "Kafka Docs", "url": "https://kafka.apache.org/documentation/", "cost": "free" }
+      ],
+      "resumeKeywords": ["ETL", "Spark", "Kafka", "Data Pipelines"]
+    },
+    {
+      "id": "data-analysis",
+      "name": "Data Analysis & BI",
+      "category": "Data & AI",
+      "icon": "▥",
+      "keywords": ["data analysis", "analytics", "power bi", "tableau", "excel", "statistics", "pandas", "numpy", "data visualization", "dashboard"],
+      "why": "The backbone of analyst/consulting roles; also the easiest non-CS lever for business-side placements.",
+      "levels": {
+        "1": "Clean a spreadsheet and make basic charts.",
+        "2": "Use SQL + Excel/Power BI to answer a business question end-to-end.",
+        "3": "Design a dashboard, choose the right metric and defend the insight.",
+        "4": "Build models/forecasts and drive decisions with experiment design."
+      },
+      "resources": [
+        { "title": "Kaggle Learn — Pandas/Data Viz", "url": "https://www.kaggle.com/learn", "cost": "free" },
+        { "title": "Google Data Analytics (audit)", "url": "https://www.coursera.org/professional-certificates/google-data-analytics", "cost": "free audit" },
+        { "title": "Power BI Learning", "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi", "cost": "free" }
+      ],
+      "resumeKeywords": ["Data Analysis", "Power BI", "SQL", "Dashboards"]
+    },
+    {
+      "id": "uiux",
+      "name": "UI/UX & Product Design",
+      "category": "Product & Business",
+      "icon": "✎",
+      "keywords": ["ui/ux", "ux", "figma", "adobe xd", "user research", "wireframe", "prototyping", "design thinking", "product design", "usability"],
+      "why": "Product/growth roles ask for it; a portfolio of 2–3 case studies beats certificates.",
+      "levels": {
+        "1": "Know heuristics and basic visual hierarchy.",
+        "2": "Recreate a flow in Figma with wireframes and a simple prototype.",
+        "3": "Run a small usability test and iterate; build a case-study portfolio.",
+        "4": "Own a design system and measurable product outcomes."
+      },
+      "resources": [
+        { "title": "Figma — Resource Library", "url": "https://www.figma.com/resource-library/", "cost": "free" },
+        { "title": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/", "cost": "free" },
+        { "title": "Google UX Design (audit)", "url": "https://www.coursera.org/professional-certificates/google-ux-design", "cost": "free audit" }
+      ],
+      "resumeKeywords": ["UI/UX", "Figma", "Wireframing", "User Research"]
+    },
+    {
+      "id": "agile",
+      "name": "Agile / SDLC",
+      "category": "Product & Business",
+      "icon": "↻",
+      "keywords": ["agile", "scrum", "sdlc", "jira", "kanban", "waterfall", "software development lifecycle", "sprint"],
+      "why": "Interviewers use it to check you can work in a team; consulting roles test it explicitly.",
+      "levels": {
+        "1": "Know sprint, standup, backlog and SDLC phases.",
+        "2": "Explain your role in a team project using Agile terms.",
+        "3": "Run a sprint board, write user stories and estimate work.",
+        "4": "Improve delivery metrics and coach a team through process change."
+      },
+      "resources": [
+        { "title": "Atlassian Agile Coach", "url": "https://www.atlassian.com/agile", "cost": "free" },
+        { "title": "Scrum Guide", "url": "https://scrumguides.org/", "cost": "free" }
+      ],
+      "resumeKeywords": ["Agile", "Scrum", "SDLC", "Jira"]
+    },
+    {
+      "id": "communication",
+      "name": "Communication & Client Handling",
+      "category": "Product & Business",
+      "icon": "🗣",
+      "keywords": ["communication", "presentation", "stakeholder", "client", "written", "verbal", "interpersonal", "collaborate", "teamwork"],
+      "why": "The most common non-technical requirement in the dataset, especially for consulting/analyst roles.",
+      "levels": {
+        "1": "Explain a project clearly in 2 minutes.",
+        "2": "Write a crisp README/email and present in a team standup.",
+        "3": "Present to a non-technical audience and handle Q&A under pressure.",
+        "4": "Lead client workshops and negotiate scope/trade-offs."
+      },
+      "resources": [
+        { "title": "Google — Technical Writing", "url": "https://developers.google.com/tech-writing", "cost": "free" },
+        { "title": "Toastmasters", "url": "https://www.toastmasters.org/", "cost": "paid club" },
+        { "title": "Harvard Business Review — Communication", "url": "https://hbr.org/topic/subject/communication", "cost": "freemium" }
+      ],
+      "resumeKeywords": ["Communication", "Presentation", "Stakeholder Management", "Teamwork"]
+    },
+    {
+      "id": "aptitude",
+      "name": "Aptitude & Logical Reasoning",
+      "category": "DSA & Problem Solving",
+      "icon": "∑",
+      "keywords": ["aptitude", "quantitative", "logical reasoning", "analytical skills", "problem solving", "puzzles"],
+      "why": "The first round at TCS/Infosys/Wipro/Cognizant and many core companies. Cheap to prepare, easy to clear.",
+      "levels": {
+        "1": "Refresh percentages, ratios, averages and series.",
+        "2": "Solve placement-level quant/logical sets at 1.5 min/question.",
+        "3": "Score consistently 80%+ in timed mocks.",
+        "4": "Handle puzzle rounds and case-style guesstimates."
+      },
+      "resources": [
+        { "title": "IndiaBix Aptitude", "url": "https://www.indiabix.com/aptitude/questions-and-answers/", "cost": "free" },
+        { "title": "PrepInsta Placement Papers", "url": "https://prepinsta.com/", "cost": "free" }
+      ],
+      "resumeKeywords": ["Aptitude", "Logical Reasoning", "Analytical Skills"]
+    },
+    {
+      "id": "business",
+      "name": "Business, Sales & Finance",
+      "category": "Product & Business",
+      "icon": "↗",
+      "keywords": ["business development", "sales", "marketing", "finance", "accounting", "market research", "crm", "operations", "supply chain", "consulting", "strategy", "stakeholder"],
+      "why": "Covers analyst/consulting/BD roles that hire engineers for domain-heavy work.",
+      "levels": {
+        "1": "Know the business model and key metrics of a company.",
+        "2": "Build a market/competitor analysis or sales pitch deck.",
+        "3": "Run a case interview structure and defend a recommendation with data.",
+        "4": "Own a P&L or growth target and design the operating plan."
+      },
+      "resources": [
+        { "title": "HubSpot Academy", "url": "https://academy.hubspot.com/", "cost": "free" },
+        { "title": "CFI — Free Finance Courses", "url": "https://corporatefinanceinstitute.com/collections/", "cost": "freemium" },
+        { "title": "Investopedia", "url": "https://www.investopedia.com/", "cost": "free" }
+      ],
+      "resumeKeywords": ["Business Analysis", "Market Research", "Sales", "Finance"]
+    },
+    {
+      "id": "embedded",
+      "name": "Embedded / IoT / VLSI",
+      "category": "Hardware & Core",
+      "icon": "⚡",
+      "keywords": ["embedded", "microcontroller", "arduino", "iot", "vlsi", "verilog", "fpga", "pcb", "matlab", "simulink", "firmware", "rtos"],
+      "why": "Core for automotive/electronics companies (Valeo, Bosch, Qualcomm-type roles) hiring from SRM.",
+      "levels": {
+        "1": "Know microcontroller basics, GPIO and serial protocols.",
+        "2": "Build an Arduino/ESP32 project with sensors and I2C/SPI.",
+        "3": "Write interrupt-driven firmware and debug with a logic analyser.",
+        "4": "Design RTOS-based or FPGA systems with timing/power constraints."
+      },
+      "resources": [
+        { "title": "Arduino — Learn", "url": "https://docs.arduino.cc/learn/", "cost": "free" },
+        { "title": "FreeRTOS", "url": "https://www.freertos.org/", "cost": "free" },
+        { "title": "NPTEL — Embedded Systems", "url": "https://nptel.ac.in/courses/108102045", "cost": "free" }
+      ],
+      "resumeKeywords": ["Embedded Systems", "IoT", "Firmware", "Microcontrollers"]
+    },
+    {
+      "id": "core-engineering",
+      "name": "Core Engineering (CAD/Mechanical)",
+      "category": "Hardware & Core",
+      "icon": "⚙",
+      "keywords": ["autocad", "solidworks", "catia", "ansys", "cad", "mechanical", "civil", "electrical", "manufacturing", "lean", "six sigma", "plc", "production"],
+      "why": "For core-branch roles the portal lists (GET/graduate trainee in manufacturing, automotive, energy).",
+      "levels": {
+        "1": "Know the domain fundamentals and one CAD/tool.",
+        "2": "Complete a guided design/simulation project.",
+        "3": "Defend design choices and do a real internship project.",
+        "4": "Own a system-level design with cost/manufacturing constraints."
+      },
+      "resources": [
+        { "title": "MIT OpenCourseWare — Engineering", "url": "https://ocw.mit.edu/search/", "cost": "free" },
+        { "title": "NPTEL — Engineering", "url": "https://nptel.ac.in/courses", "cost": "free" },
+        { "title": "SolidWorks Tutorials", "url": "https://www.solidworks.com/support/training/tutorials", "cost": "free" }
+      ],
+      "resumeKeywords": ["AutoCAD", "SolidWorks", "CAD", "Manufacturing"]
+    },
+    {
+      "id": "sap",
+      "name": "SAP / ERP",
+      "category": "Product & Business",
+      "icon": "▦",
+      "keywords": ["sap", "erp", "abap", "fico", "mm module", "s/4hana"],
+      "why": "Large in consulting/IT services; SAP-functional roles often hire engineers with domain training.",
+      "levels": {
+        "1": "Know what ERP and core SAP modules do.",
+        "2": "Complete an introductory SAP module course.",
+        "3": "Map a business process to SAP transactions and explain configuration.",
+        "4": "Lead an implementation/rollout workstream."
+      },
+      "resources": [
+        { "title": "openSAP", "url": "https://open.sap.com/", "cost": "free" },
+        { "title": "SAP Learning", "url": "https://learning.sap.com/", "cost": "freemium" }
+      ],
+      "resumeKeywords": ["SAP", "ERP", "SAP MM", "Business Process"]
+    }
+  ]
+}
