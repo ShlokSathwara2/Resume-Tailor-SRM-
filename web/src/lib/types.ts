@@ -102,6 +102,12 @@ export type Profile = {
   active_backlogs: number | null;
   graduation_date: string | null;
   branch: string | null;
+  full_name: string | null;
+  phone: string | null;
+  location: string | null;
+  github_url: string | null;
+  linkedin_url: string | null;
+  portfolio_url: string | null;
   updated_at: string | null;
 };
 
@@ -112,6 +118,15 @@ export type ProfileInput = {
   active_backlogs: number | null;
   graduation_date: string | null;
   branch: string | null;
+};
+
+export type ProfileIdentityInput = {
+  full_name: string | null;
+  phone: string | null;
+  location: string | null;
+  github_url: string | null;
+  linkedin_url: string | null;
+  portfolio_url: string | null;
 };
 
 export type TargetFactor = {
@@ -559,4 +574,56 @@ export type RewriteInput = {
   jd_id?: string;
   style?: RewriteStyle;
   provider?: "auto" | "deterministic";
+};
+
+export type RenderBulletInput = {
+  index: number;
+  text: string;
+};
+
+export type RenderItemInput = {
+  item_id: string;
+  bullets: RenderBulletInput[];
+};
+
+export type RenderInput = {
+  company_id: string;
+  jd_id?: string;
+  page_budget: 1 | 2;
+  items: RenderItemInput[];
+};
+
+export type RenderCheck = {
+  key: string;
+  label: string;
+  passed: boolean;
+  detail: string;
+};
+
+export type RenderLink = {
+  url: string;
+  present: boolean;
+  visible: boolean;
+  status: number | null;
+  reachable: boolean | null;
+  detail: string | null;
+};
+
+export type RenderResult = {
+  filename_base: string;
+  pdf_filename: string;
+  docx_filename: string;
+  pdf_base64: string;
+  docx_base64: string;
+  page_count: number;
+  page_budget: number;
+  layout: "standard" | "compact";
+  passed: boolean;
+  checks: RenderCheck[];
+  links: RenderLink[];
+  section_count: number;
+  item_count: number;
+  bullet_count: number;
+  rewrite_count: number;
+  notes: string[];
 };

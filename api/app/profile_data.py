@@ -6,7 +6,8 @@ from psycopg import AsyncConnection
 
 PROFILE_COLUMNS = """
 id, tenth_percent, twelfth_percent, cgpa, active_backlogs,
-graduation_date, branch, updated_at
+graduation_date, branch, full_name, phone, location,
+github_url, linkedin_url, portfolio_url, updated_at
 """
 
 

@@ -145,6 +145,14 @@ async def _assert_public_host(hostname: str) -> None:
             )
 
 
+async def ensure_public_url(url: str) -> str:
+    """Validate an http(s) URL and require its host to resolve publicly."""
+    parts = _validate_url(url)
+    assert parts.hostname is not None
+    await _assert_public_host(parts.hostname)
+    return url.strip()
+
+
 def _charset(content_type: str | None) -> str:
     if content_type:
         match = re.search(r"charset=([A-Za-z0-9._-]+)", content_type)

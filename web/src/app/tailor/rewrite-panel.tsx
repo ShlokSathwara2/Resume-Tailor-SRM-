@@ -85,15 +85,24 @@ function SubmitButton({ hasResult }: { hasResult: boolean }) {
   );
 }
 
+export type ApprovedBullet = {
+  index: number;
+  text: string;
+};
+
 export function RewritePanel({
   item,
   companyId,
   jdId,
+  approved,
+  onApprovedChange,
   onClose,
 }: {
   item: TailorItem;
   companyId: string;
   jdId?: string;
+  approved: ApprovedBullet[];
+  onApprovedChange: (bullets: ApprovedBullet[]) => void;
   onClose: () => void;
 }) {
   const [state, formAction] = useActionState<RewriteActionState, FormData>(
@@ -213,6 +222,8 @@ export function RewritePanel({
                 .map((bullet) => bullet.suggested)
                 .join("¦")}`}
               data={state.data}
+              initialApproved={approved}
+              onApprovedChange={onApprovedChange}
             />
           ) : (
             <div className="mt-5 space-y-3 rounded-2xl border border-dashed border-white/10 px-4 py-6">
@@ -247,9 +258,65 @@ export function RewritePanel({
   );
 }
 
-function RewriteResults({ data }: { data: RewritePreview }) {
-  const [edits, setEdits] = useState<Record<number, string>>({});
-  const [locked, setLocked] = useState<Record<number, boolean>>({});
+function RewriteResults({
+  data,
+  initialApproved,
+  onApprovedChange,
+}: {
+  data: RewritePreview;
+  initialApproved: ApprovedBullet[];
+  onApprovedChange: (bullets: ApprovedBullet[]) => void;
+}) {
+  const valid = new Set(data.bullets.map((bullet) => bullet.index));
+  const blocked = new Set(
+    data.bullets.filter((bullet) => bullet.blocked).map((bullet) => bullet.index),
+  );
+  const [edits, setEdits] = useState<Record<number, string>>(() => {
+    const next: Record<number, string> = {};
+    for (const bullet of initialApproved) {
+      if (valid.has(bullet.index) && !blocked.has(bullet.index)) {
+        next[bullet.index] = bullet.text;
+      }
+    }
+    return next;
+  });
+  const [locked, setLocked] = useState<Record<number, boolean>>(() => {
+    const next: Record<number, boolean> = {};
+    for (const bullet of initialApproved) {
+      if (valid.has(bullet.index) && !blocked.has(bullet.index)) {
+        next[bullet.index] = true;
+      }
+    }
+    return next;
+  });
+
+  function emit(
+    nextLocked: Record<number, boolean>,
+    nextEdits: Record<number, string>,
+  ) {
+    const bullets: ApprovedBullet[] = [];
+    for (const bullet of data.bullets) {
+      if (bullet.blocked || !nextLocked[bullet.index]) continue;
+      const text = (nextEdits[bullet.index] ?? bullet.suggested).trim();
+      if (text) bullets.push({ index: bullet.index, text });
+    }
+    onApprovedChange(bullets);
+  }
+
+  function toggleLock(index: number) {
+    const nextLocked = { ...locked, [index]: !locked[index] };
+    setLocked(nextLocked);
+    emit(nextLocked, edits);
+  }
+
+  function reset(index: number) {
+    const nextEdits = { ...edits };
+    delete nextEdits[index];
+    const nextLocked = { ...locked, [index]: false };
+    setEdits(nextEdits);
+    setLocked(nextLocked);
+    emit(nextLocked, nextEdits);
+  }
 
   return (
     <div className="mt-5 space-y-4">
@@ -290,23 +357,8 @@ function RewriteResults({ data }: { data: RewritePreview }) {
             onDraftChange={(value) =>
               setEdits((previous) => ({ ...previous, [bullet.index]: value }))
             }
-            onToggleLock={() =>
-              setLocked((previous) => ({
-                ...previous,
-                [bullet.index]: !previous[bullet.index],
-              }))
-            }
-            onReset={() => {
-              setEdits((previous) => {
-                const next = { ...previous };
-                delete next[bullet.index];
-                return next;
-              });
-              setLocked((previous) => ({
-                ...previous,
-                [bullet.index]: false,
-              }));
-            }}
+            onToggleLock={() => toggleLock(bullet.index)}
+            onReset={() => reset(bullet.index)}
           />
         ))
       ) : (

@@ -128,6 +128,7 @@ async def load_tailor_context(
     return {
         "company": company,
         "jd_row": jd_row,
+        "profile": dict(profile_row) if profile_row else {},
         "parsed": parsed,
         "comparison": comparison,
         "cycle": cycle,

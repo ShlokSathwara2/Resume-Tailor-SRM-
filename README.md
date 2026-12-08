@@ -7,7 +7,8 @@ eligibility verdicts and explainable target-cycle priority lists; Phase 4 adds
 deterministic live-JD parsing and a read-only JD-vs-profile comparison; Phase 5
 adds the `/tailor` relevance preview — a read-only selection layer over the
 master resume; Phase 6 adds the guardrailed rewrite engine and the side-by-side
-rewrite drawer.
+rewrite drawer; Phase 7 adds the one-column ATS-safe PDF/DOCX export, resume
+identity fields, and automated ATS/link checks.
 
 - **Web:** Next.js 16 App Router
 - **API:** FastAPI
@@ -157,6 +158,35 @@ The browser never sees a database credential. Mutating a non-resume table as
 - No rewrite is persisted yet. Edited and locked drafts live in the open drawer
   for the current view.
 
+## What is in Phase 7
+
+- `POST /api/render/tailored` builds a one-column, ATS-safe PDF (ReportLab) and
+  DOCX (python-docx) from the selected, ordered items plus locked rewrites. It
+  is read-only: no selection, rewrite, profile or JD row is written.
+- Standard sections in fixed order: Education, Experience, Projects, Research,
+  Achievements, Certifications, Skills. No tables, text boxes, icons or images;
+  dates use one `Mon YYYY` format, and skills are ordered by JD relevance from
+  skills already claimed by the selected items.
+- Contact details live in the body, never in a header or footer. Full name,
+  phone, location and GitHub/LinkedIn/portfolio links are editable at
+  `/resume#identity` (migration `008_profile_identity`). The filename is built
+  from the full name, e.g. `FirstName-LastName-Resume.pdf`.
+- The exported PDF is checked automatically: page budget, selectable text,
+  heading and item order after extraction, contact body-only, single-column
+  structure, date format and filename.
+- Every profile/item link is checked as a PDF annotation and resolved over the
+  network. 401/403/405/429 responses count as reachable; 404/410, 5xx, DNS and
+  timeout failures do not. Link checks use the same public-host/SSRF guard as
+  JD fetching.
+- Locked rewrites are re-validated with the Phase 6 honesty guardrails on the
+  server before rendering. A new number, tool, skill or entity rejects the
+  build; the client cannot bypass this.
+- The `/tailor` export drawer shows each ATS check, per-link status, page count,
+  layout and PDF/DOCX download buttons. New API dependencies:
+  `reportlab`, `python-docx` and `pypdf`.
+- Uploaded-resume import parsing is deferred (the roadmap's cut line); identity
+  and master-resume items are entered through the existing forms.
+
 ## Local development
 
 ### Database and API
@@ -214,8 +244,9 @@ npm run build
 
 The API suite includes proof-bank CRUD, validation, warning behavior, readiness
 shape, eligibility edge cases, priority-factor math, JD parser fixtures, merge
-precedence, SSRF guards, and direct database-role checks. The role tests need the
-local `app_reader` and `app_writer` roles; the parser and merge tests do not.
+precedence, SSRF guards, direct database-role checks, rewrite guardrails and
+render/ATS checks. The role tests need the local `app_reader` and `app_writer`
+roles; the parser, rewrite and render tests do not.
 
 ## Neon Postgres
 

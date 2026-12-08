@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from ..auth import AuthenticatedUser, require_user
 from ..db import Database
 from ..profile_data import PROFILE_COLUMNS, fetch_profile
-from ..schemas import ProfileIn, ProfileOut
+from ..schemas import ProfileIdentityIn, ProfileIn, ProfileOut
 
 router = APIRouter()
 
@@ -63,6 +63,48 @@ async def update_profile(
                         payload.active_backlogs,
                         payload.graduation_date,
                         payload.branch,
+                    ),
+                )
+            ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=500, detail="Profile could not be saved")
+    return ProfileOut(**row)
+
+
+@router.put("/identity", response_model=ProfileOut)
+async def update_identity(
+    payload: ProfileIdentityIn,
+    request: Request,
+    _user: AuthenticatedUser = Depends(require_user),
+) -> ProfileOut:
+    """Replace resume contact fields without touching academic eligibility data."""
+    db = get_writer_db(request)
+    async with db.connection() as conn:
+        async with conn.transaction():
+            row = await (
+                await conn.execute(
+                    f"""
+                    insert into applicant_profile
+                        (id, full_name, phone, location, github_url,
+                         linkedin_url, portfolio_url, updated_at)
+                    values (1, %s, %s, %s, %s, %s, %s, now())
+                    on conflict (id) do update set
+                        full_name = excluded.full_name,
+                        phone = excluded.phone,
+                        location = excluded.location,
+                        github_url = excluded.github_url,
+                        linkedin_url = excluded.linkedin_url,
+                        portfolio_url = excluded.portfolio_url,
+                        updated_at = now()
+                    returning {PROFILE_COLUMNS}
+                    """,
+                    (
+                        payload.full_name,
+                        payload.phone,
+                        payload.location,
+                        payload.github_url,
+                        payload.linkedin_url,
+                        payload.portfolio_url,
                     ),
                 )
             ).fetchone()

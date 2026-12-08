@@ -189,6 +189,12 @@ def _validate_http_url(value: str | None) -> str | None:
     parts = urlsplit(cleaned)
     if parts.scheme not in {"http", "https"} or not parts.netloc:
         raise ValueError("URL must be an absolute http(s) URL")
+    if parts.hostname is None:
+        raise ValueError("URL must include a host")
+    if parts.username is not None or parts.password is not None:
+        raise ValueError("URL must not include a username or password")
+    if any(ord(char) < 32 for char in cleaned):
+        raise ValueError("URL contains invalid characters")
     return cleaned
 
 
@@ -206,6 +212,25 @@ class ProfileIn(BaseModel):
         return _clean_optional(value)
 
 
+class ProfileIdentityIn(BaseModel):
+    full_name: str | None = Field(default=None, max_length=120)
+    phone: str | None = Field(default=None, max_length=40)
+    location: str | None = Field(default=None, max_length=120)
+    github_url: str | None = Field(default=None, max_length=500)
+    linkedin_url: str | None = Field(default=None, max_length=500)
+    portfolio_url: str | None = Field(default=None, max_length=500)
+
+    @field_validator("full_name", "phone", "location")
+    @classmethod
+    def clean_text(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
+
+    @field_validator("github_url", "linkedin_url", "portfolio_url")
+    @classmethod
+    def clean_url(cls, value: str | None) -> str | None:
+        return _validate_http_url(value)
+
+
 class ProfileOut(BaseModel):
     tenth_percent: float | None = None
     twelfth_percent: float | None = None
@@ -213,6 +238,12 @@ class ProfileOut(BaseModel):
     active_backlogs: int | None = None
     graduation_date: date | None = None
     branch: str | None = None
+    full_name: str | None = None
+    phone: str | None = None
+    location: str | None = None
+    github_url: str | None = None
+    linkedin_url: str | None = None
+    portfolio_url: str | None = None
     updated_at: datetime | None = None
 
 
@@ -288,6 +319,12 @@ def _validate_jd_url(value: str | None) -> str | None:
     parts = urlsplit(cleaned)
     if parts.scheme not in {"http", "https"} or not parts.netloc:
         raise ValueError("URL must be an absolute http(s) URL")
+    if parts.hostname is None:
+        raise ValueError("URL must include a host")
+    if parts.username is not None or parts.password is not None:
+        raise ValueError("URL must not include a username or password")
+    if any(ord(char) < 32 for char in cleaned):
+        raise ValueError("URL contains invalid characters")
     return cleaned
 
 
@@ -525,6 +562,72 @@ class RewritePreviewOut(BaseModel):
     tense: Literal["past", "present", "other"]
     provider: Literal["deterministic", "gemini", "groq"]
     bullets: list[RewriteBulletOut]
+    notes: list[str]
+
+
+class RenderBulletIn(BaseModel):
+    index: int = Field(ge=0, le=19)
+    text: str = Field(min_length=1, max_length=500)
+
+
+class RenderItemIn(BaseModel):
+    item_id: UUID
+    bullets: list[RenderBulletIn] = Field(default_factory=list, max_length=20)
+
+
+class RenderResumeIn(BaseModel):
+    company_id: UUID
+    jd_id: UUID | None = None
+    page_budget: Literal[1, 2] = 1
+    items: list[RenderItemIn] = Field(min_length=1, max_length=40)
+
+    @model_validator(mode="after")
+    def unique_items_and_bullets(self) -> RenderResumeIn:
+        seen_items: set[UUID] = set()
+        for item in self.items:
+            if item.item_id in seen_items:
+                raise ValueError("Each selected item can appear only once")
+            seen_items.add(item.item_id)
+            seen_bullets: set[int] = set()
+            for bullet in item.bullets:
+                if bullet.index in seen_bullets:
+                    raise ValueError("Each bullet can be submitted only once")
+                seen_bullets.add(bullet.index)
+        return self
+
+
+class RenderLinkOut(BaseModel):
+    url: str
+    present: bool
+    visible: bool
+    status: int | None = None
+    reachable: bool | None = None
+    detail: str | None = None
+
+
+class RenderCheckOut(BaseModel):
+    key: str
+    label: str
+    passed: bool
+    detail: str
+
+
+class RenderResumeOut(BaseModel):
+    filename_base: str
+    pdf_filename: str
+    docx_filename: str
+    pdf_base64: str
+    docx_base64: str
+    page_count: int
+    page_budget: int
+    layout: Literal["standard", "compact"]
+    passed: bool
+    checks: list[RenderCheckOut]
+    links: list[RenderLinkOut]
+    section_count: int
+    item_count: int
+    bullet_count: int
+    rewrite_count: int
     notes: list[str]
 
 

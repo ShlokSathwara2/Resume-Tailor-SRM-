@@ -2,13 +2,25 @@
 
 import { redirect } from "next/navigation";
 
-import { ApiError, previewRewrite } from "@/lib/api";
+import { ApiError, buildTailoredResume, previewRewrite } from "@/lib/api";
 import { getSessionToken } from "@/lib/session";
-import type { RewritePreview, RewriteStyle } from "@/lib/types";
+import type {
+  RenderBulletInput,
+  RenderInput,
+  RenderItemInput,
+  RenderResult,
+  RewritePreview,
+  RewriteStyle,
+} from "@/lib/types";
 
 export type RewriteActionState = {
   error?: string;
   data?: RewritePreview;
+};
+
+export type RenderActionState = {
+  error?: string;
+  data?: RenderResult;
 };
 
 function text(formData: FormData, name: string): string {
@@ -52,6 +64,85 @@ export async function rewriteItemAction(
     return {
       error:
         "The rewrite engine could not be reached. Your master resume is unchanged.",
+    };
+  }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function parseRenderInput(raw: string): RenderInput | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!isRecord(parsed)) return null;
+  const {
+    company_id: companyId,
+    jd_id: jdId,
+    page_budget: pageBudget,
+    items,
+  } = parsed;
+  if (typeof companyId !== "string" || !companyId) return null;
+  if (pageBudget !== 1 && pageBudget !== 2) return null;
+  if (!Array.isArray(items) || !items.length) return null;
+
+  const normalizedItems: RenderItemInput[] = [];
+  for (const item of items) {
+    if (!isRecord(item)) return null;
+    const itemId = item.item_id;
+    if (typeof itemId !== "string" || !itemId) return null;
+    if (!Array.isArray(item.bullets)) return null;
+    const bullets: RenderBulletInput[] = [];
+    for (const bullet of item.bullets) {
+      if (!isRecord(bullet)) return null;
+      const index = bullet.index;
+      const bulletText = bullet.text;
+      if (typeof index !== "number" || !Number.isInteger(index) || index < 0) {
+        return null;
+      }
+      if (typeof bulletText !== "string" || !bulletText.trim()) return null;
+      bullets.push({ index, text: bulletText });
+    }
+    normalizedItems.push({ item_id: itemId, bullets });
+  }
+
+  return {
+    company_id: companyId,
+    ...(typeof jdId === "string" && jdId ? { jd_id: jdId } : {}),
+    page_budget: pageBudget,
+    items: normalizedItems,
+  };
+}
+
+export async function buildResumeAction(
+  _previous: RenderActionState,
+  formData: FormData,
+): Promise<RenderActionState> {
+  const token = await getSessionToken();
+  if (!token) redirect("/login?next=/tailor");
+
+  const payload = parseRenderInput(text(formData, "payload"));
+  if (!payload) {
+    return {
+      error: "The build request was incomplete. Refresh the page and try again.",
+    };
+  }
+
+  try {
+    const data = await buildTailoredResume(token, payload);
+    return { data };
+  } catch (error) {
+    if (error instanceof ApiError) {
+      if (error.status === 401) redirect("/logout?expired=1");
+      return { error: error.message };
+    }
+    return {
+      error:
+        "The export service could not be reached. Nothing was saved — try again.",
     };
   }
 }

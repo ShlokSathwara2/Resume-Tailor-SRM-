@@ -7,12 +7,22 @@ import {
   ApiError,
   createResumeItem,
   deleteResumeItem,
+  updateProfileIdentity,
   updateResumeItem,
 } from "@/lib/api";
 import { getSessionToken } from "@/lib/session";
-import type { ResumeItemInput, ResumeKind } from "@/lib/types";
+import type {
+  ProfileIdentityInput,
+  ResumeItemInput,
+  ResumeKind,
+} from "@/lib/types";
 
 export type ResumeActionState = {
+  error?: string;
+  ok?: boolean;
+};
+
+export type IdentityActionState = {
   error?: string;
   ok?: boolean;
 };
@@ -33,6 +43,24 @@ function text(formData: FormData, name: string): string {
 
 function optionalText(formData: FormData, name: string): string | null {
   return text(formData, name) || null;
+}
+
+function optionalUrl(
+  formData: FormData,
+  name: string,
+  label: string,
+): string | null {
+  const raw = text(formData, name);
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      throw new Error("Unsupported protocol");
+    }
+  } catch {
+    throw new Error(`${label} must be a full http:// or https:// URL.`);
+  }
+  return raw;
 }
 
 function monthToDate(value: string, label: string): string | null {
@@ -155,6 +183,44 @@ export async function deleteResumeItemAction(
 
   try {
     await deleteResumeItem(token, itemId);
+  } catch (error) {
+    return failure(error);
+  }
+
+  revalidatePath("/resume");
+  return { ok: true };
+}
+
+export async function saveIdentityAction(
+  _previous: IdentityActionState,
+  formData: FormData,
+): Promise<IdentityActionState> {
+  const token = await getSessionToken();
+  if (!token) redirect("/login?next=/resume");
+
+  let payload: ProfileIdentityInput;
+  try {
+    const fullName = text(formData, "full_name");
+    if (!fullName) {
+      return {
+        error:
+          "Add your full name. It is printed on the resume and used in the filename.",
+      };
+    }
+    payload = {
+      full_name: fullName,
+      phone: text(formData, "phone") || null,
+      location: text(formData, "location") || null,
+      github_url: optionalUrl(formData, "github_url", "GitHub URL"),
+      linkedin_url: optionalUrl(formData, "linkedin_url", "LinkedIn URL"),
+      portfolio_url: optionalUrl(formData, "portfolio_url", "Portfolio URL"),
+    };
+  } catch (error) {
+    return failure(error);
+  }
+
+  try {
+    await updateProfileIdentity(token, payload);
   } catch (error) {
     return failure(error);
   }

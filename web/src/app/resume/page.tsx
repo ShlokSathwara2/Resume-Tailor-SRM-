@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { DashboardShell } from "@/components/dashboard-shell";
+import { ResumeIdentity } from "@/components/resume-identity";
 import { ResumeItems } from "@/components/resume-items";
 import { ResumeReadiness } from "@/components/resume-readiness";
 import { ResumeSkills } from "@/components/resume-skills";
-import { ApiError, fetchResume } from "@/lib/api";
+import { ApiError, fetchProfile, fetchResume } from "@/lib/api";
 import { getSessionToken, readEmailFromToken } from "@/lib/session";
 
 export const metadata: Metadata = {
@@ -32,8 +33,12 @@ export default async function ResumePage() {
   if (!token) redirect("/login");
 
   let data;
+  let profile;
   try {
-    data = await fetchResume(token);
+    [data, profile] = await Promise.all([
+      fetchResume(token),
+      fetchProfile(token),
+    ]);
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       redirect("/logout?expired=1");
@@ -80,6 +85,10 @@ export default async function ResumePage() {
             <Stat label="Best readiness" value={`${bestReadiness}%`} />
             <Stat label="Proof flags" value={proofFlags} />
           </div>
+        </div>
+
+        <div className="mt-9">
+          <ResumeIdentity profile={profile} email={email ?? ""} />
         </div>
 
         <div className="mt-9">

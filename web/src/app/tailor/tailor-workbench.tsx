@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import type {
@@ -10,7 +11,8 @@ import type {
   TailorPreview,
 } from "@/lib/types";
 
-import { RewritePanel } from "./rewrite-panel";
+import { RenderPanel } from "./render-panel";
+import { RewritePanel, type ApprovedBullet } from "./rewrite-panel";
 
 type TailoringMode = "copy" | "hide";
 
@@ -114,6 +116,7 @@ export function TailorWorkbench({
   initialCompanyId,
   initialJdId,
   initialPageBudget,
+  identityReady,
   preview,
   previewError,
 }: {
@@ -121,6 +124,7 @@ export function TailorWorkbench({
   initialCompanyId?: string;
   initialJdId?: string;
   initialPageBudget: 1 | 2;
+  identityReady: boolean;
   preview: TailorPreview | null;
   previewError: string | null;
 }) {
@@ -129,6 +133,9 @@ export function TailorWorkbench({
   const [pageBudget, setPageBudget] = useState<1 | 2>(initialPageBudget);
   const [mode, setMode] = useState<TailoringMode>("copy");
   const [rewriteItem, setRewriteItem] = useState<TailorItem | null>(null);
+  // Locked rewrite drafts, kept above the drawer so the build step can use them.
+  const [approved, setApproved] = useState<Record<string, ApprovedBullet[]>>({});
+  const [renderOpen, setRenderOpen] = useState(false);
 
   const previewItems = useMemo(() => preview?.items ?? [], [preview]);
 
@@ -174,6 +181,14 @@ export function TailorWorkbench({
 
   const capacity = preview?.line_capacity ?? 0;
   const overBudget = selectedLines > capacity;
+  const approvedTotal = useMemo(
+    () =>
+      Object.values(approved).reduce(
+        (total, bullets) => total + bullets.length,
+        0,
+      ),
+    [approved],
+  );
 
   function navigate(next: {
     companyId?: string;
@@ -197,6 +212,8 @@ export function TailorWorkbench({
     setOverrides({});
     setOrder(null);
     setRewriteItem(null);
+    setApproved({});
+    setRenderOpen(false);
     navigate({ companyId: value, jdId: null, pageBudget });
   }
 
@@ -205,6 +222,8 @@ export function TailorWorkbench({
     setOverrides({});
     setOrder(null);
     setRewriteItem(null);
+    setApproved({});
+    setRenderOpen(false);
     navigate({ pageBudget: value });
   }
 
@@ -233,7 +252,7 @@ export function TailorWorkbench({
     return (
       <div className="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-8">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-300/40 to-transparent" />
-        <p className="eyebrow">Phases 5–6 · Tailor & rewrite</p>
+        <p className="eyebrow">Phases 5–7 · Tailor, rewrite & export</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">
           Select a company to build a preview
         </h2>
@@ -241,7 +260,8 @@ export function TailorWorkbench({
           Pick a company below. The engine will use its archetype and stored
           skill overrides, plus your latest saved JD when one exists, to score
           every master-resume item and propose a selection under the page
-          budget. Open any selected item to draft a claim-safe rewrite.
+          budget. Open any selected item to draft a claim-safe rewrite, then
+          export an ATS-checked PDF and DOCX.
         </p>
 
         {previewError ? (
@@ -277,12 +297,13 @@ export function TailorWorkbench({
           </p>
         ) : null}
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           {[
             ["01", "Select", "Company archetype + overrides, or a saved JD."],
             ["02", "Rank", "Requirement overlap, keywords, proof quality."],
             ["03", "Review", "Keep/drop and reorder under the page budget."],
             ["04", "Rewrite", "Claim-safe side-by-side drafts you edit and lock."],
+            ["05", "Export", "Single-column PDF + DOCX that pass ATS checks."],
           ].map(([index, title, copy]) => (
             <div key={index} className="gradient-ring rounded-2xl p-4">
               <p className="font-mono text-[10px] text-violet-200/50">{index}</p>
@@ -294,7 +315,7 @@ export function TailorWorkbench({
 
         <div className="mt-6 rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.04] px-4 py-3 text-[11px] leading-5 text-cyan-100/50">
           Preview only. Choosing items here does not edit, overwrite or delete
-          your master resume.
+          your master resume; exports are generated on demand.
         </div>
       </div>
     );
@@ -309,7 +330,7 @@ export function TailorWorkbench({
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent" />
         <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
           <div className="min-w-0">
-            <p className="eyebrow">Tailoring workbench · Phases 5–6</p>
+            <p className="eyebrow">Tailoring workbench · Phases 5–7</p>
             <h2 className="mt-1 max-w-2xl text-2xl font-semibold tracking-tight text-white">
               {preview.company.name}
             </h2>
@@ -416,9 +437,44 @@ export function TailorWorkbench({
             className="mt-4 rounded-xl border border-rose-300/25 bg-rose-300/[0.07] px-4 py-3 text-[11px] leading-5 text-rose-100/70"
           >
             Over budget: {selectedLines} estimated lines vs {capacity} available.
-            Drop or shorten items before rendering in a later phase.
+            Drop or shorten items before building, or build anyway and let the
+            checks report the actual page count.
           </div>
         ) : null}
+
+        <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-violet-300/20 bg-[linear-gradient(120deg,rgba(76,29,149,0.22),rgba(8,145,178,0.10))] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold tracking-wide text-white/80">
+              Build the file
+            </p>
+            <p className="mt-0.5 text-[10px] leading-4 text-white/40">
+              {approvedTotal} locked rewrite
+              {approvedTotal === 1 ? "" : "s"} · {orderedSelected.length} item
+              {orderedSelected.length === 1 ? "" : "s"} · {pageBudget}-page
+              budget
+            </p>
+            {!identityReady ? (
+              <p className="mt-1 text-[10px] leading-4 text-amber-200/75">
+                Add your resume identity first —{" "}
+                <Link
+                  href="/resume#identity"
+                  className="underline underline-offset-2 hover:text-amber-100"
+                >
+                  name, contact and links
+                </Link>
+                .
+              </p>
+            ) : null}
+          </div>
+          <button
+            type="button"
+            onClick={() => setRenderOpen(true)}
+            disabled={!orderedSelected.length}
+            className="shrink-0 rounded-full bg-gradient-to-r from-violet-500 to-cyan-500 px-5 py-2.5 text-xs font-semibold text-white shadow-[0_0_24px_rgba(139,92,246,0.25)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Build ATS resume
+          </button>
+        </div>
       </section>
 
       {/* Requirements */}
@@ -504,6 +560,7 @@ export function TailorWorkbench({
                   item={item}
                   position={index + 1}
                   kept
+                  lockedCount={approved[item.id]?.length ?? 0}
                   onToggle={() => toggleItem(item.id)}
                   onRewrite={() => setRewriteItem(item)}
                   onMoveUp={index > 0 ? () => moveItem(item.id, -1) : undefined}
@@ -554,10 +611,9 @@ export function TailorWorkbench({
       </div>
 
       <p className="rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.04] px-4 py-3 text-[11px] leading-5 text-cyan-100/50">
-        Preview only. This screen scores and selects items; it does not edit,
-        overwrite or delete your master resume. Rewrites open as side-by-side
-        drafts that you can edit and lock in the panel — nothing is applied
-        automatically, and the master resume remains the source of truth.
+        Preview only. Building creates a PDF and DOCX on demand from the current
+        selection and locked drafts; it does not edit, overwrite or delete your
+        master resume or saved JD. Unlocked drafts are never included.
       </p>
 
       {rewriteItem ? (
@@ -565,7 +621,32 @@ export function TailorWorkbench({
           item={rewriteItem}
           companyId={preview.company.id}
           jdId={preview.jd?.id}
+          approved={approved[rewriteItem.id] ?? []}
+          onApprovedChange={(bullets) =>
+            setApproved((previous) => ({
+              ...previous,
+              [rewriteItem.id]: bullets,
+            }))
+          }
           onClose={() => setRewriteItem(null)}
+        />
+      ) : null}
+
+      {renderOpen ? (
+        <RenderPanel
+          companyName={preview.company.name}
+          companyId={preview.company.id}
+          jdId={preview.jd?.id}
+          pageBudget={pageBudget}
+          items={orderedSelected.map((item) => ({
+            id: item.id,
+            title: item.title,
+            lockedCount: approved[item.id]?.length ?? 0,
+          }))}
+          approved={approved}
+          identityReady={identityReady}
+          overBudget={overBudget}
+          onClose={() => setRenderOpen(false)}
         />
       ) : null}
     </div>
@@ -603,6 +684,7 @@ function ItemCard({
   item,
   position,
   kept,
+  lockedCount = 0,
   onToggle,
   onRewrite,
   onMoveUp,
@@ -611,6 +693,7 @@ function ItemCard({
   item: TailorItem;
   position?: number;
   kept: boolean;
+  lockedCount?: number;
   onToggle: () => void;
   onRewrite?: () => void;
   onMoveUp?: () => void;
@@ -639,6 +722,7 @@ function ItemCard({
             ) : null}
             <Chip tone={kindTone}>{KIND_LABELS[item.kind] ?? item.kind}</Chip>
             <Chip tone={scoreTone(item.score)}>{item.score.toFixed(1)}</Chip>
+            {lockedCount ? <Chip tone="cyan">{lockedCount} locked</Chip> : null}
             <span className="text-[10px] text-white/25">
               {item.estimated_lines} lines
             </span>

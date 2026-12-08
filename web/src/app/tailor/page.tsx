@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { DashboardShell } from "@/components/dashboard-shell";
-import { ApiError, fetchJdCompanies, fetchTailorPreview } from "@/lib/api";
+import {
+  ApiError,
+  fetchJdCompanies,
+  fetchProfile,
+  fetchTailorPreview,
+} from "@/lib/api";
 import { getSessionToken, readEmailFromToken } from "@/lib/session";
 import type { TailorPreview } from "@/lib/types";
 
@@ -31,14 +36,19 @@ export default async function TailorPage({ searchParams }: TailorPageProps) {
   if (!token) redirect("/login?next=/tailor");
 
   let companies;
+  let profile;
   try {
-    companies = await fetchJdCompanies(token);
+    [companies, profile] = await Promise.all([
+      fetchJdCompanies(token),
+      fetchProfile(token),
+    ]);
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       redirect("/logout?expired=1");
     }
     throw error;
   }
+  const identityReady = Boolean(profile.full_name?.trim());
 
   const params = await searchParams;
   const requestedCompany = first(params.company);
@@ -83,17 +93,19 @@ export default async function TailorPage({ searchParams }: TailorPageProps) {
     <DashboardShell email={email} current="tailor">
       <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
         <div>
-          <p className="eyebrow">Phases 5–6 · Rank & rewrite</p>
+          <p className="eyebrow">Phases 5–7 · Rank, rewrite & export</p>
           <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Pick a company.{" "}
-            <span className="text-gradient">See what stays, then sharpen it.</span>
+            <span className="text-gradient">
+              See what stays, sharpen it, ship the file.
+            </span>
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-white/45">
             The relevance engine scores every master-resume item against the
             merged requirement set (live JD &gt; company override &gt; archetype).
-            You choose what stays and what goes, then open claim-safe rewrites
-            that only rephrase what the item already proves. The master resume is
-            never modified.
+            You choose what stays and what goes, open claim-safe rewrites that
+            only rephrase what the item already proves, then export an
+            ATS-checked PDF and DOCX. The master resume is never modified.
           </p>
         </div>
 
@@ -125,15 +137,17 @@ export default async function TailorPage({ searchParams }: TailorPageProps) {
           initialCompanyId={initialCompanyId}
           initialJdId={requestedJd || undefined}
           initialPageBudget={pageBudget}
+          identityReady={identityReady}
           preview={preview}
           previewError={previewError}
         />
       </div>
 
       <p className="mt-10 border-t border-white/[0.06] pt-5 text-[11px] leading-5 text-white/25">
-        This is a preview. Selection, ordering and rewrite drafts are not written
-        to your master resume. Phase 6 rewrites are side-by-side suggestions:
-        edit them, lock them in the panel, and nothing is applied automatically.
+        Exports are generated on demand and are never written to your master
+        resume. Locked rewrites are re-checked by the server before they reach a
+        file; unlocked drafts and blocked suggestions are ignored. Importing an
+        existing resume is deferred to a later phase.
       </p>
     </DashboardShell>
   );

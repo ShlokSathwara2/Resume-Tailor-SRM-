@@ -287,6 +287,14 @@ Estimates are working days at evening/weekend pace and are rough. Total ≈ **34
 - Automated checks on the exported file: page count, text extraction (headings and order survive), contact info not in header/footer, **every link resolves from the exported PDF**, filename `FirstName-LastName-Resume.pdf`.
 - Import path: parse an uploaded resume into master-resume items (user reviews before saving).
 - **Done when:** approving a tailored set produces a file that passes every check.
+- **Status (2026-12-08):** shipped — one-column PDF/DOCX export from the selected,
+  ordered items plus locked rewrites; server-side rewrite revalidation; checks
+  for page budget, selectable text, heading/item order, contact body-only,
+  single-column structure, date format and filename; PDF link annotations plus
+  live URL resolution; `/resume#identity` contact fields (migration 008); and a
+  `/tailor` export drawer with downloads. 10 render/ATS tests. Import-from-upload
+  parsing deferred per the roadmap's cut list; manual identity + item entry is
+  the supported path.
 
 ### Phase 8 — Prep tab, full (5–6 days)
 See §7. Adds progress tracking, gap view, weekly plan, mock log, and sync with your existing DSA / system design / MLOps tracks.
@@ -328,7 +336,7 @@ The frontend is **not a separate phase** — it ships as a vertical slice in eve
 | 4 | JD paste/URL form, parsed-requirement review, "JD vs profile" diff |
 | 5 | Relevance chips (keep/drop), suggested item order, page-budget view |
 | 6 | Side-by-side rewrite review, approve/edit/lock, guardrail warnings |
-| 7 | Template picker, .docx/PDF export, ATS/link check results, resume-import review |
+| 7 | One-column export drawer, ATS/link check results, PDF/DOCX downloads; import review deferred |
 | 8 | Full Prep tab: progress, gap view, weekly plan, mock log, story bank |
 | 9 | Pipeline board, next action/deadline, referral tracker, offer comparison |
 | 10 | Health/backup status, stale-data badges, admin checks |

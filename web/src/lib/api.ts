@@ -7,7 +7,10 @@ import type {
   JDParseInput,
   JDParseResponse,
   Profile,
+  ProfileIdentityInput,
   ProfileInput,
+  RenderInput,
+  RenderResult,
   ResumeItem,
   ResumeItemInput,
   ResumeResponse,
@@ -227,6 +230,20 @@ export async function updateProfile(
   });
 }
 
+export async function fetchProfile(token: string): Promise<Profile> {
+  return apiRequest<Profile>("/api/profile", token, { method: "GET" });
+}
+
+export async function updateProfileIdentity(
+  token: string,
+  payload: ProfileIdentityInput,
+): Promise<Profile> {
+  return apiRequest<Profile>("/api/profile/identity", token, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
 export async function fetchTailorPreview(
   token: string,
   companyId: string,
@@ -248,6 +265,16 @@ export async function previewRewrite(
   payload: RewriteInput,
 ): Promise<RewritePreview> {
   return apiRequest<RewritePreview>("/api/rewrite", token, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function buildTailoredResume(
+  token: string,
+  payload: RenderInput,
+): Promise<RenderResult> {
+  return apiRequest<RenderResult>("/api/render/tailored", token, {
     method: "POST",
     body: JSON.stringify(payload),
   });
