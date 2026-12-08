@@ -107,6 +107,10 @@ type FollowState = {
 
 const HIDDEN_FOLLOW: FollowState = { left: 3, width: 48, visible: false };
 
+// The floating pill may spill slightly past the nav's content edge so the
+// first and last tabs can still get a centred pill instead of a clamped one.
+const EDGE_OVERFLOW = 6;
+
 function clamp(value: number, minimum: number, maximum: number): number {
   return Math.min(Math.max(value, minimum), Math.max(minimum, maximum));
 }
@@ -129,8 +133,8 @@ export function AppHeader({
     const width = Math.min(link.offsetWidth + 10, nav.clientWidth - 6);
     const left = clamp(
       link.offsetLeft - (width - link.offsetWidth) / 2,
-      3,
-      nav.clientWidth - width - 3,
+      -EDGE_OVERFLOW,
+      nav.clientWidth - width + EDGE_OVERFLOW,
     );
     setFollow({ left, width, visible: true });
   }
@@ -149,7 +153,11 @@ export function AppHeader({
     );
     const rect = nav.getBoundingClientRect();
     const rawLeft = event.clientX - rect.left - width / 2;
-    const left = clamp(rawLeft, 3, nav.clientWidth - width - 3);
+    const left = clamp(
+      rawLeft,
+      -EDGE_OVERFLOW,
+      nav.clientWidth - width + EDGE_OVERFLOW,
+    );
     setFollow({ left, width, visible: true });
   }
 
@@ -184,7 +192,9 @@ export function AppHeader({
         <nav
           aria-label="Primary"
           ref={navRef}
-          className="app-nav__tabs relative flex items-center gap-0.5 sm:gap-1"
+          className={`app-nav__tabs relative flex items-center gap-0.5 sm:gap-1 ${
+            follow.visible ? "app-nav__tabs--floating" : ""
+          }`}
           onPointerMove={handlePointerMove}
           onPointerLeave={hideFollow}
         >
@@ -224,6 +234,11 @@ export function AppHeader({
                 <span className="nav-icon__glyph transition duration-200 group-hover:scale-125 group-focus-visible:scale-125">
                   <Icon className="h-[18px] w-[18px]" />
                 </span>
+                {active ? (
+                  <span aria-hidden="true" className="nav-status">
+                    <span className="nav-status__dot" />
+                  </span>
+                ) : null}
                 <span className="nav-tooltip" role="tooltip">
                   <span className="nav-tooltip__text">{item.label}</span>
                 </span>

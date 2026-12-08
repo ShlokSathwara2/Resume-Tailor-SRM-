@@ -290,11 +290,58 @@ a {
   opacity: 0.7;
 }
 
-.nav-icon--active {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(34, 211, 238, 0.09));
+/* The static active pill lives on a pseudo-element so it can fade out of the
+   way while the floating cursor pill is on screen. */
+.nav-icon--active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.2),
+    rgba(34, 211, 238, 0.09)
+  );
   box-shadow:
     inset 0 0 0 1px rgba(196, 181, 253, 0.18),
     0 0 24px rgba(168, 85, 247, 0.15);
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  animation: nav-active-breathe 3.6s ease-in-out infinite;
+}
+
+/* While the cursor pill is floating, the static pill gets out of its way. */
+.app-nav__tabs--floating .nav-icon--active::after {
+  opacity: 0;
+  animation: none;
+}
+
+/* Live status dot: a quiet signal that the current tab is the running page. */
+.nav-status {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  height: 5px;
+  width: 5px;
+  pointer-events: none;
+}
+
+.nav-status::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(103, 232, 249, 0.55);
+  animation: nav-status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.nav-status__dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #c4b5fd, #67e8f9);
+  box-shadow: 0 0 7px rgba(103, 232, 249, 0.8);
 }
 
 .nav-icon--active .nav-icon__glyph {
@@ -614,6 +661,32 @@ a {
   }
 }
 
+@keyframes nav-active-breathe {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 0 0 1px rgba(196, 181, 253, 0.18),
+      0 0 22px rgba(168, 85, 247, 0.14);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 1px rgba(196, 181, 253, 0.34),
+      0 0 34px rgba(168, 85, 247, 0.32);
+  }
+}
+
+@keyframes nav-status-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
 @keyframes nav-tooltip-sheen {
   0% {
     opacity: 0;
@@ -690,6 +763,8 @@ a {
   .brand-mark__ring,
   .brand-mark__spark,
   .nav-float__shine,
+  .nav-icon--active::after,
+  .nav-status::before,
   .nav-tooltip::after,
   .click-ripple {
     animation: none !important;
