@@ -157,6 +157,14 @@ def test_company_dossier_contains_research_and_unknowns(
     assert body["resume_keywords"]
     assert 0 <= body["readiness_score"] <= 100
     assert body["readiness_earned"] <= body["readiness_total"]
+    assert body["eligibility_verdict"]["status"] in {
+        "eligible",
+        "borderline",
+        "not_eligible",
+        "unknown",
+    }
+    assert body["eligibility_verdict"]["rule_text"]
+    assert body["eligibility_verdict"]["reason"]
 
     missing = client.get(
         "/api/companies/00000000-0000-0000-0000-000000000000",
@@ -191,3 +199,68 @@ def test_company_dossier_keeps_unknowns_empty(
     assert body["resume_keywords"] == []
     assert body["readiness_score"] is None
     assert body["readiness_total"] == 0
+    assert body["eligibility_verdict"]["status"] == "unknown"
+    assert body["eligibility_verdict"]["checks"] == []
+
+
+def test_profile_requires_auth(client: TestClient) -> None:
+    assert client.get("/api/profile").status_code == 401
+    assert (
+        client.put(
+            "/api/profile",
+            json={"cgpa": 9.0},
+        ).status_code
+        == 401
+    )
+
+
+def test_profile_shape_and_validation(
+    client: TestClient, auth_headers: dict[str, str]
+) -> None:
+    response = client.get("/api/profile", headers=auth_headers)
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert {
+        "tenth_percent",
+        "twelfth_percent",
+        "cgpa",
+        "active_backlogs",
+        "graduation_date",
+        "branch",
+        "updated_at",
+    } <= set(body)
+
+    invalid = client.put(
+        "/api/profile",
+        headers=auth_headers,
+        json={"cgpa": 11},
+    )
+    assert invalid.status_code == 422
+
+
+def test_targets_requires_auth(client: TestClient) -> None:
+    assert client.get("/api/targets").status_code == 401
+
+
+def test_targets_have_two_cycles_and_explainable_scores(
+    client: TestClient, auth_headers: dict[str, str]
+) -> None:
+    response = client.get("/api/targets", headers=auth_headers)
+    assert response.status_code == 200, response.text
+    body = response.json()
+
+    assert [cycle["key"] for cycle in body["cycles"]] == ["intern", "fte"]
+    graduation = body["profile"]["graduation_date"]
+    graduation_year = int(graduation[:4]) if graduation else 2028
+    assert body["cycles"][0]["target_year"] == graduation_year - 1
+    assert body["cycles"][1]["target_year"] == graduation_year
+    assert any(cycle["items"] for cycle in body["cycles"])
+
+    for cycle in body["cycles"]:
+        assert len(cycle["items"]) <= 20
+        for target in cycle["items"]:
+            assert target["eligibility"]["status"] != "not_eligible"
+            assert len(target["factors"]) == 5
+            assert 0 <= target["score"] <= 100
+            assert target["role_title"]
+            assert target["company_id"]

@@ -2,7 +2,8 @@
 
 A private, single-user workspace for placement prep and resume tailoring. Phase
 0 is the company-intelligence list; Phase 1 adds the master resume and proof
-bank; Phase 2 adds the company dossier and read-only Prep v0 view.
+bank; Phase 2 adds the company dossier and read-only Prep v0 view; Phase 3 adds
+eligibility verdicts and explainable target-cycle priority lists.
 
 - **Web:** Next.js 16 App Router
 - **API:** FastAPI
@@ -17,7 +18,7 @@ The API is the only database client. It uses two least-privilege roles:
 | Role | Access |
 | --- | --- |
 | `app_reader` | `SELECT` only; RLS allows reads |
-| `app_writer` | `SELECT` reference data, CRUD only on `resume_items`, `resume_item_skills`, and catalog reads |
+| `app_writer` | `SELECT` reference data; CRUD on `resume_items`, `resume_item_skills`; read/update the single `applicant_profile` row |
 | owner / direct | Migrations and seeding only, never API runtime |
 
 The browser never sees a database credential. Mutating a non-resume table as
@@ -66,6 +67,26 @@ The browser never sees a database credential. Mutating a non-resume table as
 - Read-only Prep v0 inside the dossier: skill table plus per-level resources
 - Unknown package bands, cutoffs, process notes and skill matrices render as
   `Unknown`, never as guessed values
+
+## What is in Phase 3
+
+- A single editable academic profile: 10th %, 12th %, CGPA, active backlogs,
+  exact graduation date and branch, stored in `applicant_profile`
+- Eligibility verdicts per company: `Eligible`, `Borderline`, `Not eligible` or
+  `Unknown`, with the exact published rule, source, comparison checks and reason
+- `either_or` rules are handled as alternative paths; every known required field
+  must pass for an `AND` rule
+- A borderline window of 5 percentage points or 0.5 CGPA makes near misses
+  visible rather than flattening them into a hard reject
+- Dossier verdicts at `/companies/[id]` and two Top-20 target lists at `/targets`
+- Priority score = 100 × comp band × role fit × recurrence × eligibility × prep
+  factor; every factor is visible on the target card
+- Package midpoints are used and outliers are capped at 50 LPA or
+  ₹2,00,000/month so one odd number cannot dominate
+- Recurrence rewards every batch seen in the dataset and never removes an older
+  role. Not-eligible targets are excluded; unknown eligibility stays visible.
+- The graduation date sets the cycles: 2027 interns and 2028 FTE for a June 2028
+  graduation
 
 ## Local development
 
@@ -123,8 +144,8 @@ npm run build
 ```
 
 The API suite includes proof-bank CRUD, validation, warning behavior, readiness
-shape, and direct database-role checks. The role tests need the local
-`app_reader` and `app_writer` roles.
+shape, eligibility edge cases, priority-factor math, and direct database-role
+checks. The role tests need the local `app_reader` and `app_writer` roles.
 
 ## Neon Postgres
 
@@ -220,7 +241,8 @@ the Vercel origin CORS allowlist. Vercel Services remains the primary target.
 ## Security notes
 
 - `app_reader` has `SELECT` only. `app_writer` can only mutate `resume_*`
-  tables. RLS is enabled on both Phase 0 and Phase 1 tables.
+  tables and update the single `applicant_profile` row. RLS is enabled on all
+  runtime tables.
 - Login uses a constant-time email comparison, an always-run password hash
   check, and a generic `401` response.
 - JWT cookies are `httpOnly`, `SameSite=Lax`, and `Secure` in production.

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { BrandMark } from "./brand-mark";
 
-type CurrentPage = "companies" | "resume";
+type CurrentPage = "companies" | "resume" | "targets";
 
 function navClass(active: boolean): string {
   return active
@@ -37,9 +37,9 @@ export function AppHeader({
           <Link href="/resume" className={navClass(current === "resume")}>
             Resume
           </Link>
-          <span className="px-3 py-1.5">
+          <Link href="/targets" className={navClass(current === "targets")}>
             Targets <span className="ml-1 text-[9px] text-white/25">Phase 3</span>
-          </span>
+          </Link>
           <span className="px-3 py-1.5">
             Prep <span className="ml-1 text-[9px] text-white/25">Phase 4</span>
           </span>

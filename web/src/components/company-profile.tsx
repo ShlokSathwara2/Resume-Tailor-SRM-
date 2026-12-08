@@ -1,10 +1,15 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
+import {
+  eligibilityBadgeClass,
+  eligibilityDotClass,
+  eligibilityLabel,
+} from "@/lib/eligibility";
 import type {
   CompanyProfile,
   CompanySkill,
   CompBand,
-  Eligibility,
   ProcessNote,
 } from "@/lib/types";
 
@@ -132,21 +137,6 @@ function formatBand(band: CompBand): string {
   return amount == null
     ? "Unknown"
     : `₹${stipendFormatter.format(amount)}/month`;
-}
-
-function formatRule(rule: Eligibility): string {
-  const parts: string[] = [];
-  if (rule.min_10th != null || rule.min_12th != null) {
-    const percentages = [rule.min_10th, rule.min_12th]
-      .filter((value): value is number => value != null)
-      .map((value) => `${value}%`);
-    parts.push(`${percentages.join(" / ")} aggregate`);
-  }
-  if (rule.min_cgpa != null) {
-    parts.push(`${rule.min_cgpa} CGPA`);
-  }
-  if (!parts.length) return "No cutoff published";
-  return parts.join(rule.either_or ? " OR " : " AND ");
 }
 
 function SectionHeading({
@@ -592,44 +582,82 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
         </section>
 
         <section className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
-          <SectionHeading eyebrow="Eligibility" title="Published cutoff" />
-          {profile.eligibility ? (
-            <div className="space-y-3">
-              <p className="text-lg font-semibold tracking-tight text-white">
-                {formatRule(profile.eligibility)}
-              </p>
-              <div className="space-y-1 text-xs leading-5 text-white/45">
-                {profile.eligibility.max_backlogs != null ? (
-                  <p>
-                    Backlogs:{" "}
-                    {profile.eligibility.max_backlogs === 0
-                      ? "no active backlogs"
-                      : `max ${profile.eligibility.max_backlogs}`}
-                  </p>
-                ) : null}
-                {profile.eligibility.branches?.length ? (
-                  <p>Branches: {profile.eligibility.branches.join(" · ")}</p>
-                ) : null}
-                {profile.eligibility.notes ? (
-                  <p>{profile.eligibility.notes}</p>
-                ) : null}
+          <SectionHeading
+            eyebrow="Eligibility"
+            title="Your verdict"
+            aside={
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium ${eligibilityBadgeClass(
+                  profile.eligibility_verdict.status,
+                )}`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${eligibilityDotClass(
+                    profile.eligibility_verdict.status,
+                  )}`}
+                />
+                {eligibilityLabel[profile.eligibility_verdict.status]}
+              </span>
+            }
+          />
+          <div className="space-y-3">
+            <p className="text-lg font-semibold tracking-tight text-white">
+              {profile.eligibility_verdict.rule_text}
+            </p>
+            <p className="text-xs leading-5 text-white/50">
+              {profile.eligibility_verdict.reason}
+            </p>
+
+            {profile.eligibility_verdict.checks.length ? (
+              <div className="grid gap-1.5">
+                {profile.eligibility_verdict.checks.map((check, index) => {
+                  const styles =
+                    check.state === "pass"
+                      ? "border-emerald-300/15 bg-emerald-300/[0.05] text-emerald-100/80"
+                      : check.state === "near"
+                        ? "border-amber-300/15 bg-amber-300/[0.05] text-amber-100/80"
+                        : check.state === "fail"
+                          ? "border-rose-300/15 bg-rose-300/[0.05] text-rose-100/80"
+                          : "border-white/[0.07] bg-white/[0.02] text-white/45";
+                  return (
+                    <div
+                      key={`${check.label}-${index}`}
+                      className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 text-[11px] ${styles}`}
+                    >
+                      <span className="font-medium">{check.label}</span>
+                      <span className="font-mono text-[10px]">
+                        {check.actual} vs {check.required}
+                      </span>
+                      <span className="text-[10px] opacity-75">
+                        {check.note}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
+            ) : null}
+
+            {profile.eligibility?.notes ? (
+              <p className="text-xs leading-5 text-white/45">
+                {profile.eligibility.notes}
+              </p>
+            ) : null}
+            {profile.eligibility ? (
               <SourceTag
                 sourceType={profile.eligibility.source_type}
                 lastVerified={profile.eligibility.last_verified}
               />
-              <p className="text-[10px] leading-4 text-white/25">
-                This is the published rule, not a personal verdict. The
-                eligibility engine that compares it with your marks ships in
-                Phase 3.
-              </p>
-            </div>
-          ) : (
-            <Unknown>
-              No verified cutoff. Unknown is a valid answer; the app does not
-              guess an eligibility rule.
-            </Unknown>
-          )}
+            ) : null}
+            <p className="text-[10px] leading-4 text-white/25">
+              Compared with your saved academic profile.{" "}
+              <Link
+                href="/targets"
+                className="font-medium text-violet-200/70 transition hover:text-violet-200"
+              >
+                Edit inputs and see target lists →
+              </Link>
+            </p>
+          </div>
         </section>
       </div>
 

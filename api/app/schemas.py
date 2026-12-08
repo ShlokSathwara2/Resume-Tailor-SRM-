@@ -89,6 +89,22 @@ class EligibilityOut(BaseModel):
     last_verified: date | None = None
 
 
+class EligibilityCheckOut(BaseModel):
+    label: str
+    required: str
+    actual: str
+    passed: bool | None = None
+    state: Literal["pass", "near", "fail", "missing"]
+    note: str
+
+
+class EligibilityVerdictOut(BaseModel):
+    status: Literal["eligible", "borderline", "not_eligible", "unknown"]
+    rule_text: str
+    reason: str
+    checks: list[EligibilityCheckOut]
+
+
 class SkillResourceOut(BaseModel):
     title: str
     url: str | None = None
@@ -137,6 +153,7 @@ class CompanyProfileOut(BaseModel):
     roles: list[CompanyRoleOut]
     comp_bands: list[CompBandOut]
     eligibility: EligibilityOut | None = None
+    eligibility_verdict: EligibilityVerdictOut
     process_notes: list[ProcessNoteOut]
     skills: list[CompanySkillOut]
     resume_keywords: list[str]
@@ -172,6 +189,77 @@ def _validate_http_url(value: str | None) -> str | None:
     if parts.scheme not in {"http", "https"} or not parts.netloc:
         raise ValueError("URL must be an absolute http(s) URL")
     return cleaned
+
+
+class ProfileIn(BaseModel):
+    tenth_percent: float | None = Field(default=None, ge=0, le=100)
+    twelfth_percent: float | None = Field(default=None, ge=0, le=100)
+    cgpa: float | None = Field(default=None, ge=0, le=10)
+    active_backlogs: int | None = Field(default=None, ge=0, le=50)
+    graduation_date: date | None = None
+    branch: str | None = Field(default=None, max_length=80)
+
+    @field_validator("branch")
+    @classmethod
+    def _branch(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
+
+
+class ProfileOut(BaseModel):
+    tenth_percent: float | None = None
+    twelfth_percent: float | None = None
+    cgpa: float | None = None
+    active_backlogs: int | None = None
+    graduation_date: date | None = None
+    branch: str | None = None
+    updated_at: datetime | None = None
+
+
+class TargetFactorOut(BaseModel):
+    key: str
+    label: str
+    value: float
+    detail: str
+
+
+class TargetOut(BaseModel):
+    rank: int
+    company_id: str
+    company_name: str
+    company_slug: str
+    segment: str
+    tier: int
+    company_batches: list[int]
+    role_title: str
+    role_family: str
+    role_batches: list[int]
+    other_roles: int = 0
+    score: float
+    factors: list[TargetFactorOut]
+    eligibility: EligibilityVerdictOut
+    readiness_score: int | None = None
+    comp_label: str = "Unknown"
+    comp_flag: Literal["outlier", "verify", "ok"] | None = None
+    comp_source: str | None = None
+    comp_batch: int | None = None
+    researched: bool = False
+
+
+class TargetCycleOut(BaseModel):
+    key: Literal["intern", "fte"]
+    label: str
+    target_year: int
+    items: list[TargetOut]
+    scored_count: int
+    eligible_count: int
+    borderline_count: int
+    unknown_count: int
+    not_eligible_count: int
+
+
+class TargetsResponse(BaseModel):
+    profile: ProfileOut
+    cycles: list[TargetCycleOut]
 
 
 class ResumeItemSkillIn(BaseModel):

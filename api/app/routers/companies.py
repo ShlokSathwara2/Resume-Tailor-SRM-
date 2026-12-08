@@ -6,6 +6,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 from ..auth import AuthenticatedUser, require_user
 from ..db import Database
+from ..eligibility import evaluate_eligibility
+from ..profile_data import fetch_profile, fetch_resume_levels
 from ..schemas import (
     CompanyListResponse,
     CompanyOut,
@@ -19,6 +21,7 @@ from ..schemas import (
     RoleOut,
     SkillResourceOut,
 )
+from ..skills import your_level
 
 router = APIRouter()
 
@@ -183,71 +186,6 @@ async def list_companies(
     )
 
 
-# JD taxonomy skills do not always share an id with the master-resume catalog.
-# Treat a proven adjacent skill as evidence for the broader requirement.
-SKILL_LEVEL_SOURCES: dict[str, tuple[str, ...]] = {
-    "dsa": ("dsa",),
-    "oop": ("oop",),
-    "dbms": ("dbms", "sql", "sql-server", "mysql"),
-    "os": ("os",),
-    "cn": ("cn", "network-security"),
-    "system-design": ("system-design",),
-    "java": ("java",),
-    "python": ("python",),
-    "cpp": ("cpp",),
-    "c": ("c",),
-    "javascript": ("javascript", "typescript"),
-    "go": ("go",),
-    "csharp": ("csharp", "dotnet", "aspnet"),
-    "frontend": (
-        "frontend",
-        "react",
-        "nextjs",
-        "typescript",
-        "tailwind",
-        "framer-motion",
-        "threejs",
-        "html-css",
-    ),
-    "backend": (
-        "backend",
-        "fastapi",
-        "nodejs",
-        "express",
-        "spring-boot",
-        "dotnet",
-        "aspnet",
-        "flask",
-        "jwt",
-        "spring-security",
-    ),
-    "mobile": ("mobile",),
-    "cloud": ("cloud", "azure-ad", "entra-id", "oracle-apex"),
-    "devops": ("devops", "github-actions"),
-    "linux": ("linux",),
-    "git": ("git",),
-    "testing": ("testing",),
-    "security": ("security", "cybersecurity", "owasp", "network-security"),
-    "ml": ("ml", "recommender-systems"),
-    "genai": ("genai", "ai-integration", "gemini", "groq", "ollama"),
-    "data-engineering": ("data-engineering", "pgvector", "supabase"),
-    "data-analysis": ("data-analysis", "openpyxl", "streamlit"),
-    "uiux": ("uiux",),
-    "agile": ("agile",),
-    "communication": ("communication",),
-    "aptitude": ("aptitude",),
-    "business": ("business",),
-    "embedded": ("embedded",),
-    "core-engineering": ("core-engineering",),
-    "sap": ("sap",),
-}
-
-
-def _your_level(skill_id: str, levels: dict[str, int]) -> int:
-    sources = SKILL_LEVEL_SOURCES.get(skill_id, (skill_id,))
-    return max((levels.get(source, 0) for source in sources), default=0)
-
-
 @router.get("/{company_id}", response_model=CompanyProfileOut)
 async def get_company_profile(
     company_id: UUID,
@@ -345,23 +283,13 @@ async def get_company_profile(
                 (company_id,),
             )
         ).fetchall()
-        resume_levels = {
-            row["skill_id"]: row["level"]
-            for row in await (
-                await conn.execute(
-                    """
-                    select skill_id, max(level)::int as level
-                    from resume_item_skills
-                    group by skill_id
-                    """
-                )
-            ).fetchall()
-        }
+        resume_levels = await fetch_resume_levels(conn)
+        applicant = await fetch_profile(conn)
 
     skills: list[CompanySkillOut] = []
     for row in skill_rows:
         target = int(row["target_level"])
-        yours = _your_level(row["skill_id"], resume_levels)
+        yours = your_level(row["skill_id"], resume_levels)
         skills.append(
             CompanySkillOut(
                 skill_id=row["skill_id"],
@@ -398,6 +326,10 @@ async def get_company_profile(
     )
     readiness = (
         round(earned / total_target * 100) if total_target > 0 else None
+    )
+    eligibility_verdict = evaluate_eligibility(
+        dict(eligibility) if eligibility else None,
+        applicant,
     )
 
     return CompanyProfileOut(
@@ -450,6 +382,7 @@ async def get_company_profile(
             if eligibility
             else None
         ),
+        eligibility_verdict=eligibility_verdict,
         process_notes=[
             ProcessNoteOut(
                 stage=row["stage"],

@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import Settings, get_settings
 from .db import Database
-from .routers import auth, companies, resume
+from .routers import auth, companies, profile, resume, targets
 
 logger = logging.getLogger("resume_tailor.api")
 
@@ -42,8 +42,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     docs_enabled = settings.environment != "production"
     app = FastAPI(
         title="Resume Tailor API",
-        version="0.3.0",
-        description="SRMIST placement knowledge base, master resume and company dossiers — Phase 2",
+        version="0.4.0",
+        description="SRMIST placement knowledge base, master resume, company dossiers, eligibility and targets — Phase 3",
         lifespan=lifespan,
         docs_url="/api/docs" if docs_enabled else None,
         redoc_url=None,
@@ -57,7 +57,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.origins,
         allow_credentials=True,
-        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type"],
     )
 
@@ -89,5 +89,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
     app.include_router(companies.router, prefix="/api/companies", tags=["companies"])
+    app.include_router(profile.router, prefix="/api/profile", tags=["profile"])
     app.include_router(resume.router, prefix="/api/resume", tags=["resume"])
+    app.include_router(targets.router, prefix="/api/targets", tags=["targets"])
     return app

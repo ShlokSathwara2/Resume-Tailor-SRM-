@@ -111,7 +111,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <span aria-hidden="true" className="text-white/10">
           /
         </span>
-        <span>Resume Tailor · Phase 2 · Built for SRMIST KTR CSE</span>
+        <span>Resume Tailor · Phase 3 · Built for SRMIST KTR CSE</span>
       </footer>
     </main>
   );

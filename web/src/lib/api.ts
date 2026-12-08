@@ -3,9 +3,12 @@ import "server-only";
 import type {
   CompanyListResponse,
   CompanyProfile,
+  Profile,
+  ProfileInput,
   ResumeItem,
   ResumeItemInput,
   ResumeResponse,
+  TargetsResponse,
   TokenResponse,
 } from "./types";
 
@@ -86,7 +89,7 @@ async function apiRequest<T>(
       response.status,
       errorDetail(body) ??
         (response.status === 503
-          ? "Resume editing is not configured yet."
+          ? "Saving is not configured yet."
           : "The request could not be completed."),
     );
   }
@@ -185,5 +188,19 @@ export async function deleteResumeItem(
 ): Promise<void> {
   return apiRequest<void>(`/api/resume/items/${itemId}`, token, {
     method: "DELETE",
+  });
+}
+
+export async function fetchTargets(token: string): Promise<TargetsResponse> {
+  return apiRequest<TargetsResponse>("/api/targets", token, { method: "GET" });
+}
+
+export async function updateProfile(
+  token: string,
+  payload: ProfileInput,
+): Promise<Profile> {
+  return apiRequest<Profile>("/api/profile", token, {
+    method: "PUT",
+    body: JSON.stringify(payload),
   });
 }

@@ -73,6 +73,94 @@ export type Eligibility = {
   last_verified: string | null;
 };
 
+export type EligibilityStatus =
+  | "eligible"
+  | "borderline"
+  | "not_eligible"
+  | "unknown";
+
+export type EligibilityCheck = {
+  label: string;
+  required: string;
+  actual: string;
+  passed: boolean | null;
+  state: "pass" | "near" | "fail" | "missing";
+  note: string;
+};
+
+export type EligibilityVerdict = {
+  status: EligibilityStatus;
+  rule_text: string;
+  reason: string;
+  checks: EligibilityCheck[];
+};
+
+export type Profile = {
+  tenth_percent: number | null;
+  twelfth_percent: number | null;
+  cgpa: number | null;
+  active_backlogs: number | null;
+  graduation_date: string | null;
+  branch: string | null;
+  updated_at: string | null;
+};
+
+export type ProfileInput = {
+  tenth_percent: number | null;
+  twelfth_percent: number | null;
+  cgpa: number | null;
+  active_backlogs: number | null;
+  graduation_date: string | null;
+  branch: string | null;
+};
+
+export type TargetFactor = {
+  key: string;
+  label: string;
+  value: number;
+  detail: string;
+};
+
+export type Target = {
+  rank: number;
+  company_id: string;
+  company_name: string;
+  company_slug: string;
+  segment: string;
+  tier: number;
+  company_batches: number[];
+  role_title: string;
+  role_family: string;
+  role_batches: number[];
+  other_roles: number;
+  score: number;
+  factors: TargetFactor[];
+  eligibility: EligibilityVerdict;
+  readiness_score: number | null;
+  comp_label: string;
+  comp_flag: "outlier" | "verify" | "ok" | null;
+  comp_source: string | null;
+  comp_batch: number | null;
+  researched: boolean;
+};
+
+export type TargetCycle = {
+  key: "intern" | "fte";
+  label: string;
+  target_year: number;
+  items: Target[];
+  scored_count: number;
+  eligible_count: number;
+  borderline_count: number;
+  unknown_count: number;
+  not_eligible_count: number;
+};
+
+export type TargetsResponse = {
+  profile: Profile;
+  cycles: TargetCycle[];
+};
+
 export type SkillResource = {
   title: string;
   url: string | null;
@@ -121,6 +209,7 @@ export type CompanyProfile = {
   roles: CompanyRole[];
   comp_bands: CompBand[];
   eligibility: Eligibility | null;
+  eligibility_verdict: EligibilityVerdict;
   process_notes: ProcessNote[];
   skills: CompanySkill[];
   resume_keywords: string[];

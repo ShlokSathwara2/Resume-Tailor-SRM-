@@ -62,7 +62,7 @@ export default async function CompanyDossierPage({
         <div className="mt-5 flex flex-col gap-5 border-b border-white/[0.07] pb-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <p className="eyebrow">Company dossier · Phase 2</p>
+              <p className="eyebrow">Company dossier · Phases 2–3</p>
               <span
                 className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${
                   tierStyles[profile.tier] ?? tierStyles[3]
@@ -109,9 +109,10 @@ export default async function CompanyDossierPage({
         </div>
 
         <p className="mt-10 border-t border-white/[0.06] pt-5 text-[11px] leading-5 text-white/25">
-          Phase 2 is read-only. Every factual line carries its source type,
-          confidence and verification date. Unknown values stay unknown; the
-          app does not infer a cutoff, package or interview round.
+          Company research is read-only and every factual line carries its
+          source type, confidence and verification date. Eligibility compares
+          the published rule with your saved profile; unrelated values stay
+          unknown. The app does not infer a cutoff, package or interview round.
         </p>
       </main>
     </div>
