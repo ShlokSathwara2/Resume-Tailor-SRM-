@@ -3,6 +3,9 @@ import "server-only";
 import type {
   CompanyListResponse,
   CompanyProfile,
+  JDCompanyList,
+  JDParseInput,
+  JDParseResponse,
   Profile,
   ProfileInput,
   ResumeItem,
@@ -193,6 +196,22 @@ export async function deleteResumeItem(
 
 export async function fetchTargets(token: string): Promise<TargetsResponse> {
   return apiRequest<TargetsResponse>("/api/targets", token, { method: "GET" });
+}
+
+export async function fetchJdCompanies(token: string): Promise<JDCompanyList> {
+  return apiRequest<JDCompanyList>("/api/jd/companies", token, {
+    method: "GET",
+  });
+}
+
+export async function parseLiveJd(
+  token: string,
+  payload: JDParseInput,
+): Promise<JDParseResponse> {
+  return apiRequest<JDParseResponse>("/api/jd/parse", token, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 }
 
 export async function updateProfile(

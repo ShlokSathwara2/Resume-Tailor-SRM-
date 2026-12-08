@@ -1,0 +1,61 @@
+{
+  "id": "mindsprint",
+  "company": "MINDSPRINT",
+  "role": "Junior Engineer / Cybersecurity Analyst",
+  "batch": 2027,
+  "text": "Required Skills:Cybersecurity Analyst:Good knowledge of Python, scripting and familiar with LLM’s like Claude.ai, Mistral, Perplexity, Gemini, Ollama framework and Langflow/Langchain, etc,Familiarity with penetration testing tools and techniques and have done projects or participated in pen testing including Bug Bounty programs, etc.Knowledge of application security practices, including SAST, DAST, SCA, and have done assignments using tools like Burp, Zap, Nikto, Github Code Scanning, Trivy etc.Familiarity with cloud security including cloud native security tools.Good understanding of Network Security concepts and projects using tools like WireShark.IT Infrastructure Fresher:Familiarity with ITIL processes and best practices.Basic knowledge of cloud platforms such as AWS, Azure, or Google Cloud.Understanding of client-server architecture and Wintel systems.Experience with Linux server administration.Knowledge of storage solutions and backup processes.Familiarity with SQL, Oracle, MSSQL, and PostgreSQL databases.Basic understanding of DevOps practices and tools.Knowledge of network management and troubleshooting.Experience with automation tools such as Ansible, Puppet, or Chef.",
+  "expected": {
+    "title": "Junior Engineer / Cybersecurity Analyst",
+    "employment_type": "fte",
+    "seniority": "entry",
+    "location": null,
+    "work_mode": "unknown",
+    "confidence": "high",
+    "required_skills": [
+      "genai",
+      "security",
+      "python",
+      "git",
+      "cloud",
+      "cn",
+      "agile",
+      "system-design",
+      "linux",
+      "dbms",
+      "devops"
+    ],
+    "preferred_skills": [],
+    "mentioned_skills": [],
+    "tools": [
+      "Claude",
+      "Gemini",
+      "LangChain",
+      "Ollama",
+      "Python",
+      "Burp Suite",
+      "GitHub",
+      "Nikto",
+      "OWASP ZAP",
+      "Trivy",
+      "Wireshark",
+      "AWS",
+      "Azure",
+      "Google Cloud",
+      "Linux",
+      "Oracle",
+      "PostgreSQL",
+      "SQL Server",
+      "Ansible",
+      "Chef",
+      "Puppet"
+    ],
+    "eligibility": {
+      "min_cgpa": null,
+      "min_percentage": null,
+      "max_backlogs": null,
+      "branches": [],
+      "graduation_years": [],
+      "lines": []
+    }
+  }
+}

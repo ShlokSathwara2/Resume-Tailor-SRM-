@@ -1,0 +1,47 @@
+{
+  "id": "adp-india-pvt-ltd",
+  "company": "ADP India Pvt Ltd",
+  "role": "Software Engineer Intern",
+  "batch": 2027,
+  "text": "Required Skills:Role: Software Engineer Intern\nProficiency in at least one programming language: Python, Java, .NETProficiency in at least one database: MySQL, Oracle, any other RDBMS, MongoDB.Proficiency in at least one scripting language: Angular, Node.js, R, React etc.Familiarity with AI/ML, LLMs, or GenAI tools.\nGenerative AI (GenAI) Expectations:\nTool/Skill:\nGitHub Copilot / Amazon Q",
+  "expected": {
+    "title": "Software Engineer Intern",
+    "employment_type": "intern",
+    "seniority": "intern",
+    "location": null,
+    "work_mode": "unknown",
+    "confidence": "high",
+    "required_skills": [
+      "dbms",
+      "java",
+      "python",
+      "backend",
+      "frontend",
+      "javascript",
+      "genai",
+      "ml"
+    ],
+    "preferred_skills": [],
+    "mentioned_skills": [],
+    "tools": [
+      "Java",
+      "MongoDB",
+      "MySQL",
+      "Oracle",
+      "Python",
+      "Angular",
+      "Node.js",
+      "React",
+      "Amazon Q",
+      "GitHub Copilot"
+    ],
+    "eligibility": {
+      "min_cgpa": null,
+      "min_percentage": null,
+      "max_backlogs": null,
+      "branches": [],
+      "graduation_years": [],
+      "lines": []
+    }
+  }
+}

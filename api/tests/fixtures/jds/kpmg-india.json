@@ -1,0 +1,49 @@
+{
+  "id": "kpmg-india",
+  "company": "KPMG India",
+  "role": "Analyst",
+  "batch": 2027,
+  "text": "Required Skills:Role: Digital PlatformProgramming Languages: Proficiency in any of the following: .NET, Python, Java, or JavaScript.Data Tools: Knowledge of Power BI, Tableau, or Excel-based analysis.Cloud Platforms: Basic understanding of Azure, AWS, or GCP.Database Management: Familiarity with SQL, NoSQL, or any database technology.AI/ML Concepts: Knowledge of Machine Learning, GenAI, and related frameworks is a plus.",
+  "expected": {
+    "title": "Analyst",
+    "employment_type": "fte",
+    "seniority": "entry",
+    "location": null,
+    "work_mode": "unknown",
+    "confidence": "high",
+    "required_skills": [
+      "csharp",
+      "java",
+      "javascript",
+      "python",
+      "data-analysis",
+      "cloud",
+      "dbms"
+    ],
+    "preferred_skills": [
+      "genai",
+      "ml"
+    ],
+    "mentioned_skills": [],
+    "tools": [
+      ".NET",
+      "Java",
+      "JavaScript",
+      "Python",
+      "Excel",
+      "Power BI",
+      "Tableau",
+      "AWS",
+      "Azure",
+      "Google Cloud"
+    ],
+    "eligibility": {
+      "min_cgpa": null,
+      "min_percentage": null,
+      "max_backlogs": null,
+      "branches": [],
+      "graduation_years": [],
+      "lines": []
+    }
+  }
+}

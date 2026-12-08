@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Literal
 from urllib.parse import urlsplit
+from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -260,6 +261,165 @@ class TargetCycleOut(BaseModel):
 class TargetsResponse(BaseModel):
     profile: ProfileOut
     cycles: list[TargetCycleOut]
+
+
+JDEmploymentType = Literal["intern", "fte", "unknown"]
+JDSeniority = Literal["intern", "entry", "mid", "senior", "lead", "unknown"]
+JDWorkMode = Literal["remote", "hybrid", "onsite", "unknown"]
+JDConfidence = Literal["high", "medium", "low"]
+JDSignal = Literal["required", "preferred", "mentioned"]
+JDLevelSource = Literal[
+    "live_jd_required",
+    "live_jd_preferred",
+    "live_jd_mentioned",
+    "company_override",
+    "archetype",
+    "default",
+]
+JDRequirementStatus = Literal["meets", "gap", "missing"]
+
+
+def _validate_jd_url(value: str | None) -> str | None:
+    cleaned = _clean_optional(value)
+    if cleaned is None:
+        return None
+    if len(cleaned) > 2000:
+        raise ValueError("URL must be 2000 characters or fewer")
+    parts = urlsplit(cleaned)
+    if parts.scheme not in {"http", "https"} or not parts.netloc:
+        raise ValueError("URL must be an absolute http(s) URL")
+    return cleaned
+
+
+class JDParseIn(BaseModel):
+    text: str | None = Field(default=None, max_length=120_000)
+    url: str | None = Field(default=None, max_length=2000)
+    company_id: UUID | None = None
+    title_hint: str | None = Field(default=None, max_length=200)
+
+    @field_validator("text")
+    @classmethod
+    def clean_text(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
+
+    @field_validator("url")
+    @classmethod
+    def clean_url(cls, value: str | None) -> str | None:
+        return _validate_jd_url(value)
+
+    @field_validator("title_hint")
+    @classmethod
+    def clean_title_hint(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
+
+    @model_validator(mode="after")
+    def exactly_one_source(self) -> JDParseIn:
+        if bool(self.text) == bool(self.url):
+            raise ValueError("Provide either JD text or a URL, not both.")
+        return self
+
+
+class JDSkillOut(BaseModel):
+    skill_id: str
+    name: str
+    category: str
+
+
+class JDToolOut(BaseModel):
+    name: str
+    category: str
+    skill_id: str | None = None
+    signal: JDSignal
+
+
+class JDEligibilityOut(BaseModel):
+    min_cgpa: float | None = None
+    min_percentage: float | None = None
+    max_backlogs: int | None = None
+    branches: list[str] = Field(default_factory=list)
+    graduation_years: list[int] = Field(default_factory=list)
+    lines: list[str] = Field(default_factory=list)
+
+
+class JDParseOut(BaseModel):
+    title: str | None = None
+    employment_type: JDEmploymentType
+    seniority: JDSeniority
+    location: str | None = None
+    work_mode: JDWorkMode
+    required_skills: list[JDSkillOut]
+    preferred_skills: list[JDSkillOut]
+    mentioned_skills: list[JDSkillOut]
+    tools: list[JDToolOut]
+    eligibility: JDEligibilityOut
+    requirement_headings: list[str]
+    warnings: list[str]
+    confidence: JDConfidence
+
+
+class JDCompanyOut(BaseModel):
+    id: str
+    name: str
+    slug: str
+    segment: str
+    tier: int
+
+
+class JDArchetypeOut(BaseModel):
+    key: str
+    label: str
+    reason: str
+
+
+class JDRequirementOut(BaseModel):
+    skill_id: str
+    name: str
+    category: str
+    target_level: int
+    level_source: JDLevelSource
+    jd_signal: JDSignal | None = None
+    your_level: int
+    gap: int
+    status: JDRequirementStatus
+    why: str
+
+
+class JDSummaryOut(BaseModel):
+    required_count: int
+    preferred_count: int
+    gap_count: int
+    missing_count: int
+    tool_count: int
+
+
+class JDComparisonOut(BaseModel):
+    company: JDCompanyOut | None = None
+    archetype: JDArchetypeOut
+    requirements: list[JDRequirementOut]
+    jd_keywords: list[str]
+    eligibility_verdict: EligibilityVerdictOut
+    summary: JDSummaryOut
+    source_labels: dict[str, str]
+
+
+class JDParseResponse(BaseModel):
+    parse: JDParseOut
+    comparison: JDComparisonOut
+    profile: ProfileOut
+    saved: bool = False
+    parse_id: str | None = None
+
+
+class JDCompanyOptionOut(BaseModel):
+    id: str
+    name: str
+    slug: str
+    segment: str
+    tier: int
+
+
+class JDCompanyListOut(BaseModel):
+    items: list[JDCompanyOptionOut]
 
 
 class ResumeItemSkillIn(BaseModel):

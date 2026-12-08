@@ -1,0 +1,38 @@
+{
+  "id": "oracle",
+  "company": "Oracle",
+  "role": "Project Intern",
+  "batch": 2027,
+  "text": "Required Skills:Good knowledge of Core Java/J2EESound fundamentals of object oriented programming and methodologies SPRING, Hibernate, JPASOAP and REST based webservices.Java Script, HTML/Autonomous XSD, XSLT, JS, OJET, JSON, XML, BPELMicroservices, SpringbootORACLE 12C & PLSQLExposure to Application servers – WebLogic, Tomcat, JBossExposure to middleware concepts – JMS, MQ, OSBExposure to Security concepts – PKI, SSO, SAML",
+  "expected": {
+    "title": "Project Intern",
+    "employment_type": "intern",
+    "seniority": "intern",
+    "location": null,
+    "work_mode": "unknown",
+    "confidence": "high",
+    "required_skills": [
+      "backend",
+      "java",
+      "oop",
+      "security",
+      "frontend",
+      "javascript"
+    ],
+    "preferred_skills": [],
+    "mentioned_skills": [],
+    "tools": [
+      "Hibernate",
+      "Java",
+      "HTML / CSS"
+    ],
+    "eligibility": {
+      "min_cgpa": null,
+      "min_percentage": null,
+      "max_backlogs": null,
+      "branches": [],
+      "graduation_years": [],
+      "lines": []
+    }
+  }
+}

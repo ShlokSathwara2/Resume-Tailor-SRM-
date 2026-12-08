@@ -1,0 +1,50 @@
+{
+  "id": "tredence-analytics-solutions-pvt-ltd",
+  "company": "Tredence Analytics Solutions Pvt. Ltd.",
+  "role": "AI Engineering Intern",
+  "batch": 2027,
+  "text": "Required Skills:Strong command of Python and understanding of core libraries.Experience developing APIs with FastAPI.Familiarity with async programming, threading, and multiprocessing.Understanding of LLM API usage (OpenAI or similar).Knowledge of RAG fundamentals and experience with vector databases.Ability to write clear and efficient SQL for querying and schema design.Basic understanding of caching strategies (in-memory, Redis).Solid problem-solving and DSA fundamentals.Awareness of clean code practices and performance-minded programming.\nBonus / Nice-to-HaveExposure to PyTorch or other ML frameworks.Understanding of fine-tuning (LoRA or similar).Familiarity with LangChain, LangGraph, or Google ADK.Exposure to RLHF concepts.Experience with Kafka, RabbitMQ, Celery, or Airflow (even academic).",
+  "expected": {
+    "title": "AI Engineering Intern",
+    "employment_type": "intern",
+    "seniority": "intern",
+    "location": null,
+    "work_mode": "unknown",
+    "confidence": "high",
+    "required_skills": [
+      "python",
+      "backend",
+      "os",
+      "genai",
+      "dbms",
+      "dsa",
+      "oop"
+    ],
+    "preferred_skills": [
+      "ml",
+      "data-engineering"
+    ],
+    "mentioned_skills": [],
+    "tools": [
+      "Python",
+      "FastAPI",
+      "OpenAI API",
+      "Redis",
+      "PyTorch",
+      "LangChain",
+      "LangGraph",
+      "Airflow",
+      "Celery",
+      "Kafka",
+      "RabbitMQ"
+    ],
+    "eligibility": {
+      "min_cgpa": null,
+      "min_percentage": null,
+      "max_backlogs": null,
+      "branches": [],
+      "graduation_years": [],
+      "lines": []
+    }
+  }
+}

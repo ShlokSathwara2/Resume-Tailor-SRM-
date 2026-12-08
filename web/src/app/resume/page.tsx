@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import { AppHeader } from "@/components/app-header";
+import { DashboardShell } from "@/components/dashboard-shell";
 import { ResumeItems } from "@/components/resume-items";
 import { ResumeReadiness } from "@/components/resume-readiness";
 import { ResumeSkills } from "@/components/resume-skills";
@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3">
+    <div className="gradient-ring card-lift rounded-2xl px-4 py-3">
       <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/30">
         {label}
       </p>
@@ -58,10 +58,7 @@ export default async function ResumePage() {
   );
 
   return (
-    <div className="min-h-screen">
-      <AppHeader email={email} current="resume" />
-
-      <main className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
+    <DashboardShell email={email} current="resume">
         <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <p className="eyebrow">Master resume · Phase 1</p>
@@ -106,7 +103,6 @@ export default async function ResumePage() {
           tables. Metrics are never invented — a number without a measurement
           method stays flagged.
         </p>
-      </main>
-    </div>
+    </DashboardShell>
   );
 }

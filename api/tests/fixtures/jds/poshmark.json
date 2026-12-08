@@ -1,0 +1,47 @@
+{
+  "id": "poshmark",
+  "company": "Poshmark",
+  "role": "Software Development Engineer Intern",
+  "batch": 2026,
+  "text": "Skills Required:Solid foundation in computer\nscience with strong competencies in data structures, algorithms and software\ndesign Experience creating web-based\nAPIs and REST APIsExcited to work with NoSQL\ndata solutionsExperience with any or all\nof: Ruby, JRuby, Java, HTML5, JavaScript, CSS, Swift, Objective C, MongoDB,\nElasticSearch, RabbitMQ, LinuxDedication around clean & high performance codeUser-oriented focus and obsession with qualityGood to have exposure onClient platforms such as iOS\nand AndroidAWS or other Cloud Computing\nplatforms",
+  "expected": {
+    "title": "Software Development Engineer Intern",
+    "employment_type": "intern",
+    "seniority": "intern",
+    "location": null,
+    "work_mode": "unknown",
+    "confidence": "high",
+    "required_skills": [
+      "dsa",
+      "dbms",
+      "frontend",
+      "java",
+      "javascript",
+      "mobile",
+      "data-engineering"
+    ],
+    "preferred_skills": [
+      "cloud"
+    ],
+    "mentioned_skills": [],
+    "tools": [
+      "HTML / CSS",
+      "Java",
+      "JavaScript",
+      "MongoDB",
+      "Ruby",
+      "Swift",
+      "Elasticsearch",
+      "RabbitMQ",
+      "iOS"
+    ],
+    "eligibility": {
+      "min_cgpa": null,
+      "min_percentage": null,
+      "max_backlogs": null,
+      "branches": [],
+      "graduation_years": [],
+      "lines": []
+    }
+  }
+}

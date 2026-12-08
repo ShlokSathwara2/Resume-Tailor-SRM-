@@ -1,0 +1,685 @@
+{
+  "skills": [
+    {
+      "id": "dsa",
+      "name": "Data Structures & Algorithms",
+      "category": "DSA & Problem Solving",
+      "aliases": [
+        "data structures",
+        "data structure",
+        "algorithms",
+        "algorithm",
+        "dsa",
+        "problem solving",
+        "problem-solving",
+        "time complexity",
+        "competitive programming"
+      ]
+    },
+    {
+      "id": "oop",
+      "name": "OOP & Design Principles",
+      "category": "CS Fundamentals",
+      "aliases": [
+        "object-oriented",
+        "object oriented",
+        "oop",
+        "oops",
+        "solid principles",
+        "design patterns",
+        "clean code",
+        "clean coding",
+        "software design principles"
+      ]
+    },
+    {
+      "id": "dbms",
+      "name": "DBMS & SQL",
+      "category": "CS Fundamentals",
+      "aliases": [
+        "dbms",
+        "database",
+        "databases",
+        "sql",
+        "rdbms",
+        "relational database",
+        "nosql",
+        "query optimization",
+        "stored procedures",
+        "pl/sql",
+        "plsql"
+      ]
+    },
+    {
+      "id": "os",
+      "name": "Operating Systems",
+      "category": "CS Fundamentals",
+      "aliases": [
+        "operating systems",
+        "operating system",
+        "multithreading",
+        "multi-threading",
+        "concurrency",
+        "threading",
+        "multiprocessing"
+      ]
+    },
+    {
+      "id": "cn",
+      "name": "Computer Networks",
+      "category": "CS Fundamentals",
+      "aliases": [
+        "computer networks",
+        "computer networking",
+        "networking",
+        "network security",
+        "tcp/ip",
+        "http",
+        "rest api",
+        "restful",
+        "client-server",
+        "dns",
+        "osi model"
+      ]
+    },
+    {
+      "id": "system-design",
+      "name": "System Design (HLD/LLD)",
+      "category": "CS Fundamentals",
+      "aliases": [
+        "system design",
+        "software design",
+        "microservices",
+        "distributed systems",
+        "distributed processing",
+        "scalability",
+        "high level design",
+        "low level design",
+        "hld",
+        "lld",
+        "architecture"
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java / JVM",
+      "category": "Languages",
+      "aliases": [
+        "java",
+        "j2ee",
+        "jvm",
+        "core java"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "Languages",
+      "aliases": [
+        "python"
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "category": "Languages",
+      "aliases": [
+        "c++",
+        "cpp",
+        "stl"
+      ]
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "category": "Languages",
+      "aliases": [
+        "c language",
+        "c programming",
+        "embedded c"
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript / TypeScript",
+      "category": "Languages",
+      "aliases": [
+        "javascript",
+        "typescript",
+        "ecmascript",
+        "es6",
+        "js"
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "category": "Languages",
+      "aliases": [
+        "golang",
+        "go language",
+        "go programming",
+        "Go"
+      ]
+    },
+    {
+      "id": "csharp",
+      "name": "C# / .NET",
+      "category": "Languages",
+      "aliases": [
+        "c#",
+        "csharp",
+        ".net",
+        "dotnet",
+        "asp.net",
+        "entity framework"
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend Engineering",
+      "category": "Engineering",
+      "aliases": [
+        "frontend",
+        "front-end",
+        "front end",
+        "html",
+        "html5",
+        "css",
+        "css3",
+        "react",
+        "react.js",
+        "reactjs",
+        "angular",
+        "vue",
+        "vue.js",
+        "next.js",
+        "nextjs",
+        "responsive design",
+        "ui development",
+        "web development"
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "Backend Engineering",
+      "category": "Engineering",
+      "aliases": [
+        "backend",
+        "back-end",
+        "back end",
+        "rest api",
+        "restful",
+        "api development",
+        "node.js",
+        "nodejs",
+        "express",
+        "fastapi",
+        "flask",
+        "django",
+        "spring boot",
+        "springboot",
+        "microservices",
+        "server-side",
+        "web-based apis"
+      ]
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile Development",
+      "category": "Engineering",
+      "aliases": [
+        "mobile development",
+        "android",
+        "ios",
+        "flutter",
+        "react native",
+        "nativescript",
+        "swift",
+        "objective c",
+        "app development",
+        "client platforms"
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud Platforms",
+      "category": "Cloud & Ops",
+      "aliases": [
+        "cloud",
+        "cloud computing",
+        "cloud platforms",
+        "cloud native",
+        "aws",
+        "amazon web services",
+        "azure",
+        "gcp",
+        "google cloud",
+        "serverless"
+      ]
+    },
+    {
+      "id": "devops",
+      "name": "DevOps & CI/CD",
+      "category": "Cloud & Ops",
+      "aliases": [
+        "devops",
+        "ci/cd",
+        "cicd",
+        "continuous integration",
+        "continuous deployment",
+        "docker",
+        "kubernetes",
+        "terraform",
+        "jenkins",
+        "ansible",
+        "puppet",
+        "chef",
+        "github actions",
+        "gitlab ci"
+      ]
+    },
+    {
+      "id": "linux",
+      "name": "Linux / Shell",
+      "category": "Cloud & Ops",
+      "aliases": [
+        "linux",
+        "unix",
+        "bash",
+        "shell scripting",
+        "shell script",
+        "command line",
+        "linux server"
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git & Version Control",
+      "category": "Cloud & Ops",
+      "aliases": [
+        "git",
+        "version control",
+        "code review"
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "Testing & QA Automation",
+      "category": "Cloud & Ops",
+      "aliases": [
+        "software testing",
+        "unit testing",
+        "automation testing",
+        "test automation",
+        "qa",
+        "quality assurance",
+        "selenium",
+        "playwright",
+        "cypress",
+        "pytest",
+        "junit",
+        "test cases",
+        "sdet",
+        "quality verification"
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Cybersecurity",
+      "category": "Cloud & Ops",
+      "aliases": [
+        "cybersecurity",
+        "cyber security",
+        "security",
+        "application security",
+        "penetration testing",
+        "pen testing",
+        "ethical hacking",
+        "owasp",
+        "burp",
+        "burp suite",
+        "zap",
+        "nikto",
+        "sast",
+        "dast",
+        "sca",
+        "siem",
+        "vulnerability",
+        "threat modeling",
+        "incident response",
+        "cloud security",
+        "network security",
+        "pki",
+        "sso",
+        "saml",
+        "bug bounty"
+      ]
+    },
+    {
+      "id": "ml",
+      "name": "Machine Learning",
+      "category": "Data & AI",
+      "aliases": [
+        "machine learning",
+        "ml",
+        "deep learning",
+        "neural networks",
+        "scikit-learn",
+        "sklearn",
+        "tensorflow",
+        "pytorch",
+        "model evaluation",
+        "nlp",
+        "computer vision",
+        "recommender systems",
+        "statistics",
+        "regression"
+      ]
+    },
+    {
+      "id": "genai",
+      "name": "AI / GenAI & LLMs",
+      "category": "Data & AI",
+      "aliases": [
+        "generative ai",
+        "genai",
+        "gen ai",
+        "llm",
+        "llms",
+        "large language models",
+        "rag",
+        "retrieval augmented generation",
+        "prompt engineering",
+        "langchain",
+        "langgraph",
+        "openai",
+        "claude",
+        "gemini",
+        "mistral",
+        "perplexity",
+        "ollama",
+        "hugging face",
+        "fine-tuning",
+        "rlhf",
+        "ai tools",
+        "copilot",
+        "amazon q",
+        "ai/ml"
+      ]
+    },
+    {
+      "id": "data-engineering",
+      "name": "Data Engineering",
+      "category": "Data & AI",
+      "aliases": [
+        "data engineering",
+        "etl",
+        "elt",
+        "data pipeline",
+        "data pipelines",
+        "spark",
+        "pyspark",
+        "kafka",
+        "airflow",
+        "databricks",
+        "hadoop",
+        "data warehouse",
+        "data warehousing",
+        "data lake",
+        "data mart",
+        "big data",
+        "informatica",
+        "dbt",
+        "rabbitmq",
+        "celery"
+      ]
+    },
+    {
+      "id": "data-analysis",
+      "name": "Data Analysis & BI",
+      "category": "Data & AI",
+      "aliases": [
+        "data analysis",
+        "data analytics",
+        "analytics",
+        "power bi",
+        "tableau",
+        "excel",
+        "dashboards",
+        "data visualization",
+        "thoughtspot",
+        "statistical analysis",
+        "business intelligence",
+        "bi"
+      ]
+    },
+    {
+      "id": "uiux",
+      "name": "UI/UX & Product Design",
+      "category": "Product & Business",
+      "aliases": [
+        "ui/ux",
+        "ui ux",
+        "user experience",
+        "user interface",
+        "figma",
+        "wireframing",
+        "prototyping",
+        "design thinking",
+        "usability"
+      ]
+    },
+    {
+      "id": "agile",
+      "name": "Agile / SDLC",
+      "category": "Product & Business",
+      "aliases": [
+        "agile",
+        "scrum",
+        "sdlc",
+        "software development lifecycle",
+        "software development life cycle",
+        "jira",
+        "kanban",
+        "waterfall",
+        "itil"
+      ]
+    },
+    {
+      "id": "communication",
+      "name": "Communication & Client Handling",
+      "category": "Product & Business",
+      "aliases": [
+        "communication",
+        "presentation",
+        "stakeholder management",
+        "client handling",
+        "teamwork",
+        "collaboration",
+        "interpersonal",
+        "written communication",
+        "verbal communication"
+      ]
+    },
+    {
+      "id": "aptitude",
+      "name": "Aptitude & Logical Reasoning",
+      "category": "DSA & Problem Solving",
+      "aliases": [
+        "aptitude",
+        "logical reasoning",
+        "analytical skills",
+        "problem-solving skills",
+        "critical thinking",
+        "quantitative"
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business, Sales & Finance",
+      "category": "Product & Business",
+      "aliases": [
+        "business analysis",
+        "market research",
+        "sales",
+        "finance",
+        "business development",
+        "consulting",
+        "requirements gathering",
+        "process improvement"
+      ]
+    },
+    {
+      "id": "embedded",
+      "name": "Embedded / IoT / VLSI",
+      "category": "Hardware & Core",
+      "aliases": [
+        "embedded systems",
+        "embedded",
+        "iot",
+        "firmware",
+        "microcontrollers",
+        "vlsi",
+        "rtos",
+        "arduino",
+        "raspberry pi"
+      ]
+    },
+    {
+      "id": "core-engineering",
+      "name": "Core Engineering (CAD/Mechanical)",
+      "category": "Hardware & Core",
+      "aliases": [
+        "autocad",
+        "solidworks",
+        "cad",
+        "manufacturing",
+        "mechanical design",
+        "gd&t",
+        "ansys",
+        "catia",
+        "ug-nx",
+        "structural analysis"
+      ]
+    },
+    {
+      "id": "sap",
+      "name": "SAP / ERP",
+      "category": "Product & Business",
+      "aliases": [
+        "sap",
+        "erp",
+        "sap mm",
+        "sap abap",
+        "business process"
+      ]
+    }
+  ],
+  "tools": [
+    {"name": "Java", "category": "Languages", "skill_id": "java", "aliases": ["java"]},
+    {"name": "Python", "category": "Languages", "skill_id": "python", "aliases": ["python"]},
+    {"name": "C++", "category": "Languages", "skill_id": "cpp", "aliases": ["c++", "cpp"]},
+    {"name": "C#", "category": "Languages", "skill_id": "csharp", "aliases": ["c#", "csharp"]},
+    {"name": "Go", "category": "Languages", "skill_id": "go", "aliases": ["golang", "go language", "Go"]},
+    {"name": "Rust", "category": "Languages", "skill_id": null, "aliases": ["rust"]},
+    {"name": "Ruby", "category": "Languages", "skill_id": null, "aliases": ["ruby", "jruby"]},
+    {"name": "Scala", "category": "Languages", "skill_id": null, "aliases": ["scala"]},
+    {"name": "React", "category": "Frontend", "skill_id": "frontend", "aliases": ["react", "react.js", "reactjs"]},
+    {"name": "Next.js", "category": "Frontend", "skill_id": "frontend", "aliases": ["next.js", "nextjs"]},
+    {"name": "Angular", "category": "Frontend", "skill_id": "frontend", "aliases": ["angular"]},
+    {"name": "Vue.js", "category": "Frontend", "skill_id": "frontend", "aliases": ["vue.js", "vue"]},
+    {"name": "TypeScript", "category": "Languages", "skill_id": "javascript", "aliases": ["typescript"]},
+    {"name": "JavaScript", "category": "Languages", "skill_id": "javascript", "aliases": ["javascript", "es6"]},
+    {"name": "HTML / CSS", "category": "Frontend", "skill_id": "frontend", "aliases": ["html", "html5", "css", "css3"]},
+    {"name": "Node.js", "category": "Backend", "skill_id": "backend", "aliases": ["node.js", "nodejs"]},
+    {"name": "Express", "category": "Backend", "skill_id": "backend", "aliases": ["express"]},
+    {"name": "FastAPI", "category": "Backend", "skill_id": "backend", "aliases": ["fastapi"]},
+    {"name": "Flask", "category": "Backend", "skill_id": "backend", "aliases": ["flask"]},
+    {"name": "Django", "category": "Backend", "skill_id": "backend", "aliases": ["django"]},
+    {"name": "Spring Boot", "category": "Backend", "skill_id": "backend", "aliases": ["spring boot", "springboot"]},
+    {"name": "Hibernate", "category": "Backend", "skill_id": "backend", "aliases": ["hibernate"]},
+    {"name": "JPA", "category": "Backend", "skill_id": "backend", "aliases": ["jpa"]},
+    {"name": "REST API", "category": "Backend", "skill_id": "backend", "aliases": ["rest api", "restful"]},
+    {"name": "GraphQL", "category": "Backend", "skill_id": "backend", "aliases": ["graphql"]},
+    {"name": "gRPC", "category": "Backend", "skill_id": "backend", "aliases": ["grpc"]},
+    {"name": "MySQL", "category": "Databases", "skill_id": "dbms", "aliases": ["mysql"]},
+    {"name": "PostgreSQL", "category": "Databases", "skill_id": "dbms", "aliases": ["postgresql", "postgres"]},
+    {"name": "Oracle", "category": "Databases", "skill_id": "dbms", "aliases": ["oracle"]},
+    {"name": "SQL Server", "category": "Databases", "skill_id": "dbms", "aliases": ["sql server", "mssql"]},
+    {"name": "MongoDB", "category": "Databases", "skill_id": "dbms", "aliases": ["mongodb", "mongo"]},
+    {"name": "Redis", "category": "Databases", "skill_id": "backend", "aliases": ["redis"]},
+    {"name": "Elasticsearch", "category": "Databases", "skill_id": "dbms", "aliases": ["elasticsearch", "elastic search"]},
+    {"name": "SQLite", "category": "Databases", "skill_id": "dbms", "aliases": ["sqlite"]},
+    {"name": "AWS", "category": "Cloud", "skill_id": "cloud", "aliases": ["aws", "amazon web services"]},
+    {"name": "Azure", "category": "Cloud", "skill_id": "cloud", "aliases": ["azure"]},
+    {"name": "Google Cloud", "category": "Cloud", "skill_id": "cloud", "aliases": ["gcp", "google cloud"]},
+    {"name": "Docker", "category": "DevOps", "skill_id": "devops", "aliases": ["docker"]},
+    {"name": "Kubernetes", "category": "DevOps", "skill_id": "devops", "aliases": ["kubernetes", "k8s"]},
+    {"name": "Terraform", "category": "DevOps", "skill_id": "devops", "aliases": ["terraform"]},
+    {"name": "Jenkins", "category": "DevOps", "skill_id": "devops", "aliases": ["jenkins"]},
+    {"name": "GitHub Actions", "category": "DevOps", "skill_id": "devops", "aliases": ["github actions"]},
+    {"name": "Ansible", "category": "DevOps", "skill_id": "devops", "aliases": ["ansible"]},
+    {"name": "Puppet", "category": "DevOps", "skill_id": "devops", "aliases": ["puppet"]},
+    {"name": "Chef", "category": "DevOps", "skill_id": "devops", "aliases": ["chef"]},
+    {"name": "Linux", "category": "Cloud & Ops", "skill_id": "linux", "aliases": ["linux", "unix"]},
+    {"name": "Git", "category": "Cloud & Ops", "skill_id": "git", "aliases": ["git"]},
+    {"name": "GitHub", "category": "Cloud & Ops", "skill_id": "git", "aliases": ["github"]},
+    {"name": "Selenium", "category": "Testing", "skill_id": "testing", "aliases": ["selenium"]},
+    {"name": "Playwright", "category": "Testing", "skill_id": "testing", "aliases": ["playwright"]},
+    {"name": "Cypress", "category": "Testing", "skill_id": "testing", "aliases": ["cypress"]},
+    {"name": "PyTest", "category": "Testing", "skill_id": "testing", "aliases": ["pytest"]},
+    {"name": "JUnit", "category": "Testing", "skill_id": "testing", "aliases": ["junit"]},
+    {"name": "Burp Suite", "category": "Security", "skill_id": "security", "aliases": ["burp", "burp suite"]},
+    {"name": "OWASP ZAP", "category": "Security", "skill_id": "security", "aliases": ["zap", "owasp zap"]},
+    {"name": "Nikto", "category": "Security", "skill_id": "security", "aliases": ["nikto"]},
+    {"name": "Trivy", "category": "Security", "skill_id": "security", "aliases": ["trivy"]},
+    {"name": "Wireshark", "category": "Security", "skill_id": "cn", "aliases": ["wireshark", "wireshark"]},
+    {"name": "Splunk", "category": "Security", "skill_id": "security", "aliases": ["splunk"]},
+    {"name": "TensorFlow", "category": "AI & ML", "skill_id": "ml", "aliases": ["tensorflow"]},
+    {"name": "PyTorch", "category": "AI & ML", "skill_id": "ml", "aliases": ["pytorch"]},
+    {"name": "scikit-learn", "category": "AI & ML", "skill_id": "ml", "aliases": ["scikit-learn", "sklearn"]},
+    {"name": "Pandas", "category": "AI & ML", "skill_id": "python", "aliases": ["pandas"]},
+    {"name": "NumPy", "category": "AI & ML", "skill_id": "python", "aliases": ["numpy"]},
+    {"name": "OpenCV", "category": "AI & ML", "skill_id": "ml", "aliases": ["opencv"]},
+    {"name": "LangChain", "category": "AI & ML", "skill_id": "genai", "aliases": ["langchain"]},
+    {"name": "LangGraph", "category": "AI & ML", "skill_id": "genai", "aliases": ["langgraph"]},
+    {"name": "OpenAI API", "category": "AI & ML", "skill_id": "genai", "aliases": ["openai"]},
+    {"name": "Claude", "category": "AI & ML", "skill_id": "genai", "aliases": ["claude", "claude.ai"]},
+    {"name": "Gemini", "category": "AI & ML", "skill_id": "genai", "aliases": ["gemini"]},
+    {"name": "Ollama", "category": "AI & ML", "skill_id": "genai", "aliases": ["ollama"]},
+    {"name": "Hugging Face", "category": "AI & ML", "skill_id": "genai", "aliases": ["hugging face"]},
+    {"name": "Power BI", "category": "Data & Analytics", "skill_id": "data-analysis", "aliases": ["power bi"]},
+    {"name": "Tableau", "category": "Data & Analytics", "skill_id": "data-analysis", "aliases": ["tableau"]},
+    {"name": "Excel", "category": "Data & Analytics", "skill_id": "data-analysis", "aliases": ["excel", "excel-based"]},
+    {"name": "ThoughtSpot", "category": "Data & Analytics", "skill_id": "data-analysis", "aliases": ["thoughtspot"]},
+    {"name": "Apache Spark", "category": "Data Engineering", "skill_id": "data-engineering", "aliases": ["spark", "pyspark", "apache spark"]},
+    {"name": "Kafka", "category": "Data Engineering", "skill_id": "data-engineering", "aliases": ["kafka"]},
+    {"name": "Airflow", "category": "Data Engineering", "skill_id": "data-engineering", "aliases": ["airflow"]},
+    {"name": "Databricks", "category": "Data Engineering", "skill_id": "data-engineering", "aliases": ["databricks"]},
+    {"name": "Hadoop", "category": "Data Engineering", "skill_id": "data-engineering", "aliases": ["hadoop"]},
+    {"name": "Informatica", "category": "Data Engineering", "skill_id": "data-engineering", "aliases": ["informatica"]},
+    {"name": "dbt", "category": "Data Engineering", "skill_id": "data-engineering", "aliases": ["dbt"]},
+    {"name": "RabbitMQ", "category": "Data Engineering", "skill_id": "data-engineering", "aliases": ["rabbitmq"]},
+    {"name": "Celery", "category": "Data Engineering", "skill_id": "data-engineering", "aliases": ["celery"]},
+    {"name": "Figma", "category": "Product Design", "skill_id": "uiux", "aliases": ["figma"]},
+    {"name": "Jira", "category": "Agile", "skill_id": "agile", "aliases": ["jira"]},
+    {"name": "GitLab", "category": "DevOps", "skill_id": "git", "aliases": ["gitlab"]},
+    {"name": "GitHub Copilot", "category": "AI & ML", "skill_id": "genai", "aliases": ["github copilot", "copilot"]},
+    {"name": "Amazon Q", "category": "AI & ML", "skill_id": "genai", "aliases": ["amazon q"]},
+    {"name": "Swift", "category": "Mobile", "skill_id": "mobile", "aliases": ["swift"]},
+    {"name": "Kotlin", "category": "Mobile", "skill_id": "mobile", "aliases": ["kotlin"]},
+    {"name": "Flutter", "category": "Mobile", "skill_id": "mobile", "aliases": ["flutter"]},
+    {"name": "React Native", "category": "Mobile", "skill_id": "mobile", "aliases": ["react native"]},
+    {"name": "Android", "category": "Mobile", "skill_id": "mobile", "aliases": ["android"]},
+    {"name": "iOS", "category": "Mobile", "skill_id": "mobile", "aliases": ["ios"]},
+    {"name": ".NET", "category": "Languages", "skill_id": "csharp", "aliases": [".net", "dotnet"]},
+    {"name": "SAP", "category": "ERP", "skill_id": "sap", "aliases": ["sap"]},
+    {"name": "AutoCAD", "category": "Core Engineering", "skill_id": "core-engineering", "aliases": ["autocad"]},
+    {"name": "SolidWorks", "category": "Core Engineering", "skill_id": "core-engineering", "aliases": ["solidworks"]},
+    {"name": "MATLAB", "category": "Core Engineering", "skill_id": null, "aliases": ["matlab"]},
+    {"name": "Verilog", "category": "Hardware", "skill_id": "embedded", "aliases": ["verilog"]},
+    {"name": "VHDL", "category": "Hardware", "skill_id": "embedded", "aliases": ["vhdl"]},
+    {"name": "Arduino", "category": "Hardware", "skill_id": "embedded", "aliases": ["arduino"]}
+  ]
+}

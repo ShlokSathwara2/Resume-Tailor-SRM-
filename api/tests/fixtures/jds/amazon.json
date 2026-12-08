@@ -1,0 +1,51 @@
+{
+  "id": "amazon",
+  "company": "Amazon",
+  "role": "SDE-1 Intern (Software Development Engineer 1)",
+  "batch": 2027,
+  "text": "BASIC QUALIFICATIONS:Demonstrated experience with at least one general-purpose programming language such as Java, Python, C++, C#, Go, Rust, or TypeScript.Demonstrated experience one or more of the following:Data structures implementation.Basic algorithm development.Object-oriented design principles.PREFERRED QUALIFICATIONS:Previous technical internship(s) or demonstrated project experience.Experience with one or more of the following:AI tools for development productivity.Cloud platforms (preferably AWS).Database systems (SQL and NoSQL).Contributing to open-source projects.Version control systems.Debugging and troubleshooting complex systemsBasic understanding of software development lifecycle (SDLC).",
+  "expected": {
+    "title": "SDE-1 Intern (Software Development Engineer 1)",
+    "employment_type": "intern",
+    "seniority": "intern",
+    "location": null,
+    "work_mode": "unknown",
+    "confidence": "high",
+    "required_skills": [
+      "csharp",
+      "cpp",
+      "go",
+      "java",
+      "javascript",
+      "python",
+      "dsa",
+      "oop"
+    ],
+    "preferred_skills": [
+      "genai",
+      "cloud",
+      "dbms",
+      "git",
+      "agile"
+    ],
+    "mentioned_skills": [],
+    "tools": [
+      "C#",
+      "C++",
+      "Go",
+      "Java",
+      "Python",
+      "Rust",
+      "TypeScript",
+      "AWS"
+    ],
+    "eligibility": {
+      "min_cgpa": null,
+      "min_percentage": null,
+      "max_backlogs": null,
+      "branches": [],
+      "graduation_years": [],
+      "lines": []
+    }
+  }
+}

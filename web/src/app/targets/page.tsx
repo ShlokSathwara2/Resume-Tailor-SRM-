@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { AppHeader } from "@/components/app-header";
+import { DashboardShell } from "@/components/dashboard-shell";
 import { ProfileForm } from "@/components/profile-form";
 import { TargetCycles } from "@/components/target-cycles";
 import { ApiError, fetchTargets } from "@/lib/api";
@@ -50,10 +50,7 @@ export default async function TargetsPage() {
   const missing = missingFields(data.profile);
 
   return (
-    <div className="min-h-screen">
-      <AppHeader email={email} current="targets" />
-
-      <main className="mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
+    <DashboardShell email={email} current="targets">
         <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <p className="eyebrow">Targets · Phase 3</p>
@@ -74,7 +71,7 @@ export default async function TargetsPage() {
               <Link
                 key={cycle.key}
                 href={`#${cycle.key}`}
-                className="rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3 transition hover:border-white/[0.16] hover:bg-white/[0.04]"
+                className="gradient-ring card-lift rounded-2xl px-4 py-3"
               >
                 <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/30">
                   {cycle.label}
@@ -146,7 +143,6 @@ export default async function TargetsPage() {
           not infer a cutoff, package or interview round. Priority is a planning
           aid, not a prediction of selection.
         </p>
-      </main>
-    </div>
+    </DashboardShell>
   );
 }

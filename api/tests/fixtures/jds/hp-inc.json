@@ -1,0 +1,48 @@
+{
+  "id": "hp-inc",
+  "company": "HP Inc",
+  "role": "Data Engineer Intern",
+  "batch": 2026,
+  "text": "Required Skills:Strong understanding of SQL and relational database concepts.Proficiency in at least one programming language (Python preferred; Java or Scala a plus).Basic knowledge of ETL processes, data modelling, and data warehousing.Familiarity with cloud platforms (AWS, Azure, or Google Cloud) is an advantage.Exposure to big data technologies (Hadoop, Spark, Databricks, etc.) is desirable.Experience or exposure to data visualization tools (Power BI, Tableau, ThoughtSpot, etc.).",
+  "expected": {
+    "title": "Data Engineer Intern",
+    "employment_type": "intern",
+    "seniority": "intern",
+    "location": null,
+    "work_mode": "unknown",
+    "confidence": "high",
+    "required_skills": [
+      "dbms",
+      "data-engineering",
+      "data-analysis"
+    ],
+    "preferred_skills": [
+      "python",
+      "java",
+      "cloud"
+    ],
+    "mentioned_skills": [],
+    "tools": [
+      "Python",
+      "Java",
+      "Scala",
+      "AWS",
+      "Azure",
+      "Google Cloud",
+      "Apache Spark",
+      "Databricks",
+      "Hadoop",
+      "Power BI",
+      "Tableau",
+      "ThoughtSpot"
+    ],
+    "eligibility": {
+      "min_cgpa": null,
+      "min_percentage": null,
+      "max_backlogs": null,
+      "branches": [],
+      "graduation_years": [],
+      "lines": []
+    }
+  }
+}

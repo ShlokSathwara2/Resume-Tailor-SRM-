@@ -218,6 +218,128 @@ export type CompanyProfile = {
   readiness_total: number;
 };
 
+export type JDEmploymentType = "intern" | "fte" | "unknown";
+export type JDSeniority =
+  | "intern"
+  | "entry"
+  | "mid"
+  | "senior"
+  | "lead"
+  | "unknown";
+export type JDWorkMode = "remote" | "hybrid" | "onsite" | "unknown";
+export type JDConfidence = "high" | "medium" | "low";
+export type JDSignal = "required" | "preferred" | "mentioned";
+export type JDLevelSource =
+  | "live_jd_required"
+  | "live_jd_preferred"
+  | "live_jd_mentioned"
+  | "company_override"
+  | "archetype"
+  | "default";
+export type JDRequirementStatus = "meets" | "gap" | "missing";
+
+export type JDSkill = {
+  skill_id: string;
+  name: string;
+  category: string;
+};
+
+export type JDTool = {
+  name: string;
+  category: string;
+  skill_id: string | null;
+  signal: JDSignal;
+};
+
+export type JDEligibility = {
+  min_cgpa: number | null;
+  min_percentage: number | null;
+  max_backlogs: number | null;
+  branches: string[];
+  graduation_years: number[];
+  lines: string[];
+};
+
+export type JDParse = {
+  title: string | null;
+  employment_type: JDEmploymentType;
+  seniority: JDSeniority;
+  location: string | null;
+  work_mode: JDWorkMode;
+  required_skills: JDSkill[];
+  preferred_skills: JDSkill[];
+  mentioned_skills: JDSkill[];
+  tools: JDTool[];
+  eligibility: JDEligibility;
+  requirement_headings: string[];
+  warnings: string[];
+  confidence: JDConfidence;
+};
+
+export type JDCompanyOption = {
+  id: string;
+  name: string;
+  slug: string;
+  segment: string;
+  tier: number;
+};
+
+export type JDArchetype = {
+  key: string;
+  label: string;
+  reason: string;
+};
+
+export type JDRequirement = {
+  skill_id: string;
+  name: string;
+  category: string;
+  target_level: number;
+  level_source: JDLevelSource;
+  jd_signal: JDSignal | null;
+  your_level: number;
+  gap: number;
+  status: JDRequirementStatus;
+  why: string;
+};
+
+export type JDSummary = {
+  required_count: number;
+  preferred_count: number;
+  gap_count: number;
+  missing_count: number;
+  tool_count: number;
+};
+
+export type JDComparison = {
+  company: JDCompanyOption | null;
+  archetype: JDArchetype;
+  requirements: JDRequirement[];
+  jd_keywords: string[];
+  eligibility_verdict: EligibilityVerdict;
+  summary: JDSummary;
+  source_labels: Record<string, string>;
+};
+
+export type JDParseResponse = {
+  parse: JDParse;
+  comparison: JDComparison;
+  profile: Profile;
+  saved: boolean;
+  parse_id: string | null;
+};
+
+export type JDParseInput = {
+  text?: string;
+  url?: string;
+  company_id?: string;
+  title_hint?: string;
+};
+
+export type JDCompanyList = {
+  items: JDCompanyOption[];
+};
+
 export type TokenResponse = {
   access_token: string;
   token_type: "bearer";

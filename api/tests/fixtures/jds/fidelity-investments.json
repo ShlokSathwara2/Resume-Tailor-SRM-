@@ -1,0 +1,46 @@
+{
+  "id": "fidelity-investments",
+  "company": "Fidelity Investments",
+  "role": "Intern",
+  "batch": 2027,
+  "text": "Skill Requirements:\nThe Skills that are Key to this role: Basic\nunderstanding of the Software Development Lifecycle, including systems\nanalysis, design, development and testingProven\nknowledge of conceptual, analytical, computational and problem-solving skillsProgramming\nand debugging experience with knowledge in any one of the Object-Oriented\nLanguage (Java, C++, etc.,) and/or Procedural Languages (JavaScript, Angular,\nNodeJS, etc,) Ability\nto code with Data using SQL, Understanding of Data Structures & Data Base\nconcepts and technologies\nNice to have skills:Knowledge of web application\n development using Apache Tomcat server or Open Source technologiesCloud platform awarenessUnderstanding of Distributed\n processing systems like SparkKnowledge\n of mobile development (using NativeScript, React Native, etc.)",
+  "expected": {
+    "title": "Intern",
+    "employment_type": "intern",
+    "seniority": "intern",
+    "location": null,
+    "work_mode": "unknown",
+    "confidence": "high",
+    "required_skills": [
+      "agile",
+      "dsa",
+      "oop",
+      "cpp",
+      "frontend",
+      "java",
+      "javascript",
+      "backend",
+      "dbms"
+    ],
+    "preferred_skills": [
+      "mobile"
+    ],
+    "mentioned_skills": [],
+    "tools": [
+      "Angular",
+      "C++",
+      "Java",
+      "JavaScript",
+      "Node.js",
+      "React Native"
+    ],
+    "eligibility": {
+      "min_cgpa": null,
+      "min_percentage": null,
+      "max_backlogs": null,
+      "branches": [],
+      "graduation_years": [],
+      "lines": []
+    }
+  }
+}

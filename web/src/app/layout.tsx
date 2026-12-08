@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { ClickRipple } from "@/components/click-ripple";
 import GlowCursor from "@/components/glow-cursor";
 
 import "./globals.css";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className="h-full w-full"
           />
         </div>
+        <ClickRipple />
         <div className="relative z-10">{children}</div>
       </body>
     </html>

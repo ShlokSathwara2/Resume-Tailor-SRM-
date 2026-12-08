@@ -84,3 +84,478 @@ a {
   white-space: nowrap;
   border: 0;
 }
+
+/* ------------------------------------------------------------------------- */
+/* Signed-in dashboard shell                                                   */
+/* ------------------------------------------------------------------------- */
+
+.dashboard-root {
+  min-height: 100dvh;
+}
+
+.dashboard-main {
+  min-height: calc(100dvh - 4.75rem);
+  padding: 1.35rem clamp(1rem, 2.4vw, 3rem) 6rem;
+}
+
+@media (min-width: 1280px) {
+  .dashboard-main {
+    padding-top: 1.75rem;
+  }
+}
+
+.dashboard-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dashboard-backdrop__grid {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 72%);
+  animation: dashboard-grid-drift 26s linear infinite;
+}
+
+.dashboard-backdrop__aurora {
+  position: absolute;
+  inset: -35%;
+  background: conic-gradient(
+    from 120deg at 50% 50%,
+    rgba(168, 85, 247, 0.1),
+    transparent 28%,
+    rgba(34, 211, 238, 0.09) 52%,
+    transparent 72%,
+    rgba(240, 171, 252, 0.07)
+  );
+  filter: blur(48px);
+  animation: dashboard-aurora-spin 34s linear infinite;
+}
+
+.dashboard-backdrop__orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(78px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+
+.dashboard-backdrop__orb--a {
+  width: 38vw;
+  height: 38vw;
+  left: -9vw;
+  top: -8vw;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.52), transparent 66%);
+  animation: dashboard-orb-a 19s ease-in-out infinite alternate;
+}
+
+.dashboard-backdrop__orb--b {
+  width: 31vw;
+  height: 31vw;
+  right: -7vw;
+  top: 13vh;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.36), transparent 66%);
+  animation: dashboard-orb-b 24s ease-in-out infinite alternate;
+}
+
+.dashboard-backdrop__orb--c {
+  width: 30vw;
+  height: 30vw;
+  left: 28vw;
+  bottom: -14vw;
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.32), transparent 66%);
+  animation: dashboard-orb-c 21s ease-in-out infinite alternate;
+}
+
+.dashboard-backdrop__beam {
+  position: absolute;
+  left: 50%;
+  top: -24%;
+  width: 56vw;
+  height: 116vh;
+  transform: translateX(-50%) rotate(12deg);
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.07), transparent);
+  filter: blur(28px);
+  animation: dashboard-beam-sway 13s ease-in-out infinite alternate;
+}
+
+.dashboard-backdrop__noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+/* Floating glass navigation ------------------------------------------------- */
+
+.app-header {
+  isolation: isolate;
+}
+
+.app-nav {
+  position: relative;
+}
+
+.app-nav::before {
+  content: "";
+  position: absolute;
+  inset-inline: 1.25rem;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196, 181, 253, 0.6), rgba(103, 232, 249, 0.36), transparent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.brand-wordmark__title {
+  transition: text-shadow 220ms ease;
+}
+
+.brand:hover .brand-wordmark__title {
+  text-shadow: 0 0 20px rgba(196, 181, 253, 0.5);
+}
+
+.nav-icon::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 9px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.24), transparent 72%);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.nav-icon:hover::before,
+.nav-icon:focus-visible::before {
+  opacity: 1;
+}
+
+.nav-icon--active {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(34, 211, 238, 0.1));
+  box-shadow:
+    inset 0 0 0 1px rgba(196, 181, 253, 0.2),
+    0 0 24px rgba(168, 85, 247, 0.18);
+}
+
+.nav-icon--active .nav-icon__glyph {
+  color: #ede9fe;
+  filter: drop-shadow(0 0 8px rgba(196, 181, 253, 0.6));
+}
+
+.nav-icon__glyph {
+  display: inline-flex;
+  transform: translateZ(0);
+}
+
+.nav-tooltip {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  z-index: 60;
+  transform: translate(-50%, 4px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 0.55rem;
+  background: rgba(12, 8, 22, 0.94);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  padding: 0.28rem 0.5rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: blur(14px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.nav-icon:hover .nav-tooltip,
+.nav-icon:focus-visible .nav-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.signout-button {
+  backdrop-filter: blur(10px);
+}
+
+/* Animated brand mark ------------------------------------------------------- */
+
+.brand-mark {
+  --brand-size: 2.4rem;
+  position: relative;
+  display: inline-grid;
+  width: var(--brand-size);
+  height: var(--brand-size);
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.82rem;
+  isolation: isolate;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 0 28px rgba(168, 85, 247, 0.38);
+}
+
+.brand-mark--sm {
+  --brand-size: 2rem;
+  border-radius: 0.68rem;
+}
+
+.brand-mark__ring {
+  position: absolute;
+  inset: -46%;
+  background: conic-gradient(from 0deg, #a855f7, #22d3ee, #f0abfc, #a855f7);
+  animation: brand-spin 7s linear infinite;
+}
+
+.brand-mark__core {
+  position: absolute;
+  inset: 1.5px;
+  border-radius: calc(0.82rem - 1.5px);
+  background:
+    radial-gradient(circle at 28% 18%, rgba(76, 49, 120, 0.65), transparent 42%),
+    linear-gradient(160deg, #181026, #08050f 72%);
+}
+
+.brand-mark--sm .brand-mark__core {
+  border-radius: calc(0.68rem - 1.5px);
+}
+
+.brand-mark__text {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  color: #f5f3ff;
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.55),
+    0 0 18px rgba(168, 85, 247, 0.8);
+}
+
+.brand-mark__spark {
+  position: absolute;
+  z-index: 3;
+  top: 19%;
+  left: 20%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 0 8px #fff,
+    0 0 16px #a855f7;
+  animation: brand-spark 2.8s ease-in-out infinite;
+}
+
+/* Cards: gradient border + 3D tilt ---------------------------------------- */
+
+.tilt-scene,
+.tilt-object {
+  min-width: 0;
+}
+
+.tilt-scene {
+  perspective: 1100px;
+}
+
+.tilt-object {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+  will-change: transform;
+}
+
+.card-3d {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background:
+    linear-gradient(155deg, rgba(24, 19, 42, 0.92), rgba(9, 7, 18, 0.96)) padding-box,
+    linear-gradient(
+        135deg,
+        rgba(196, 181, 253, 0.34),
+        rgba(34, 211, 238, 0.16) 38%,
+        rgba(255, 255, 255, 0.04) 68%,
+        rgba(240, 171, 252, 0.16)
+      )
+      border-box;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+  transition:
+    box-shadow 260ms ease,
+    background 260ms ease;
+}
+
+.card-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(168, 85, 247, 0.16),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+
+.tilt-scene:hover .card-3d::after,
+.card-3d:focus-within::after {
+  opacity: 1;
+}
+
+.tilt-scene:hover .card-3d {
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.46),
+    0 0 42px rgba(168, 85, 247, 0.1);
+}
+
+.gradient-ring {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, rgba(24, 19, 42, 0.84), rgba(10, 8, 19, 0.92)) padding-box,
+    linear-gradient(
+        135deg,
+        rgba(196, 181, 253, 0.24),
+        rgba(34, 211, 238, 0.12) 42%,
+        rgba(255, 255, 255, 0.04) 70%
+      )
+      border-box;
+}
+
+.card-lift {
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease,
+    border-color 240ms ease;
+}
+
+@media (hover: hover) {
+  .card-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+  }
+}
+
+/* Global click ripple ------------------------------------------------------- */
+
+.click-ripple {
+  position: fixed;
+  z-index: 9999;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  margin-left: -9px;
+  border: 1px solid rgba(196, 181, 253, 0.8);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.35), transparent 66%);
+  box-shadow:
+    0 0 18px rgba(168, 85, 247, 0.45),
+    0 0 32px rgba(34, 211, 238, 0.18);
+  pointer-events: none;
+  animation: click-ripple 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes click-ripple {
+  0% {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(5.4);
+    opacity: 0;
+  }
+}
+
+@keyframes brand-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes brand-spark {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(0.75);
+    opacity: 0.45;
+  }
+  45% {
+    transform: translate(1.5rem, 0.35rem) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes dashboard-grid-drift {
+  to {
+    transform: translate3d(64px, 64px, 0);
+  }
+}
+
+@keyframes dashboard-aurora-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dashboard-orb-a {
+  to {
+    transform: translate3d(8vw, 5vh, 0) scale(1.12);
+  }
+}
+
+@keyframes dashboard-orb-b {
+  to {
+    transform: translate3d(-7vw, 8vh, 0) scale(1.08);
+  }
+}
+
+@keyframes dashboard-orb-c {
+  to {
+    transform: translate3d(6vw, -7vh, 0) scale(1.14);
+  }
+}
+
+@keyframes dashboard-beam-sway {
+  to {
+    transform: translateX(-50%) rotate(5deg) translateY(2vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-backdrop__grid,
+  .dashboard-backdrop__aurora,
+  .dashboard-backdrop__orb,
+  .dashboard-backdrop__beam,
+  .brand-mark__ring,
+  .brand-mark__spark,
+  .click-ripple {
+    animation: none !important;
+  }
+
+  .tilt-object,
+  .card-lift,
+  .card-3d,
+  .card-3d::after {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .nav-tooltip {
+    transition: none !important;
+  }
+}

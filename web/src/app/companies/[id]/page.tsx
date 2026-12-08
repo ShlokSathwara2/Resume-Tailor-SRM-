@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
-import { AppHeader } from "@/components/app-header";
 import { CompanyProfileView } from "@/components/company-profile";
+import { DashboardShell } from "@/components/dashboard-shell";
 import { ApiError, fetchCompanyProfile } from "@/lib/api";
 import { getSessionToken, readEmailFromToken } from "@/lib/session";
 import type { CompanyProfile } from "@/lib/types";
@@ -48,10 +48,7 @@ export default async function CompanyDossierPage({
     profile.tier === 1 && profile.process_notes.length === 0;
 
   return (
-    <div className="min-h-screen">
-      <AppHeader email={email} current="companies" />
-
-      <main className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
+    <DashboardShell email={email} current="companies">
         <Link
           href="/companies"
           className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/35 transition hover:text-white/70"
@@ -62,7 +59,7 @@ export default async function CompanyDossierPage({
         <div className="mt-5 flex flex-col gap-5 border-b border-white/[0.07] pb-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <p className="eyebrow">Company dossier · Phases 2–3</p>
+              <p className="eyebrow">Company dossier · Phases 2–4</p>
               <span
                 className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${
                   tierStyles[profile.tier] ?? tierStyles[3]
@@ -89,18 +86,26 @@ export default async function CompanyDossierPage({
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 text-[10px] text-white/35">
-            <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
-              {profile.roles.length} roles
-            </span>
-            <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
-              {profile.skills.length} skill targets
-            </span>
-            <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
-              {profile.comp_bands.length
-                ? `${profile.comp_bands.length} comp bands`
-                : "comp unknown"}
-            </span>
+          <div className="flex flex-col gap-3">
+            <Link
+              href={`/jd?company=${profile.id}`}
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-violet-300/20 bg-gradient-to-r from-violet-500/25 via-fuchsia-500/15 to-cyan-400/15 px-4 py-2.5 text-[11px] font-semibold text-violet-100 shadow-[0_0_24px_rgba(168,85,247,0.16)] transition hover:border-violet-300/40 hover:text-white"
+            >
+              Compare a live JD for this company <span aria-hidden="true">→</span>
+            </Link>
+            <div className="flex flex-wrap gap-2 text-[10px] text-white/35">
+              <span className="gradient-ring rounded-full px-3 py-1.5">
+                {profile.roles.length} roles
+              </span>
+              <span className="gradient-ring rounded-full px-3 py-1.5">
+                {profile.skills.length} skill targets
+              </span>
+              <span className="gradient-ring rounded-full px-3 py-1.5">
+                {profile.comp_bands.length
+                  ? `${profile.comp_bands.length} comp bands`
+                  : "comp unknown"}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -114,7 +119,6 @@ export default async function CompanyDossierPage({
           the published rule with your saved profile; unrelated values stay
           unknown. The app does not infer a cutoff, package or interview round.
         </p>
-      </main>
-    </div>
+    </DashboardShell>
   );
 }

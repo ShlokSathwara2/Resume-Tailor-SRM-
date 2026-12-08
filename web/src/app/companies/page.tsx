@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { AppHeader } from "@/components/app-header";
 import { CompanyCard } from "@/components/company-card";
+import { DashboardShell } from "@/components/dashboard-shell";
 import { FilterPanel } from "@/components/filter-panel";
 import { Pagination } from "@/components/pagination";
 import { ApiError, fetchCompanies } from "@/lib/api";
@@ -55,7 +55,7 @@ function hrefFor(page: number, filters: Filters): string {
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3">
+    <div className="gradient-ring card-lift rounded-2xl px-4 py-3">
       <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/30">
         {label}
       </p>
@@ -122,10 +122,7 @@ export default async function CompaniesPage({
     .join(" · ");
 
   return (
-    <div className="min-h-screen">
-      <AppHeader email={email} />
-
-      <main className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+    <DashboardShell email={email} current="companies">
         <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <p className="eyebrow">Company intelligence</p>
@@ -148,7 +145,7 @@ export default async function CompaniesPage({
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-          <aside className="lg:sticky lg:top-24 lg:self-start">
+          <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
             <FilterPanel
               facets={data.facets}
               q={filters.q}
@@ -160,7 +157,7 @@ export default async function CompaniesPage({
             />
           </aside>
 
-          <section>
+          <section className="min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-medium text-white/75">
@@ -176,7 +173,7 @@ export default async function CompaniesPage({
             </div>
 
             {data.items.length ? (
-              <div className="mt-4 grid gap-3 xl:grid-cols-2">
+              <div className="mt-4 grid gap-3 sm:grid-cols-[repeat(auto-fill,minmax(340px,1fr))]">
                 {data.items.map((company) => (
                   <CompanyCard key={company.id} company={company} />
                 ))}
@@ -214,7 +211,6 @@ export default async function CompaniesPage({
             </p>
           </section>
         </div>
-      </main>
-    </div>
+    </DashboardShell>
   );
 }

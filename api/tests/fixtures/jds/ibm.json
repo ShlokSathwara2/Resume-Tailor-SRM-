@@ -1,0 +1,47 @@
+{
+  "id": "ibm",
+  "company": "IBM",
+  "role": "Software Developer",
+  "batch": 2027,
+  "text": "Required Skills:Hands-on\n experience in object-oriented programming languages such as Java, C++, or\n Python.Knowledge\n of web development frameworks like React, Angular, or Vue.js.Knowledge\n of databases, SQL syntax, and NoSQL databases (e.g., MongoDB, Postgres,\n etc.).Understanding\n of version control systems (e.g., Git, etc.) and continuous\n integration/continuous deployment (CI/CD) pipelines.",
+  "expected": {
+    "title": "Software Developer",
+    "employment_type": "fte",
+    "seniority": "unknown",
+    "location": null,
+    "work_mode": "unknown",
+    "confidence": "high",
+    "required_skills": [
+      "cpp",
+      "java",
+      "oop",
+      "python",
+      "frontend",
+      "javascript",
+      "dbms",
+      "git",
+      "devops"
+    ],
+    "preferred_skills": [],
+    "mentioned_skills": [],
+    "tools": [
+      "C++",
+      "Java",
+      "Python",
+      "Angular",
+      "React",
+      "Vue.js",
+      "MongoDB",
+      "PostgreSQL",
+      "Git"
+    ],
+    "eligibility": {
+      "min_cgpa": null,
+      "min_percentage": null,
+      "max_backlogs": null,
+      "branches": [],
+      "graduation_years": [],
+      "lines": []
+    }
+  }
+}

@@ -3,7 +3,8 @@
 A private, single-user workspace for placement prep and resume tailoring. Phase
 0 is the company-intelligence list; Phase 1 adds the master resume and proof
 bank; Phase 2 adds the company dossier and read-only Prep v0 view; Phase 3 adds
-eligibility verdicts and explainable target-cycle priority lists.
+eligibility verdicts and explainable target-cycle priority lists; Phase 4 adds
+deterministic live-JD parsing and a read-only JD-vs-profile comparison.
 
 - **Web:** Next.js 16 App Router
 - **API:** FastAPI
@@ -18,7 +19,7 @@ The API is the only database client. It uses two least-privilege roles:
 | Role | Access |
 | --- | --- |
 | `app_reader` | `SELECT` only; RLS allows reads |
-| `app_writer` | `SELECT` reference data; CRUD on `resume_items`, `resume_item_skills`; read/update the single `applicant_profile` row |
+| `app_writer` | `SELECT` reference data and `jd_parses`; CRUD on `resume_items`, `resume_item_skills`; insert-only on `jd_parses`; read/update the single `applicant_profile` row |
 | owner / direct | Migrations and seeding only, never API runtime |
 
 The browser never sees a database credential. Mutating a non-resume table as
@@ -88,6 +89,27 @@ The browser never sees a database credential. Mutating a non-resume table as
 - The graduation date sets the cycles: 2027 interns and 2028 FTE for a June 2028
   graduation
 
+## What is in Phase 4
+
+- `/jd` accepts pasted JD text or a public http(s) job-posting URL
+- A deterministic parser extracts required, preferred and mentioned skills;
+  tools; seniority; intern vs FTE; location; work mode; and eligibility lines
+- Precedence is live JD required → live JD preferred → live JD mentioned →
+  company override → archetype → default. Every merged requirement shows its
+  source, target level, your level, gap and status.
+- The “JD says” and “profile says” panels compare the posting with the saved
+  academic profile. The comparison is read-only; the master resume is never
+  edited, overwritten or deleted.
+- Missing company values, cutoffs and eligibility fields stay `Unknown`. The app
+  does not infer them.
+- Unparseable or generic pages fail loudly with a `422` instead of guessing.
+  Ten real portal JDs are checked as fixtures on every test run.
+- `jd_parses` stores the raw text and parsed JSON as immutable evidence for the
+  future tailoring phase. `app_writer` can insert and read, but cannot update or
+  delete.
+- URL fetching rejects non-http(s) schemes, credentials in the URL, and
+  private/reserved network addresses.
+
 ## Local development
 
 ### Database and API
@@ -144,8 +166,9 @@ npm run build
 ```
 
 The API suite includes proof-bank CRUD, validation, warning behavior, readiness
-shape, eligibility edge cases, priority-factor math, and direct database-role
-checks. The role tests need the local `app_reader` and `app_writer` roles.
+shape, eligibility edge cases, priority-factor math, JD parser fixtures, merge
+precedence, SSRF guards, and direct database-role checks. The role tests need the
+local `app_reader` and `app_writer` roles; the parser and merge tests do not.
 
 ## Neon Postgres
 
