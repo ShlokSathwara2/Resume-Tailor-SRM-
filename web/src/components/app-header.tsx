@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { BrandMark } from "./brand-mark";
 
@@ -99,6 +99,8 @@ const NAV_ITEMS = [
 
 export type CurrentPage = (typeof NAV_ITEMS)[number]["key"];
 
+type NavItem = (typeof NAV_ITEMS)[number];
+
 type FollowState = {
   left: number;
   width: number;
@@ -111,8 +113,71 @@ const HIDDEN_FOLLOW: FollowState = { left: 3, width: 48, visible: false };
 // first and last tabs can still get a centred pill instead of a clamped one.
 const EDGE_OVERFLOW = 6;
 
+// Transient docks that appear when the cursor reaches a viewport edge. They
+// are generated from NAV_ITEMS, so any tab added later shows up in all docks.
+const EDGE_DOCKS = [
+  { edge: "left", label: "Left edge quick navigation", tooltipSide: "right" },
+  { edge: "right", label: "Right edge quick navigation", tooltipSide: "left" },
+  { edge: "bottom", label: "Bottom edge quick navigation", tooltipSide: "above" },
+] as const;
+
+type DockEdge = (typeof EDGE_DOCKS)[number]["edge"];
+type TooltipSide = "below" | "right" | "left" | "above";
+
 function clamp(value: number, minimum: number, maximum: number): number {
   return Math.min(Math.max(value, minimum), Math.max(minimum, maximum));
+}
+
+function NavTab({
+  item,
+  active,
+  tooltipSide = "below",
+  linkRef,
+  onFocus,
+  onBlur,
+}: {
+  item: NavItem;
+  active: boolean;
+  tooltipSide?: TooltipSide;
+  linkRef?: (node: HTMLAnchorElement | null) => void;
+  onFocus?: () => void;
+  onBlur?: () => void;
+}) {
+  const Icon = item.icon;
+  return (
+    <Link
+      href={item.href}
+      aria-label={item.label}
+      aria-current={active ? "page" : undefined}
+      title={item.label}
+      data-nav-key={item.key}
+      ref={linkRef}
+      onFocus={onFocus}
+      onBlur={onBlur}
+      className={`nav-icon group relative z-10 flex h-10 w-10 items-center justify-center rounded-xl outline-none transition duration-200 focus-visible:ring-2 focus-visible:ring-violet-300/50 ${
+        active
+          ? "nav-icon--active text-white"
+          : "text-white/40 hover:text-white/85"
+      }`}
+    >
+      <span className="nav-icon__glyph transition duration-200 group-hover:scale-125 group-focus-visible:scale-125">
+        <Icon className="h-[18px] w-[18px]" />
+      </span>
+      {active ? (
+        <span aria-hidden="true" className="nav-status">
+          <span className="nav-status__dot" />
+        </span>
+      ) : null}
+      <span
+        className={`nav-tooltip ${
+          tooltipSide === "below" ? "" : `nav-tooltip--${tooltipSide}`
+        }`}
+        role="tooltip"
+      >
+        <span className="nav-tooltip__text">{item.label}</span>
+      </span>
+    </Link>
+  );
 }
 
 export function AppHeader({
@@ -122,9 +187,17 @@ export function AppHeader({
   email: string | null;
   current?: CurrentPage;
 }) {
+  const headerRef = useRef<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const dockRefs = useRef<Record<DockEdge, HTMLDivElement | null>>({
+    left: null,
+    right: null,
+    bottom: null,
+  });
+  const dockStateRef = useRef<DockEdge | null>(null);
   const [follow, setFollow] = useState<FollowState>(HIDDEN_FOLLOW);
+  const [dock, setDock] = useState<DockEdge | null>(null);
 
   function followTab(key: string) {
     const nav = navRef.current;
@@ -165,104 +238,193 @@ export function AppHeader({
     setFollow((previous) => ({ ...previous, visible: false }));
   }
 
+  useEffect(() => {
+    // Edge hot zones are intentionally tight; the right one is a little wider
+    // so a classic OS scrollbar does not eat the whole trigger area.
+    const LEFT_ZONE = 20;
+    const RIGHT_ZONE = 34;
+    const BOTTOM_ZONE = 24;
+
+    function updateDock(edge: DockEdge | null) {
+      if (dockStateRef.current === edge) return;
+      dockStateRef.current = edge;
+      setDock(edge);
+    }
+
+    function insidePanel(edge: DockEdge, x: number, y: number) {
+      const panel = dockRefs.current[edge];
+      if (!panel) return false;
+      const rect = panel.getBoundingClientRect();
+      return (
+        x >= rect.left - 8 &&
+        x <= rect.right + 8 &&
+        y >= rect.top - 8 &&
+        y <= rect.bottom + 8
+      );
+    }
+
+    function handleMove(event: PointerEvent) {
+      if (event.pointerType !== "mouse") return;
+      const x = event.clientX;
+      const y = event.clientY;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const open = dockStateRef.current;
+      if (open) {
+        const inZone =
+          (open === "left" && x <= LEFT_ZONE) ||
+          (open === "right" && x >= vw - RIGHT_ZONE) ||
+          (open === "bottom" && y >= vh - BOTTOM_ZONE);
+        if (insidePanel(open, x, y) || inZone) return;
+        updateDock(null);
+      }
+
+      const headerBottom =
+        headerRef.current?.getBoundingClientRect().bottom ?? 84;
+      const belowHeader = y > headerBottom + 6;
+
+      // Bottom wins at the corners so the bar reads as deliberate.
+      if (y >= vh - BOTTOM_ZONE) {
+        updateDock("bottom");
+        return;
+      }
+      if (belowHeader && x <= LEFT_ZONE) {
+        updateDock("left");
+        return;
+      }
+      if (belowHeader && x >= vw - RIGHT_ZONE) {
+        updateDock("right");
+      }
+    }
+
+    function handleWindowOut(event: MouseEvent) {
+      if (!event.relatedTarget) updateDock(null);
+    }
+
+    function handleBlur() {
+      updateDock(null);
+    }
+
+    document.addEventListener("pointermove", handleMove, { passive: true });
+    window.addEventListener("mouseout", handleWindowOut);
+    window.addEventListener("blur", handleBlur);
+    return () => {
+      document.removeEventListener("pointermove", handleMove);
+      window.removeEventListener("mouseout", handleWindowOut);
+      window.removeEventListener("blur", handleBlur);
+    };
+  }, []);
+
   return (
-    <header className="app-header sticky top-0 z-50 w-full px-3 pt-3 sm:px-5">
-      <div className="app-nav mx-auto flex h-14 w-full items-center gap-1.5 rounded-2xl border border-white/[0.09] bg-[#0b0716]/65 px-2 shadow-[0_20px_60px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl sm:gap-2 sm:px-2.5">
-        <Link
-          href="/companies"
-          aria-label="Resume Tailor — go to the dashboard"
-          title="Go to dashboard"
-          className="brand group flex min-w-0 items-center gap-2.5 rounded-xl px-1.5 py-1 outline-none transition focus-visible:ring-2 focus-visible:ring-violet-300/50"
-        >
-          <span className="transition duration-300 group-hover:scale-105 group-active:scale-95">
-            <BrandMark size="sm" />
-          </span>
-          <span className="brand-wordmark hidden min-w-0 flex-col leading-none sm:flex">
-            <span className="brand-wordmark__title truncate text-[14px] font-semibold tracking-[-0.025em] text-white">
-              Resume <span className="text-gradient">Tailor</span>
-            </span>
-            <span className="brand-wordmark__sub mt-1 text-[8px] font-medium uppercase tracking-[0.24em] text-white/30">
-              Placement OS
-            </span>
-          </span>
-        </Link>
-
-        <span className="mx-0.5 hidden h-7 w-px bg-gradient-to-b from-transparent via-white/15 to-transparent sm:block" />
-
-        <nav
-          aria-label="Primary"
-          ref={navRef}
-          className={`app-nav__tabs relative flex items-center gap-0.5 sm:gap-1 ${
-            follow.visible ? "app-nav__tabs--floating" : ""
-          }`}
-          onPointerMove={handlePointerMove}
-          onPointerLeave={hideFollow}
-        >
-          <span
-            aria-hidden="true"
-            className={`nav-float ${follow.visible ? "nav-float--visible" : ""}`}
-            style={{
-              transform: `translate3d(${follow.left}px, 0, 0)`,
-              width: `${follow.width}px`,
-            }}
+    <>
+      <header
+        ref={headerRef}
+        className={`app-header sticky top-0 z-50 w-full px-3 pt-3 sm:px-5 ${
+          dock ? "app-header--docked" : ""
+        }`}
+      >
+        <div className="app-nav mx-auto flex h-14 w-full items-center gap-1.5 rounded-2xl border border-white/[0.09] bg-[#0b0716]/65 px-2 shadow-[0_20px_60px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl sm:gap-2 sm:px-2.5">
+          <Link
+            href="/companies"
+            aria-label="Resume Tailor — go to the dashboard"
+            title="Go to dashboard"
+            className="brand group flex min-w-0 items-center gap-2.5 rounded-xl px-1.5 py-1 outline-none transition focus-visible:ring-2 focus-visible:ring-violet-300/50"
           >
-            <span className="nav-float__shine" />
-          </span>
+            <span className="transition duration-300 group-hover:scale-105 group-active:scale-95">
+              <BrandMark size="sm" />
+            </span>
+            <span className="brand-wordmark hidden min-w-0 flex-col leading-none sm:flex">
+              <span className="brand-wordmark__title truncate text-[14px] font-semibold tracking-[-0.025em] text-white">
+                Resume <span className="text-gradient">Tailor</span>
+              </span>
+              <span className="brand-wordmark__sub mt-1 text-[8px] font-medium uppercase tracking-[0.24em] text-white/30">
+                Placement OS
+              </span>
+            </span>
+          </Link>
 
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = current === item.key;
-            return (
-              <Link
+          <span className="mx-0.5 hidden h-7 w-px bg-gradient-to-b from-transparent via-white/15 to-transparent sm:block" />
+
+          <nav
+            aria-label="Primary"
+            ref={navRef}
+            className={`app-nav__tabs relative flex items-center gap-0.5 sm:gap-1 ${
+              follow.visible ? "app-nav__tabs--floating" : ""
+            }`}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={hideFollow}
+          >
+            <span
+              aria-hidden="true"
+              className={`nav-float ${follow.visible ? "nav-float--visible" : ""}`}
+              style={{
+                transform: `translate3d(${follow.left}px, 0, 0)`,
+                width: `${follow.width}px`,
+              }}
+            >
+              <span className="nav-float__shine" />
+            </span>
+
+            {NAV_ITEMS.map((item) => (
+              <NavTab
                 key={item.key}
-                href={item.href}
-                aria-label={item.label}
-                aria-current={active ? "page" : undefined}
-                title={item.label}
-                data-nav-key={item.key}
-                ref={(node) => {
+                item={item}
+                active={current === item.key}
+                linkRef={(node) => {
                   linkRefs.current[item.key] = node;
                 }}
                 onFocus={() => followTab(item.key)}
                 onBlur={hideFollow}
-                className={`nav-icon group relative z-10 flex h-10 w-10 items-center justify-center rounded-xl outline-none transition duration-200 focus-visible:ring-2 focus-visible:ring-violet-300/50 ${
-                  active
-                    ? "nav-icon--active text-white"
-                    : "text-white/40 hover:text-white/85"
-                }`}
-              >
-                <span className="nav-icon__glyph transition duration-200 group-hover:scale-125 group-focus-visible:scale-125">
-                  <Icon className="h-[18px] w-[18px]" />
-                </span>
-                {active ? (
-                  <span aria-hidden="true" className="nav-status">
-                    <span className="nav-status__dot" />
-                  </span>
-                ) : null}
-                <span className="nav-tooltip" role="tooltip">
-                  <span className="nav-tooltip__text">{item.label}</span>
-                </span>
-              </Link>
-            );
-          })}
-        </nav>
+              />
+            ))}
+          </nav>
 
-        <div className="ml-auto flex min-w-0 items-center gap-2">
-          {email ? (
-            <span className="hidden max-w-[200px] truncate text-[11px] text-white/30 lg:block">
-              {email}
-            </span>
-          ) : null}
-          <a
-            href="/logout"
-            className="signout-button inline-flex items-center gap-1.5 rounded-xl border border-rose-400/30 bg-rose-500/10 px-2.5 py-2 text-[11px] font-semibold text-rose-200 shadow-[0_0_20px_rgba(244,63,94,0.12)] outline-none transition hover:border-rose-300/50 hover:bg-rose-500/20 hover:text-white focus-visible:ring-2 focus-visible:ring-rose-300/50 sm:px-3.5"
-          >
-            <IconSignOut className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Sign out</span>
-            <span className="sr-only sm:hidden">Sign out</span>
-          </a>
+          <div className="ml-auto flex min-w-0 items-center gap-2">
+            {email ? (
+              <span className="hidden max-w-[200px] truncate text-[11px] text-white/30 lg:block">
+                {email}
+              </span>
+            ) : null}
+            <a
+              href="/logout"
+              className="signout-button inline-flex items-center gap-1.5 rounded-xl border border-rose-400/30 bg-rose-500/10 px-2.5 py-2 text-[11px] font-semibold text-rose-200 shadow-[0_0_20px_rgba(244,63,94,0.12)] outline-none transition hover:border-rose-300/50 hover:bg-rose-500/20 hover:text-white focus-visible:ring-2 focus-visible:ring-rose-300/50 sm:px-3.5"
+            >
+              <IconSignOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Sign out</span>
+              <span className="sr-only sm:hidden">Sign out</span>
+            </a>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {EDGE_DOCKS.map((config) => {
+        const open = dock === config.edge;
+        return (
+          <div
+            key={config.edge}
+            ref={(node) => {
+              dockRefs.current[config.edge] = node;
+            }}
+            aria-hidden={!open}
+            inert={!open}
+            className={`edge-dock edge-dock--${config.edge} ${
+              open ? "edge-dock--open" : ""
+            }`}
+          >
+            <nav aria-label={config.label} className="edge-dock__nav">
+              {NAV_ITEMS.map((item) => (
+                <NavTab
+                  key={item.key}
+                  item={item}
+                  active={current === item.key}
+                  tooltipSide={config.tooltipSide}
+                />
+              ))}
+            </nav>
+          </div>
+        );
+      })}
+    </>
   );
 }

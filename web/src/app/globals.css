@@ -452,6 +452,174 @@ a {
   animation: nav-tooltip-sheen 900ms 90ms ease-out both;
 }
 
+/* Edge-proximity docks ------------------------------------------------------ */
+
+.app-nav {
+  transition:
+    opacity 320ms ease,
+    transform 320ms ease,
+    filter 320ms ease;
+}
+
+/* The primary bar steps back while an edge dock is in play. */
+.app-header--docked .app-nav {
+  opacity: 0.22;
+  filter: blur(0.5px) saturate(0.65);
+  transform: translateY(-3px) scale(0.985);
+  pointer-events: none;
+}
+
+.edge-dock {
+  position: fixed;
+  z-index: 45;
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1rem;
+  background: rgba(11, 7, 22, 0.82);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px) saturate(150%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 180ms ease,
+    visibility 0s linear 300ms;
+}
+
+.edge-dock::before {
+  content: "";
+  position: absolute;
+  inset-inline: 1rem;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 181, 253, 0.55),
+    rgba(103, 232, 249, 0.35),
+    transparent
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.edge-dock--open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 180ms ease,
+    visibility 0s;
+}
+
+.edge-dock--left {
+  top: 50%;
+  left: 10px;
+  transform: translate(-140%, -50%);
+}
+
+.edge-dock--left.edge-dock--open {
+  transform: translate(0, -50%);
+}
+
+.edge-dock--right {
+  top: 50%;
+  right: 10px;
+  transform: translate(140%, -50%);
+}
+
+.edge-dock--right.edge-dock--open {
+  transform: translate(0, -50%);
+}
+
+.edge-dock--bottom {
+  bottom: 10px;
+  left: 50%;
+  transform: translate(-50%, 160%);
+}
+
+.edge-dock--bottom.edge-dock--open {
+  transform: translate(-50%, 0);
+}
+
+.edge-dock__nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.edge-dock--left .edge-dock__nav,
+.edge-dock--right .edge-dock__nav {
+  flex-direction: column;
+}
+
+/* Tooltips reorient so they always point away from their edge. */
+
+.nav-tooltip--right {
+  top: 50%;
+  left: calc(100% + 12px);
+  transform: translate(-8px, -50%) scale(0.82);
+  transform-origin: 0 50%;
+}
+
+.nav-tooltip--right::before {
+  top: 50%;
+  left: -4px;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.nav-icon:hover .nav-tooltip--right,
+.nav-icon:focus-visible .nav-tooltip--right {
+  transform: translate(0, -50%) scale(1);
+}
+
+.nav-tooltip--left {
+  top: 50%;
+  right: calc(100% + 12px);
+  left: auto;
+  transform: translate(8px, -50%) scale(0.82);
+  transform-origin: 100% 50%;
+}
+
+.nav-tooltip--left::before {
+  top: 50%;
+  right: -4px;
+  left: auto;
+  transform: translateY(-50%) rotate(45deg);
+  border-left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.nav-icon:hover .nav-tooltip--left,
+.nav-icon:focus-visible .nav-tooltip--left {
+  transform: translate(0, -50%) scale(1);
+}
+
+.nav-tooltip--above {
+  top: auto;
+  bottom: calc(100% + 12px);
+  transform: translate(-50%, -8px) scale(0.82);
+  transform-origin: 50% 100%;
+}
+
+.nav-tooltip--above::before {
+  top: auto;
+  bottom: -4px;
+  transform: translateX(-50%) rotate(45deg);
+  border-top: 0;
+  border-left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.nav-icon:hover .nav-tooltip--above,
+.nav-icon:focus-visible .nav-tooltip--above {
+  transform: translate(-50%, 0) scale(1);
+}
+
 .signout-button {
   backdrop-filter: blur(10px);
 }
@@ -779,6 +947,7 @@ a {
   }
 
   .nav-float,
+  .edge-dock,
   .nav-tooltip,
   .nav-tooltip__text {
     transition: none !important;

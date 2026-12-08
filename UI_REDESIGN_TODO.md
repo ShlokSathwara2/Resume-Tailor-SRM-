@@ -70,6 +70,15 @@ only the demo-account autofill box lives there.
 - [x] Signed-in dashboard pages have no glow cursor.
 - [x] Pointer-following glass indicator stays inside the navbar bounds.
 - [x] Tooltip label animates in with a gradient reveal.
+- [x] Static active pill hides while the floating pill is on; restores on exit.
+- [x] Active pill breathes when idle and carries a pulsing status dot.
+- [x] Edge tabs get a centred floating pill instead of a clamped one.
+- [x] Proximity docks: left/right/bottom edges reveal a transient nav rail.
+- [x] Dock tooltips flip per edge (right of left rail, left of right rail, above bottom bar).
+- [x] Docks are generated from `NAV_ITEMS`, so future tabs appear automatically.
+- [x] Top bar dims while an edge dock is open.
+- [x] Mouse-only detection; touch keeps the standard top navbar.
+- [x] Docks close completely when the cursor leaves.
 
 ## Verification
 
