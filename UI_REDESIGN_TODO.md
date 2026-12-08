@@ -49,6 +49,28 @@ only the demo-account autofill box lives there.
 - [x] Add Live JD to the protected routes and dashboard navigation.
 - [x] Link company dossiers into the live-JD page with the company preselected.
 
+## Phase 5 page (tailor)
+
+- [x] Add `/tailor` to the protected routes and dashboard navigation.
+- [x] Company selector with optional `company` / `jd` / `pages` query params.
+- [x] Show company, archetype, JD title/source or “using company baseline”.
+- [x] Requirement chips with precedence source labels.
+- [x] Page-budget control (1 page / 2 pages).
+- [x] “Suggested in” and “left out” groups with keep/drop overrides.
+- [x] Relevance score, reasons, matched requirements and keyword hits per item.
+- [x] Estimated lines vs line capacity with an over-budget warning.
+- [x] Reorder controls for selected items.
+- [x] Two tailoring modes as local UI state (tailored copy / hide unneeded).
+- [x] State explicitly that this is a preview and does not modify the master resume.
+- [x] Link Live JD results and company dossiers into `/tailor`.
+
+## Navbar glow cursor
+
+- [x] Glow cursor renders only on `/` and `/login` via `GlowCursorGate`.
+- [x] Signed-in dashboard pages have no glow cursor.
+- [x] Pointer-following glass indicator stays inside the navbar bounds.
+- [x] Tooltip label animates in with a gradient reveal.
+
 ## Verification
 
 - [x] `npm run lint`

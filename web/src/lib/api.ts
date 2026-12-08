@@ -13,6 +13,7 @@ import type {
   ResumeResponse,
   TargetsResponse,
   TokenResponse,
+  TailorPreview,
 } from "./types";
 
 // On Vercel Services this is injected by the `web` -> `resume-tailor-api`
@@ -222,4 +223,20 @@ export async function updateProfile(
     method: "PUT",
     body: JSON.stringify(payload),
   });
+}
+
+export async function fetchTailorPreview(
+  token: string,
+  companyId: string,
+  options?: { jdId?: string; pageBudget?: 1 | 2 },
+): Promise<TailorPreview> {
+  const params = new URLSearchParams();
+  if (options?.pageBudget) params.set("page_budget", String(options.pageBudget));
+  if (options?.jdId) params.set("jd_id", options.jdId);
+
+  return apiRequest<TailorPreview>(
+    `/api/tailor/${encodeURIComponent(companyId)}?${params.toString()}`,
+    token,
+    { method: "GET" },
+  );
 }

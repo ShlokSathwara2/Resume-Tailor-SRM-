@@ -263,6 +263,13 @@ async def _fetch_items(
         ]
 
 
+async def fetch_items(
+    db: Database, item_id: UUID | None = None
+) -> list[ResumeItemOut]:
+    """Public alias for reading master-resume items with skills joined."""
+    return await _fetch_items(db, item_id)
+
+
 async def _ensure_skills(
     conn: AsyncConnection, skills: list[ResumeItemSkillIn]
 ) -> None:

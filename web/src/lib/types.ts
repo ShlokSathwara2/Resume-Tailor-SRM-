@@ -449,3 +449,68 @@ export type ResumeResponse = {
   catalog: ResumeCatalogGroup[];
   archetypes: ArchetypeReadiness[];
 };
+
+export type TailorSkill = {
+  id: string;
+  name: string;
+  category: string;
+  level: number;
+};
+
+export type TailorRequirementMatch = {
+  skill_id: string;
+  name: string;
+  level: number;
+  target_level: number;
+};
+
+export type TailorItem = {
+  id: string;
+  kind: ResumeKind;
+  title: string;
+  organization: string | null;
+  summary: string | null;
+  bullets: string[];
+  tags: string[];
+  url: string | null;
+  metric: string | null;
+  metric_how_measured: string | null;
+  skills: TailorSkill[];
+  score: number;
+  matched_requirements: TailorRequirementMatch[];
+  keyword_hits: string[];
+  reasons: string[];
+  estimated_lines: number;
+  suggested_keep: boolean;
+  suggested_rank: number;
+};
+
+export type TailorSummary = {
+  total_count: number;
+  kept_count: number;
+  dropped_count: number;
+  selected_lines: number;
+  line_capacity: number;
+  over_budget: boolean;
+};
+
+export type TailorJd = {
+  id: string;
+  title: string | null;
+  employment_type: JDEmploymentType;
+  source_type: string;
+  created_at: string;
+};
+
+export type TailorPreview = {
+  company: JDCompanyOption;
+  jd: TailorJd | null;
+  archetype: JDArchetype;
+  requirements: JDRequirement[];
+  jd_keywords: string[];
+  cycle: "intern" | "fte" | "unknown";
+  page_budget: number;
+  line_capacity: number;
+  items: TailorItem[];
+  summary: TailorSummary;
+};

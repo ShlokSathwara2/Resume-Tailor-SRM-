@@ -272,6 +272,7 @@ Estimates are working days at evening/weekend pace and are rough. Total ≈ **34
 - Output: suggested **order and selection under the page budget** (1 page for interns). Items are marked "low relevance — consider dropping for space", not "overqualified".
 - Chips per item (keep / drop) so you stay in control.
 - **Done when:** for a given company you can see what's suggested-in vs left-out and override anything.
+- **Status (2026-12-08):** deterministic relevance engine shipped — requirement overlap, JD keyword mirrors, proof/metric quality, education anchor, intern vs FTE ordering, page-budget line capacity. `/tailor` preview page with keep/drop overrides, reordering, two tailoring modes. pgvector/Gemini embeddings deferred (keyword-only is fine); no LLM calls in Phase 5.
 
 ### Phase 6 — Rewrite engine (4 days)
 - Bullet formula: action + tech + measurable outcome (Amazon-style) or X-Y-Z (Google-style), chosen by archetype.

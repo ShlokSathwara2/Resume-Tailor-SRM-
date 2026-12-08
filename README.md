@@ -4,7 +4,9 @@ A private, single-user workspace for placement prep and resume tailoring. Phase
 0 is the company-intelligence list; Phase 1 adds the master resume and proof
 bank; Phase 2 adds the company dossier and read-only Prep v0 view; Phase 3 adds
 eligibility verdicts and explainable target-cycle priority lists; Phase 4 adds
-deterministic live-JD parsing and a read-only JD-vs-profile comparison.
+deterministic live-JD parsing and a read-only JD-vs-profile comparison; Phase 5
+adds the `/tailor` relevance preview — a read-only selection layer over the
+master resume.
 
 - **Web:** Next.js 16 App Router
 - **API:** FastAPI
@@ -109,6 +111,26 @@ The browser never sees a database credential. Mutating a non-resume table as
   delete.
 - URL fetching rejects non-http(s) schemes, credentials in the URL, and
   private/reserved network addresses.
+
+## What is in Phase 5
+
+- `/tailor` scores every master-resume item against the merged requirement set
+  (live JD → company override → archetype) for a chosen company.
+- The scoring is deterministic: requirement overlap weighted by precedence
+  source, JD keyword mirrors, proof quality (metric + how measured + link) and
+  the education anchor. No LLM or embedding calls.
+- The engine proposes a keep/drop selection and order under the page budget
+  (1 page = 38 lines, 2 pages = 74 lines). Interns are projects-first; FTE is
+  experience-first.
+- The workbench shows requirement chips with source labels, relevance scores,
+  reasons, matched requirements, keyword hits, estimated lines and an
+  over-budget warning. You can override keep/drop and reorder items.
+- Two tailoring modes (create a tailored copy / hide unneeded items) are local
+  UI state only for now.
+- `/tailor` is a preview. It never writes to `resume_items` and never mutates
+  `jd_parses`; no persistence exists for the selection yet.
+- Provider API keys (`GEMINI_API_KEY`, `GROQ_API_KEY`) are configured server-side
+  for the future rewrite/LLM phase. Nothing calls them in Phase 5.
 
 ## Local development
 

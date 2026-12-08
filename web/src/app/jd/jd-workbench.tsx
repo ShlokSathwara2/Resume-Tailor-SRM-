@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 
@@ -440,6 +441,16 @@ function Results({ data }: { data: JDParseResponse }) {
       </div>
 
       <MergedRequirements data={data} />
+
+      {comparison.company && data.parse_id ? (
+        <Link
+          href={`/tailor?company=${comparison.company.id}&jd=${data.parse_id}&pages=1`}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-violet-300/20 bg-gradient-to-r from-violet-500/25 via-fuchsia-500/15 to-cyan-400/15 px-4 py-3 text-sm font-semibold text-violet-100 shadow-[0_0_24px_rgba(168,85,247,0.16)] transition hover:border-violet-300/40 hover:text-white"
+        >
+          Tailor the master resume for this JD{" "}
+          <span aria-hidden="true">→</span>
+        </Link>
+      ) : null}
 
       <p className="rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.04] px-4 py-3 text-[11px] leading-5 text-cyan-100/50">
         Read-only. This view compares the live JD with your saved profile and the

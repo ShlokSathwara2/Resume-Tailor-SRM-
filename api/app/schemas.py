@@ -422,6 +422,71 @@ class JDCompanyListOut(BaseModel):
     items: list[JDCompanyOptionOut]
 
 
+class TailorSkillOut(BaseModel):
+    id: str
+    name: str
+    category: str
+    level: int
+
+
+class TailorRequirementMatchOut(BaseModel):
+    skill_id: str
+    name: str
+    level: int
+    target_level: int
+
+
+class TailorItemOut(BaseModel):
+    id: str
+    kind: ResumeKind
+    title: str
+    organization: str | None = None
+    summary: str | None = None
+    bullets: list[str] = Field(default_factory=list)
+    tags: list[str] = Field(default_factory=list)
+    url: str | None = None
+    metric: str | None = None
+    metric_how_measured: str | None = None
+    skills: list[TailorSkillOut]
+    score: float
+    matched_requirements: list[TailorRequirementMatchOut]
+    keyword_hits: list[str]
+    reasons: list[str]
+    estimated_lines: int
+    suggested_keep: bool
+    suggested_rank: int
+
+
+class TailorSummaryOut(BaseModel):
+    total_count: int
+    kept_count: int
+    dropped_count: int
+    selected_lines: int
+    line_capacity: int
+    over_budget: bool
+
+
+class TailorJdOut(BaseModel):
+    id: str
+    title: str | None = None
+    employment_type: JDEmploymentType
+    source_type: str
+    created_at: datetime
+
+
+class TailorPreviewOut(BaseModel):
+    company: JDCompanyOut
+    jd: TailorJdOut | None = None
+    archetype: JDArchetypeOut
+    requirements: list[JDRequirementOut]
+    jd_keywords: list[str]
+    cycle: Literal["intern", "fte", "unknown"]
+    page_budget: int
+    line_capacity: int
+    items: list[TailorItemOut]
+    summary: TailorSummaryOut
+
+
 class ResumeItemSkillIn(BaseModel):
     skill_id: str = Field(min_length=1, max_length=80, pattern=r"^[a-z0-9-]+$")
     level: int = Field(ge=1, le=4)

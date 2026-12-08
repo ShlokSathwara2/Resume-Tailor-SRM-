@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useRef, useState } from "react";
 
 import { BrandMark } from "./brand-mark";
 
@@ -58,6 +61,25 @@ function IconLiveJd({ className }: { className?: string }) {
   );
 }
 
+function IconTailor({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <path
+        d="m12 3.5 1.45 3.2 3.2 1.45-3.2 1.45L12 12.8l-1.45-3.2-3.2-1.45 3.2-1.45L12 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m18.2 12.7.95 2.1 2.1.95-2.1.95-.95 2.1-.95-2.1-2.1-.95 2.1-.95.95-2.1ZM5.8 13.6l.75 1.65 1.65.75-1.65.75-.75 1.65-.75-1.65-1.65-.75 1.65-.75.75-1.65Z"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function IconSignOut({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
@@ -72,9 +94,22 @@ const NAV_ITEMS = [
   { key: "resume", href: "/resume", label: "Master resume", icon: IconResume },
   { key: "targets", href: "/targets", label: "Targets", icon: IconTargets },
   { key: "jd", href: "/jd", label: "Live JD", icon: IconLiveJd },
+  { key: "tailor", href: "/tailor", label: "Tailor", icon: IconTailor },
 ] as const;
 
 export type CurrentPage = (typeof NAV_ITEMS)[number]["key"];
+
+type FollowState = {
+  left: number;
+  width: number;
+  visible: boolean;
+};
+
+const HIDDEN_FOLLOW: FollowState = { left: 3, width: 48, visible: false };
+
+function clamp(value: number, minimum: number, maximum: number): number {
+  return Math.min(Math.max(value, minimum), Math.max(minimum, maximum));
+}
 
 export function AppHeader({
   email,
@@ -83,6 +118,45 @@ export function AppHeader({
   email: string | null;
   current?: CurrentPage;
 }) {
+  const navRef = useRef<HTMLElement | null>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [follow, setFollow] = useState<FollowState>(HIDDEN_FOLLOW);
+
+  function followTab(key: string) {
+    const nav = navRef.current;
+    const link = linkRefs.current[key];
+    if (!nav || !link) return;
+    const width = Math.min(link.offsetWidth + 10, nav.clientWidth - 6);
+    const left = clamp(
+      link.offsetLeft - (width - link.offsetWidth) / 2,
+      3,
+      nav.clientWidth - width - 3,
+    );
+    setFollow({ left, width, visible: true });
+  }
+
+  function handlePointerMove(event: React.PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "mouse") return;
+    const nav = navRef.current;
+    if (!nav) return;
+
+    const target = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+      "[data-nav-key]",
+    );
+    const width = Math.min(
+      (target?.offsetWidth ?? 38) + 10,
+      nav.clientWidth - 6,
+    );
+    const rect = nav.getBoundingClientRect();
+    const rawLeft = event.clientX - rect.left - width / 2;
+    const left = clamp(rawLeft, 3, nav.clientWidth - width - 3);
+    setFollow({ left, width, visible: true });
+  }
+
+  function hideFollow() {
+    setFollow((previous) => ({ ...previous, visible: false }));
+  }
+
   return (
     <header className="app-header sticky top-0 z-50 w-full px-3 pt-3 sm:px-5">
       <div className="app-nav mx-auto flex h-14 w-full items-center gap-1.5 rounded-2xl border border-white/[0.09] bg-[#0b0716]/65 px-2 shadow-[0_20px_60px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl sm:gap-2 sm:px-2.5">
@@ -107,7 +181,24 @@ export function AppHeader({
 
         <span className="mx-0.5 hidden h-7 w-px bg-gradient-to-b from-transparent via-white/15 to-transparent sm:block" />
 
-        <nav aria-label="Primary" className="flex items-center gap-0.5 sm:gap-1">
+        <nav
+          aria-label="Primary"
+          ref={navRef}
+          className="app-nav__tabs relative flex items-center gap-0.5 sm:gap-1"
+          onPointerMove={handlePointerMove}
+          onPointerLeave={hideFollow}
+        >
+          <span
+            aria-hidden="true"
+            className={`nav-float ${follow.visible ? "nav-float--visible" : ""}`}
+            style={{
+              transform: `translate3d(${follow.left}px, 0, 0)`,
+              width: `${follow.width}px`,
+            }}
+          >
+            <span className="nav-float__shine" />
+          </span>
+
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = current === item.key;
@@ -118,7 +209,13 @@ export function AppHeader({
                 aria-label={item.label}
                 aria-current={active ? "page" : undefined}
                 title={item.label}
-                className={`nav-icon group relative flex h-10 w-10 items-center justify-center rounded-xl outline-none transition duration-200 focus-visible:ring-2 focus-visible:ring-violet-300/50 ${
+                data-nav-key={item.key}
+                ref={(node) => {
+                  linkRefs.current[item.key] = node;
+                }}
+                onFocus={() => followTab(item.key)}
+                onBlur={hideFollow}
+                className={`nav-icon group relative z-10 flex h-10 w-10 items-center justify-center rounded-xl outline-none transition duration-200 focus-visible:ring-2 focus-visible:ring-violet-300/50 ${
                   active
                     ? "nav-icon--active text-white"
                     : "text-white/40 hover:text-white/85"
@@ -128,7 +225,7 @@ export function AppHeader({
                   <Icon className="h-[18px] w-[18px]" />
                 </span>
                 <span className="nav-tooltip" role="tooltip">
-                  {item.label}
+                  <span className="nav-tooltip__text">{item.label}</span>
                 </span>
               </Link>
             );

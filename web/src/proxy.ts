@@ -8,6 +8,7 @@ const PROTECTED_PREFIXES = [
   "/targets",
   "/prep",
   "/jd",
+  "/tailor",
 ];
 
 export function proxy(request: NextRequest) {

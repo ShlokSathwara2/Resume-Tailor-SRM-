@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import Settings, get_settings
 from .db import Database
-from .routers import auth, companies, jd, profile, resume, targets
+from .routers import auth, companies, jd, profile, resume, targets, tailor
 
 logger = logging.getLogger("resume_tailor.api")
 
@@ -93,4 +93,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(profile.router, prefix="/api/profile", tags=["profile"])
     app.include_router(resume.router, prefix="/api/resume", tags=["resume"])
     app.include_router(targets.router, prefix="/api/targets", tags=["targets"])
+    app.include_router(tailor.router, prefix="/api/tailor", tags=["tailor"])
     return app
