@@ -11,6 +11,8 @@ import type {
   ResumeItem,
   ResumeItemInput,
   ResumeResponse,
+  RewriteInput,
+  RewritePreview,
   TargetsResponse,
   TokenResponse,
   TailorPreview,
@@ -239,4 +241,14 @@ export async function fetchTailorPreview(
     token,
     { method: "GET" },
   );
+}
+
+export async function previewRewrite(
+  token: string,
+  payload: RewriteInput,
+): Promise<RewritePreview> {
+  return apiRequest<RewritePreview>("/api/rewrite", token, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 }

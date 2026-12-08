@@ -514,3 +514,49 @@ export type TailorPreview = {
   items: TailorItem[];
   summary: TailorSummary;
 };
+
+export type RewriteStyle = "auto" | "amazon" | "google";
+export type RewriteTense = "past" | "present" | "other";
+export type RewriteProvider = "deterministic" | "gemini" | "groq";
+export type RewriteViolationKind = "number" | "skill" | "tool" | "entity";
+
+export type RewriteViolation = {
+  kind: RewriteViolationKind;
+  value: string;
+  message: string;
+};
+
+export type RewriteBullet = {
+  index: number;
+  original: string;
+  suggested: string;
+  raw_suggestion: string | null;
+  blocked: boolean;
+  violations: RewriteViolation[];
+  changes: string[];
+  keyword_mirrors: string[];
+  acronym_expansions: string[];
+  tense: RewriteTense;
+  metric_present: boolean;
+  provider: RewriteProvider;
+};
+
+export type RewritePreview = {
+  item_id: string;
+  item_title: string;
+  archetype: JDArchetype;
+  style: "amazon" | "google";
+  formula: string;
+  tense: RewriteTense;
+  provider: RewriteProvider;
+  bullets: RewriteBullet[];
+  notes: string[];
+};
+
+export type RewriteInput = {
+  item_id: string;
+  company_id: string;
+  jd_id?: string;
+  style?: RewriteStyle;
+  provider?: "auto" | "deterministic";
+};

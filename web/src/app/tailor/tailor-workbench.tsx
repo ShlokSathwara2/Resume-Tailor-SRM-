@@ -10,6 +10,8 @@ import type {
   TailorPreview,
 } from "@/lib/types";
 
+import { RewritePanel } from "./rewrite-panel";
+
 type TailoringMode = "copy" | "hide";
 
 const fieldClass =
@@ -126,6 +128,7 @@ export function TailorWorkbench({
   const [companyId, setCompanyId] = useState(initialCompanyId ?? "");
   const [pageBudget, setPageBudget] = useState<1 | 2>(initialPageBudget);
   const [mode, setMode] = useState<TailoringMode>("copy");
+  const [rewriteItem, setRewriteItem] = useState<TailorItem | null>(null);
 
   const previewItems = useMemo(() => preview?.items ?? [], [preview]);
 
@@ -193,6 +196,7 @@ export function TailorWorkbench({
     setCompanyId(value);
     setOverrides({});
     setOrder(null);
+    setRewriteItem(null);
     navigate({ companyId: value, jdId: null, pageBudget });
   }
 
@@ -200,6 +204,7 @@ export function TailorWorkbench({
     setPageBudget(value);
     setOverrides({});
     setOrder(null);
+    setRewriteItem(null);
     navigate({ pageBudget: value });
   }
 
@@ -228,7 +233,7 @@ export function TailorWorkbench({
     return (
       <div className="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-8">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-300/40 to-transparent" />
-        <p className="eyebrow">Phase 5 · Tailor</p>
+        <p className="eyebrow">Phases 5–6 · Tailor & rewrite</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">
           Select a company to build a preview
         </h2>
@@ -236,7 +241,7 @@ export function TailorWorkbench({
           Pick a company below. The engine will use its archetype and stored
           skill overrides, plus your latest saved JD when one exists, to score
           every master-resume item and propose a selection under the page
-          budget.
+          budget. Open any selected item to draft a claim-safe rewrite.
         </p>
 
         {previewError ? (
@@ -272,11 +277,12 @@ export function TailorWorkbench({
           </p>
         ) : null}
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {[
             ["01", "Select", "Company archetype + overrides, or a saved JD."],
             ["02", "Rank", "Requirement overlap, keywords, proof quality."],
             ["03", "Review", "Keep/drop and reorder under the page budget."],
+            ["04", "Rewrite", "Claim-safe side-by-side drafts you edit and lock."],
           ].map(([index, title, copy]) => (
             <div key={index} className="gradient-ring rounded-2xl p-4">
               <p className="font-mono text-[10px] text-violet-200/50">{index}</p>
@@ -303,7 +309,7 @@ export function TailorWorkbench({
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent" />
         <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
           <div className="min-w-0">
-            <p className="eyebrow">Tailoring preview · Phase 5</p>
+            <p className="eyebrow">Tailoring workbench · Phases 5–6</p>
             <h2 className="mt-1 max-w-2xl text-2xl font-semibold tracking-tight text-white">
               {preview.company.name}
             </h2>
@@ -472,6 +478,9 @@ export function TailorWorkbench({
               <h3 className="mt-1 text-lg font-semibold tracking-tight text-white">
                 Items on the page now
               </h3>
+              <p className="mt-1 text-[10px] leading-4 text-white/30">
+                Open Rewrite on any item for a claim-safe side-by-side draft.
+              </p>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               <Chip tone={overBudget ? "rose" : "emerald"}>
@@ -496,6 +505,7 @@ export function TailorWorkbench({
                   position={index + 1}
                   kept
                   onToggle={() => toggleItem(item.id)}
+                  onRewrite={() => setRewriteItem(item)}
                   onMoveUp={index > 0 ? () => moveItem(item.id, -1) : undefined}
                   onMoveDown={
                     index < orderedSelected.length - 1
@@ -545,9 +555,19 @@ export function TailorWorkbench({
 
       <p className="rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.04] px-4 py-3 text-[11px] leading-5 text-cyan-100/50">
         Preview only. This screen scores and selects items; it does not edit,
-        overwrite or delete your master resume. The master resume remains the
-        source of truth.
+        overwrite or delete your master resume. Rewrites open as side-by-side
+        drafts that you can edit and lock in the panel — nothing is applied
+        automatically, and the master resume remains the source of truth.
       </p>
+
+      {rewriteItem ? (
+        <RewritePanel
+          item={rewriteItem}
+          companyId={preview.company.id}
+          jdId={preview.jd?.id}
+          onClose={() => setRewriteItem(null)}
+        />
+      ) : null}
     </div>
   );
 }
@@ -584,6 +604,7 @@ function ItemCard({
   position,
   kept,
   onToggle,
+  onRewrite,
   onMoveUp,
   onMoveDown,
 }: {
@@ -591,6 +612,7 @@ function ItemCard({
   position?: number;
   kept: boolean;
   onToggle: () => void;
+  onRewrite?: () => void;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
 }) {
@@ -634,6 +656,15 @@ function ItemCard({
         <div className="flex shrink-0 items-center gap-1.5">
           {kept ? (
             <>
+              {onRewrite ? (
+                <button
+                  type="button"
+                  onClick={onRewrite}
+                  className="rounded-lg border border-violet-300/25 bg-violet-300/10 px-2 py-1 text-[10px] font-semibold text-violet-100/80 transition hover:border-violet-300/40"
+                >
+                  ✦ Rewrite
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={onMoveUp}

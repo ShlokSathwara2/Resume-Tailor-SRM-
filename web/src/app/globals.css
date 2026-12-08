@@ -923,6 +923,21 @@ a {
   }
 }
 
+.rewrite-drawer {
+  animation: rewrite-drawer-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rewrite-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dashboard-backdrop__grid,
   .dashboard-backdrop__aurora,
@@ -934,6 +949,7 @@ a {
   .nav-icon--active::after,
   .nav-status::before,
   .nav-tooltip::after,
+  .rewrite-drawer,
   .click-ripple {
     animation: none !important;
   }

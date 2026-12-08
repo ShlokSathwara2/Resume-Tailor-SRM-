@@ -83,25 +83,26 @@ export default async function TailorPage({ searchParams }: TailorPageProps) {
     <DashboardShell email={email} current="tailor">
       <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
         <div>
-          <p className="eyebrow">Phase 5 · Relevance ranking</p>
+          <p className="eyebrow">Phases 5–6 · Rank & rewrite</p>
           <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Pick a company.{" "}
-            <span className="text-gradient">See what stays.</span>
+            <span className="text-gradient">See what stays, then sharpen it.</span>
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-white/45">
             The relevance engine scores every master-resume item against the
             merged requirement set (live JD &gt; company override &gt; archetype).
-            You choose what stays and what goes. The master resume is never
-            modified.
+            You choose what stays and what goes, then open claim-safe rewrites
+            that only rephrase what the item already proves. The master resume is
+            never modified.
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {[
             ["Requirement overlap", "scoring"],
-            ["Keyword mirroring", "signals"],
             ["Proof & metrics", "quality"],
             ["Page budget", "1 or 2 pages"],
+            ["Honesty guardrails", "no new claims"],
           ].map(([value, label]) => (
             <div
               key={label}
@@ -130,8 +131,9 @@ export default async function TailorPage({ searchParams }: TailorPageProps) {
       </div>
 
       <p className="mt-10 border-t border-white/[0.06] pt-5 text-[11px] leading-5 text-white/25">
-        This is a preview. No changes are written to your master resume. Tailoring
-        modes (create tailored copy / hide unneeded items) are UI-only for now.
+        This is a preview. Selection, ordering and rewrite drafts are not written
+        to your master resume. Phase 6 rewrites are side-by-side suggestions:
+        edit them, lock them in the panel, and nothing is applied automatically.
       </p>
     </DashboardShell>
   );

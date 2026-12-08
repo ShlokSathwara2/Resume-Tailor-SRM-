@@ -487,6 +487,47 @@ class TailorPreviewOut(BaseModel):
     summary: TailorSummaryOut
 
 
+class RewritePreviewIn(BaseModel):
+    item_id: UUID
+    company_id: UUID
+    jd_id: UUID | None = None
+    style: Literal["auto", "amazon", "google"] = "auto"
+    provider: Literal["auto", "deterministic"] = "auto"
+
+
+class RewriteViolationOut(BaseModel):
+    kind: Literal["number", "skill", "tool", "entity"]
+    value: str
+    message: str
+
+
+class RewriteBulletOut(BaseModel):
+    index: int
+    original: str
+    suggested: str
+    raw_suggestion: str | None = None
+    blocked: bool
+    violations: list[RewriteViolationOut]
+    changes: list[str]
+    keyword_mirrors: list[str]
+    acronym_expansions: list[str]
+    tense: Literal["past", "present", "other"]
+    metric_present: bool
+    provider: Literal["deterministic", "gemini", "groq"]
+
+
+class RewritePreviewOut(BaseModel):
+    item_id: str
+    item_title: str
+    archetype: JDArchetypeOut
+    style: Literal["amazon", "google"]
+    formula: str
+    tense: Literal["past", "present", "other"]
+    provider: Literal["deterministic", "gemini", "groq"]
+    bullets: list[RewriteBulletOut]
+    notes: list[str]
+
+
 class ResumeItemSkillIn(BaseModel):
     skill_id: str = Field(min_length=1, max_length=80, pattern=r"^[a-z0-9-]+$")
     level: int = Field(ge=1, le=4)

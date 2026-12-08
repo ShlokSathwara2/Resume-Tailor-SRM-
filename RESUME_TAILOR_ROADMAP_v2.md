@@ -280,6 +280,7 @@ Estimates are working days at evening/weekend pace and are rough. Total ≈ **34
 - **Honesty guardrails:** the rewriter may only rephrase and reorder what is already in the master resume. It may not add skills, numbers, tools, or outcomes. Any suggested change that introduces a new claim is blocked and flagged.
 - Side-by-side original vs suggested; approve/edit inline; nothing is applied automatically.
 - **Done when:** a rewritten bullet can be edited and locked, and the guardrail test (see Phase 10) passes.
+- **Status (2026-12-08):** read-only rewrite engine shipped — archetype-selected Amazon/X-Y-Z formulas, tense normalization, one-time acronym expansion, JD-term mirroring only for claimed skills, deterministic suggestions plus optional Gemini/Groq polish validated by the same guardrails, blocked-claim reporting, and a side-by-side drawer with inline edit and local lock. 15 rewrite/guardrail unit tests. No persistence and no auto-apply.
 
 ### Phase 7 — Rendering + ATS and link checks (3–4 days)
 - Templates: single column, standard headings (Education / Experience / Projects / Skills), no tables/text boxes/icons, one date format. Outputs: **.docx and PDF** with selectable text.

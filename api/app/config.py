@@ -27,6 +27,11 @@ class Settings(BaseSettings):
     access_token_ttl_seconds: int = Field(default=60 * 60 * 24 * 7, ge=300)
     app_reader_password: str | None = None
     app_writer_password: str | None = None
+    gemini_api_key: str | None = None
+    groq_api_key: str | None = None
+    gemini_model: str = "gemini-2.5-flash"
+    groq_model: str = "llama-3.3-70b-versatile"
+    rewrite_timeout_seconds: int = Field(default=30, ge=5, le=120)
 
     @property
     def origins(self) -> list[str]:

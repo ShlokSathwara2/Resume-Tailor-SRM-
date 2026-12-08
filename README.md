@@ -6,7 +6,8 @@ bank; Phase 2 adds the company dossier and read-only Prep v0 view; Phase 3 adds
 eligibility verdicts and explainable target-cycle priority lists; Phase 4 adds
 deterministic live-JD parsing and a read-only JD-vs-profile comparison; Phase 5
 adds the `/tailor` relevance preview — a read-only selection layer over the
-master resume.
+master resume; Phase 6 adds the guardrailed rewrite engine and the side-by-side
+rewrite drawer.
 
 - **Web:** Next.js 16 App Router
 - **API:** FastAPI
@@ -129,8 +130,32 @@ The browser never sees a database credential. Mutating a non-resume table as
   UI state only for now.
 - `/tailor` is a preview. It never writes to `resume_items` and never mutates
   `jd_parses`; no persistence exists for the selection yet.
-- Provider API keys (`GEMINI_API_KEY`, `GROQ_API_KEY`) are configured server-side
-  for the future rewrite/LLM phase. Nothing calls them in Phase 5.
+- Phase 5 makes no provider calls. The configured provider keys are first used
+  by the Phase 6 rewrite engine.
+
+## What is in Phase 6
+
+- `POST /api/rewrite` returns per-bullet rewrite suggestions for one
+  master-resume item in a chosen company/JD context. It is read-only: no row in
+  `resume_items` or `jd_parses` is touched, and there is no rewrite table.
+- The formula is chosen by archetype: Amazon-style (action + technology +
+  measurable outcome) for product/SDE, services, semiconductor and security
+  roles; Google X-Y-Z for data/AI, consulting and BFSI/GCC roles.
+- The deterministic rules engine normalizes the leading verb to one tense,
+  expands acronyms once, and mirrors JD terms only when the item already claims
+  them. It never invents a metric; a missing metric is reported, not filled.
+- When `GEMINI_API_KEY` (or, if absent, `GROQ_API_KEY`) is configured, the
+  provider polishes the bullet first. The same guardrails validate provider
+  output. Provider failures fall back to the rules engine.
+- Honesty guardrails block and flag any proposal that adds a number, tool,
+  skill or named entity the item does not already claim. A blocked proposal
+  keeps the original bullet and returns the flagged draft plus reasons. Emails
+  and phone numbers are redacted before any provider call.
+- `/tailor` opens a side-by-side drawer per item: original vs suggested, inline
+  editing, change/keyword/acronym chips, blocked-claim reasons, and a local
+  lock. Locking is preview-only and nothing is applied automatically.
+- No rewrite is persisted yet. Edited and locked drafts live in the open drawer
+  for the current view.
 
 ## Local development
 
@@ -260,6 +285,11 @@ Set these environment variables in the Vercel project for **Production**:
 | `AUTH_SECRET` | a fresh random 48+ character secret |
 | `ALLOWED_ORIGINS` | `https://resume-tailor-srm.vercel.app` |
 | `ACCESS_TOKEN_TTL_SECONDS` | `604800` |
+| `GEMINI_API_KEY` | optional; enables Gemini rewrite polish |
+| `GROQ_API_KEY` | optional; used when Gemini is not configured |
+| `GEMINI_MODEL` | optional; defaults to `gemini-2.5-flash` |
+| `GROQ_MODEL` | optional; defaults to `llama-3.3-70b-versatile` |
+| `REWRITE_TIMEOUT_SECONDS` | optional; defaults to `30` |
 
 `MIGRATION_DATABASE_URL`, `APP_READER_PASSWORD` and `APP_WRITER_PASSWORD` are
 not needed at API runtime. Run migrations from a trusted machine.
