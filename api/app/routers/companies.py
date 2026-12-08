@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from typing import Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -7,13 +8,16 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from ..auth import AuthenticatedUser, require_user
 from ..db import Database
 from ..eligibility import evaluate_eligibility
-from ..profile_data import fetch_profile, fetch_resume_levels
+from ..profile_data import fetch_profile, fetch_resume_levels, fetch_tracked_levels
 from ..schemas import (
+    CompanyLeadItemOut,
     CompanyListResponse,
     CompanyOut,
     CompanyProfileOut,
     CompanyRoleOut,
+    CompanySkillEvidenceOut,
     CompanySkillOut,
+    CompanyStoryOut,
     CompBandOut,
     EligibilityOut,
     FacetItem,
@@ -21,13 +25,151 @@ from ..schemas import (
     RoleOut,
     SkillResourceOut,
 )
-from ..skills import your_level
+from ..skills import (
+    SKILL_LEVEL_SOURCES,
+    effective_level,
+    level_source,
+    readiness_summary,
+    your_level,
+)
 
 router = APIRouter()
 
 
 def get_db(request: Request) -> Database:
     return request.app.state.db
+
+
+KIND_ORDER = {
+    "experience": 10,
+    "project": 20,
+    "research": 30,
+    "achievement": 40,
+    "certification": 50,
+    "education": 60,
+}
+
+
+def _build_resume_items(rows: list[Any]) -> list[dict[str, Any]]:
+    items: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        item = items.setdefault(
+            row["item_id"],
+            {
+                "id": row["item_id"],
+                "kind": row["kind"],
+                "title": row["title"],
+                "organization": row["organization"],
+                "bullets": row["bullets"] or [],
+                "skills": {},
+            },
+        )
+        item["skills"][row["skill_id"]] = max(
+            item["skills"].get(row["skill_id"], 0),
+            int(row["level"]),
+        )
+    return list(items.values())
+
+
+def _pick_bullet(bullets: list[str], keywords: list[str]) -> str | None:
+    for bullet in bullets:
+        lowered = bullet.casefold()
+        if any(keyword.casefold() in lowered for keyword in keywords if keyword):
+            return bullet
+    return bullets[0] if bullets else None
+
+
+def _evidence_for_skill(
+    skill_id: str,
+    skill_name: str,
+    resume_keywords: list[str],
+    items: list[dict[str, Any]],
+) -> list[CompanySkillEvidenceOut]:
+    sources = set(SKILL_LEVEL_SOURCES.get(skill_id, (skill_id,)))
+    candidates: list[tuple[int, dict[str, Any]]] = []
+    for item in items:
+        matched = sources.intersection(item["skills"])
+        if matched:
+            candidates.append(
+                (max(int(item["skills"][source]) for source in matched), item)
+            )
+    candidates.sort(
+        key=lambda pair: (
+            -pair[0],
+            KIND_ORDER.get(pair[1]["kind"], 99),
+            pair[1]["title"].casefold(),
+        )
+    )
+    return [
+        CompanySkillEvidenceOut(
+            id=item["id"],
+            kind=item["kind"],
+            title=item["title"],
+            bullet=_pick_bullet(
+                item["bullets"],
+                [skill_name, *resume_keywords],
+            ),
+        )
+        for _level, item in candidates[:2]
+    ]
+
+
+def _lead_items(
+    skills: list[CompanySkillOut],
+    items: list[dict[str, Any]],
+) -> list[CompanyLeadItemOut]:
+    targets = {
+        skill.skill_id: (skill.name, skill.target_level)
+        for skill in skills
+    }
+    catalog_to_company: dict[str, set[str]] = {}
+    for company_skill_id in targets:
+        for catalog_id in SKILL_LEVEL_SOURCES.get(
+            company_skill_id, (company_skill_id,)
+        ):
+            catalog_to_company.setdefault(catalog_id, set()).add(
+                company_skill_id
+            )
+
+    leads: list[CompanyLeadItemOut] = []
+    for item in items:
+        matched: dict[str, int] = {}
+        for catalog_id, level in item["skills"].items():
+            for company_skill_id in catalog_to_company.get(catalog_id, ()):
+                matched[company_skill_id] = max(
+                    matched.get(company_skill_id, 0),
+                    int(level),
+                )
+        if not matched:
+            continue
+        score = sum(
+            min(level, targets[company_skill_id][1])
+            for company_skill_id, level in matched.items()
+        )
+        matched_names = sorted(
+            (targets[company_skill_id][0] for company_skill_id in matched),
+            key=str.casefold,
+        )
+        leads.append(
+            CompanyLeadItemOut(
+                id=item["id"],
+                kind=item["kind"],
+                title=item["title"],
+                organization=item["organization"],
+                matched_skills=matched_names[:4],
+                level=max(matched.values()),
+                score=score,
+            )
+        )
+    leads.sort(
+        key=lambda lead: (
+            -lead.score,
+            -lead.level,
+            KIND_ORDER.get(lead.kind, 99),
+            lead.title.casefold(),
+        )
+    )
+    return leads[:3]
 
 
 COMPANY_FILTER_SQL = """
@@ -284,20 +426,64 @@ async def get_company_profile(
             )
         ).fetchall()
         resume_levels = await fetch_resume_levels(conn)
+        tracked_levels = await fetch_tracked_levels(conn)
+        resume_skill_rows = await (
+            await conn.execute(
+                """
+                select ri.id::text as item_id, ri.kind, ri.title,
+                       ri.organization, ri.bullets, ris.skill_id, ris.level
+                from resume_items ri
+                join resume_item_skills ris on ris.resume_item_id = ri.id
+                order by ri.kind asc, ri.sort_order asc, ri.created_at asc
+                """
+            )
+        ).fetchall()
+        linked_story_rows = await (
+            await conn.execute(
+                """
+                select st.id::text as id, st.title, st.tags, st.value,
+                       ri.title as resume_item_title,
+                       case
+                           when st.bullet_index is not null
+                           then ri.bullets[st.bullet_index + 1]
+                       end as resume_bullet
+                from prep_stories st
+                left join resume_items ri on ri.id = st.resume_item_id
+                where st.company_id = %s
+                   or exists (
+                       select 1
+                       from unnest(st.tags) as tag
+                       where lower(tag) = lower(%s)
+                   )
+                order by st.created_at desc
+                limit 10
+                """,
+                (company_id, company["name"]),
+            )
+        ).fetchall()
         applicant = await fetch_profile(conn)
 
+    items = _build_resume_items(resume_skill_rows)
     skills: list[CompanySkillOut] = []
     for row in skill_rows:
         target = int(row["target_level"])
-        yours = your_level(row["skill_id"], resume_levels)
+        resume = your_level(row["skill_id"], resume_levels)
+        tracked = tracked_levels.get(row["skill_id"])
+        joined = effective_level(
+            row["skill_id"], resume_levels, tracked_levels
+        )
+        resume_keywords = row["resume_keywords"] or []
         skills.append(
             CompanySkillOut(
                 skill_id=row["skill_id"],
                 name=row["name"],
                 category=row["category"],
                 target_level=target,
-                your_level=yours,
-                gap=max(target - yours, 0),
+                your_level=joined,
+                resume_level=resume,
+                tracked_level=tracked,
+                level_source=level_source(resume, tracked),
+                gap=max(target - joined, 0),
                 source_type=row["source_type"],
                 source_ref=row["source_ref"],
                 confidence=row["confidence"],
@@ -308,7 +494,13 @@ async def get_company_profile(
                     SkillResourceOut(**resource)
                     for resource in (row["resources"] or [])
                 ],
-                resume_keywords=row["resume_keywords"] or [],
+                resume_keywords=resume_keywords,
+                evidence=_evidence_for_skill(
+                    row["skill_id"],
+                    row["name"],
+                    resume_keywords,
+                    items,
+                ),
             )
         )
 
@@ -320,13 +512,24 @@ async def get_company_profile(
                 seen_keywords.add(keyword)
                 keywords.append(keyword)
 
-    total_target = sum(skill.target_level for skill in skills)
-    earned = sum(
-        min(skill.your_level, skill.target_level) for skill in skills
+    requirements = [
+        (row["skill_id"], int(row["target_level"])) for row in skill_rows
+    ]
+    readiness, earned, total_target = readiness_summary(
+        requirements, resume_levels, tracked_levels
     )
-    readiness = (
-        round(earned / total_target * 100) if total_target > 0 else None
-    )
+    lead_items = _lead_items(skills, items)
+    linked_stories = [
+        CompanyStoryOut(
+            id=row["id"],
+            title=row["title"],
+            tags=row["tags"] or [],
+            value=row["value"],
+            resume_item_title=row["resume_item_title"],
+            resume_bullet=row["resume_bullet"],
+        )
+        for row in linked_story_rows
+    ]
     eligibility_verdict = evaluate_eligibility(
         dict(eligibility) if eligibility else None,
         applicant,
@@ -398,6 +601,8 @@ async def get_company_profile(
         ],
         skills=skills,
         resume_keywords=keywords,
+        lead_items=lead_items,
+        linked_stories=linked_stories,
         readiness_score=readiness,
         readiness_earned=earned,
         readiness_total=total_target,

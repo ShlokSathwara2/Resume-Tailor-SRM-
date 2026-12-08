@@ -13,6 +13,7 @@ from .routers import (
     auth,
     companies,
     jd,
+    prep,
     profile,
     render,
     resume,
@@ -52,8 +53,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     docs_enabled = settings.environment != "production"
     app = FastAPI(
         title="Resume Tailor API",
-        version="0.7.0",
-        description="SRMIST placement knowledge base, master resume, company dossiers, eligibility, targets, live JD parsing, the guardrailed rewrite engine and ATS-checked resume rendering — Phase 7",
+        version="0.8.0",
+        description="SRMIST placement knowledge base, master resume, company dossiers, eligibility, targets, live JD parsing, the guardrailed rewrite engine, ATS-checked resume rendering and the full Prep tab — Phase 8",
         lifespan=lifespan,
         docs_url="/api/docs" if docs_enabled else None,
         redoc_url=None,
@@ -103,6 +104,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(profile.router, prefix="/api/profile", tags=["profile"])
     app.include_router(resume.router, prefix="/api/resume", tags=["resume"])
     app.include_router(targets.router, prefix="/api/targets", tags=["targets"])
+    app.include_router(prep.router, prefix="/api/prep", tags=["prep"])
     app.include_router(tailor.router, prefix="/api/tailor", tags=["tailor"])
     app.include_router(rewrite.router, prefix="/api/rewrite", tags=["rewrite"])
     app.include_router(render.router, prefix="/api/render", tags=["render"])

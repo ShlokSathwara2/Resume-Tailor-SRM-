@@ -80,6 +80,31 @@ function IconTailor({ className }: { className?: string }) {
   );
 }
 
+function IconPrep({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <path
+        d="M7.5 4.5h9A1.5 1.5 0 0 1 18 6v13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19.5V6a1.5 1.5 0 0 1 1.5-1.5Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M9 4.5V3.8c0-.72.58-1.3 1.3-1.3h3.4c.72 0 1.3.58 1.3 1.3v.7"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="m9 9 1.2 1.2L12.5 8m-3.5 6.5 1.2 1.2 2.3-2.2M14 10h1.5M14 15h1.5"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function IconSignOut({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
@@ -93,6 +118,7 @@ const NAV_ITEMS = [
   { key: "companies", href: "/companies", label: "Companies", icon: IconCompanies },
   { key: "resume", href: "/resume", label: "Master resume", icon: IconResume },
   { key: "targets", href: "/targets", label: "Targets", icon: IconTargets },
+  { key: "prep", href: "/prep", label: "Prep", icon: IconPrep },
   { key: "jd", href: "/jd", label: "Live JD", icon: IconLiveJd },
   { key: "tailor", href: "/tailor", label: "Tailor", icon: IconTailor },
 ] as const;

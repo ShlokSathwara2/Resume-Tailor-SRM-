@@ -31,3 +31,15 @@ async def fetch_resume_levels(conn: AsyncConnection) -> dict[str, int]:
         )
     ).fetchall()
     return {row["skill_id"]: int(row["level"]) for row in rows}
+
+
+async def fetch_tracked_levels(conn: AsyncConnection) -> dict[str, int]:
+    rows = await (
+        await conn.execute(
+            """
+            select skill_id, level
+            from prep_skill_progress
+            """
+        )
+    ).fetchall()
+    return {row["skill_id"]: int(row["level"]) for row in rows}

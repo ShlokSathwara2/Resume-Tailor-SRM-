@@ -112,12 +112,41 @@ class SkillResourceOut(BaseModel):
     cost: str | None = None
 
 
+class CompanySkillEvidenceOut(BaseModel):
+    id: str
+    kind: str
+    title: str
+    bullet: str | None = None
+
+
+class CompanyLeadItemOut(BaseModel):
+    id: str
+    kind: str
+    title: str
+    organization: str | None = None
+    matched_skills: list[str] = Field(default_factory=list)
+    level: int
+    score: int
+
+
+class CompanyStoryOut(BaseModel):
+    id: str
+    title: str
+    tags: list[str] = Field(default_factory=list)
+    value: str | None = None
+    resume_item_title: str | None = None
+    resume_bullet: str | None = None
+
+
 class CompanySkillOut(BaseModel):
     skill_id: str
     name: str
     category: str
     target_level: int
     your_level: int
+    resume_level: int = 0
+    tracked_level: int | None = None
+    level_source: Literal["resume", "tracked", "both", "none"] = "none"
     gap: int
     source_type: str
     source_ref: str | None = None
@@ -127,6 +156,7 @@ class CompanySkillOut(BaseModel):
     levels: dict[str, str]
     resources: list[SkillResourceOut]
     resume_keywords: list[str]
+    evidence: list[CompanySkillEvidenceOut] = Field(default_factory=list)
 
 
 class ProcessNoteOut(BaseModel):
@@ -158,6 +188,8 @@ class CompanyProfileOut(BaseModel):
     process_notes: list[ProcessNoteOut]
     skills: list[CompanySkillOut]
     resume_keywords: list[str]
+    lead_items: list[CompanyLeadItemOut] = Field(default_factory=list)
+    linked_stories: list[CompanyStoryOut] = Field(default_factory=list)
     readiness_score: int | None = None
     readiness_earned: int = 0
     readiness_total: int = 0
@@ -245,6 +277,278 @@ class ProfileOut(BaseModel):
     linkedin_url: str | None = None
     portfolio_url: str | None = None
     updated_at: datetime | None = None
+
+
+PrepTrack = Literal[
+    "dsa",
+    "system-design",
+    "mlops",
+    "sql",
+    "aptitude",
+    "core-cs",
+    "project",
+    "mock",
+    "behavioural",
+    "company",
+    "other",
+]
+
+PrepTaskStatus = Literal["todo", "done", "skipped"]
+PrepFocus = Literal["auto", "product", "consulting", "balanced"]
+PrepOutcome = Literal["passed", "mixed", "failed", "pending"]
+
+
+class WeekStartIn(BaseModel):
+    week_start: date
+
+    @field_validator("week_start")
+    @classmethod
+    def require_monday(cls, value: date) -> date:
+        if value.weekday() != 0:
+            raise ValueError("week_start must be a Monday")
+        return value
+
+
+class PrepSkillLevelIn(BaseModel):
+    level: int | None = Field(default=None, ge=1, le=4)
+    note: str | None = Field(default=None, max_length=500)
+
+
+class PrepSkillProgressOut(BaseModel):
+    skill_id: str
+    level: int | None = None
+    note: str | None = None
+    updated_at: datetime | None = None
+
+
+class PrepTaskIn(WeekStartIn):
+    day_of_week: int = Field(ge=1, le=7)
+    track: PrepTrack
+    title: str = Field(min_length=1, max_length=160)
+    detail: str | None = Field(default=None, max_length=1000)
+    minutes: int = Field(ge=5, le=600)
+    company_id: UUID | None = None
+    skill_id: str | None = Field(default=None, max_length=80)
+
+    @field_validator("title")
+    @classmethod
+    def clean_title(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Give this block a title")
+        return cleaned
+
+    @field_validator("detail")
+    @classmethod
+    def clean_detail(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        return cleaned or None
+
+
+class PrepTaskStatusIn(BaseModel):
+    status: PrepTaskStatus
+
+
+class PrepTaskOut(BaseModel):
+    id: str
+    week_start: date
+    day_of_week: int
+    track: PrepTrack
+    title: str
+    detail: str | None = None
+    minutes: int
+    status: PrepTaskStatus
+    source: Literal["manual", "generated"]
+    company_id: str | None = None
+    company_name: str | None = None
+    skill_id: str | None = None
+    sort_order: int = 0
+    created_at: datetime
+
+
+class PrepMockIn(BaseModel):
+    mock_date: date
+    company_id: UUID | None = None
+    stage: str = Field(min_length=1, max_length=80)
+    platform: str | None = Field(default=None, max_length=80)
+    duration_minutes: int | None = Field(default=None, ge=5, le=600)
+    outcome: PrepOutcome
+    notes: str | None = Field(default=None, max_length=4000)
+
+    @field_validator("stage")
+    @classmethod
+    def clean_stage(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Choose a mock round")
+        return cleaned
+
+    @field_validator("platform", "notes")
+    @classmethod
+    def clean_optional(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        return cleaned or None
+
+
+class PrepMockOut(BaseModel):
+    id: str
+    mock_date: date
+    company_id: str | None = None
+    company_name: str | None = None
+    stage: str
+    platform: str | None = None
+    duration_minutes: int | None = None
+    outcome: PrepOutcome
+    notes: str | None = None
+    created_at: datetime
+
+
+class PrepMockSummaryOut(BaseModel):
+    total: int = 0
+    passed: int = 0
+    mixed: int = 0
+    failed: int = 0
+    pending: int = 0
+    last_date: date | None = None
+
+
+class PrepStoryIn(BaseModel):
+    title: str = Field(min_length=1, max_length=160)
+    situation: str | None = Field(default=None, max_length=4000)
+    task: str | None = Field(default=None, max_length=4000)
+    action: str | None = Field(default=None, max_length=4000)
+    result: str | None = Field(default=None, max_length=4000)
+    tags: list[str] = Field(default_factory=list)
+    company_id: UUID | None = None
+    value: str | None = Field(default=None, max_length=80)
+    resume_item_id: UUID | None = None
+    bullet_index: int | None = Field(default=None, ge=0, le=100)
+
+    @field_validator("title")
+    @classmethod
+    def clean_title(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Give this story a title")
+        return cleaned
+
+    @field_validator("situation", "task", "action", "result", "value")
+    @classmethod
+    def clean_optional(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        return cleaned or None
+
+    @field_validator("tags")
+    @classmethod
+    def clean_tags(cls, values: list[str]) -> list[str]:
+        cleaned: list[str] = []
+        seen: set[str] = set()
+        for value in values:
+            tag = value.strip()
+            if not tag:
+                continue
+            if len(tag) > 40:
+                raise ValueError("Keep each tag under 40 characters")
+            key = tag.casefold()
+            if key not in seen:
+                seen.add(key)
+                cleaned.append(tag)
+        if len(cleaned) > 12:
+            raise ValueError("Use 12 tags or fewer")
+        return cleaned
+
+    @model_validator(mode="after")
+    def require_linked_bullet(self):
+        if self.resume_item_id is not None and self.bullet_index is None:
+            raise ValueError("Choose the resume bullet this story proves")
+        if self.resume_item_id is None and self.bullet_index is not None:
+            raise ValueError("Choose a resume item before choosing a bullet")
+        return self
+
+
+class PrepStoryOut(BaseModel):
+    id: str
+    title: str
+    situation: str | None = None
+    task: str | None = None
+    action: str | None = None
+    result: str | None = None
+    tags: list[str] = Field(default_factory=list)
+    company_id: str | None = None
+    company_name: str | None = None
+    value: str | None = None
+    resume_item_id: str | None = None
+    resume_item_title: str | None = None
+    bullet_index: int | None = None
+    resume_bullet: str | None = None
+    created_at: datetime
+
+
+class PrepResumeItemOut(BaseModel):
+    id: str
+    kind: str
+    title: str
+    bullets: list[str] = Field(default_factory=list)
+
+
+class PrepCompanyOut(BaseModel):
+    id: str
+    name: str
+    tier: int
+    segment: str
+    readiness_score: int | None = None
+    gap_count: int = 0
+    skill_count: int = 0
+
+
+class PrepGapOut(BaseModel):
+    skill_id: str
+    name: str
+    category: str
+    target_level: int
+    resume_level: int = 0
+    tracked_level: int | None = None
+    your_level: int = 0
+    gap: int = 0
+    level_source: Literal["resume", "tracked", "both", "none"] = "none"
+    company_count: int = 0
+    resources: list[SkillResourceOut] = Field(default_factory=list)
+
+
+class PrepGenerateIn(WeekStartIn):
+    hours_available: int = Field(ge=2, le=40)
+    company_ids: list[UUID] = Field(default_factory=list, max_length=20)
+    focus: PrepFocus = "auto"
+    include_mlops: bool = False
+
+    @field_validator("company_ids")
+    @classmethod
+    def dedupe_companies(cls, values: list[UUID]) -> list[UUID]:
+        return list(dict.fromkeys(values))
+
+
+class PrepGenerateOut(BaseModel):
+    mode: Literal["product", "consulting", "balanced"]
+    week_start: date
+    hours_available: int
+    tasks: list[PrepTaskOut] = Field(default_factory=list)
+
+
+class PrepOverviewOut(BaseModel):
+    week_start: date
+    week_tasks: list[PrepTaskOut] = Field(default_factory=list)
+    companies: list[PrepCompanyOut] = Field(default_factory=list)
+    gaps: list[PrepGapOut] = Field(default_factory=list)
+    mocks: list[PrepMockOut] = Field(default_factory=list)
+    mock_summary: PrepMockSummaryOut = Field(default_factory=PrepMockSummaryOut)
+    stories: list[PrepStoryOut] = Field(default_factory=list)
+    resume_items: list[PrepResumeItemOut] = Field(default_factory=list)
 
 
 class TargetFactorOut(BaseModel):

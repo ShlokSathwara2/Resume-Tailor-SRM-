@@ -9,7 +9,7 @@ from ..auth import AuthenticatedUser, require_user
 from ..db import Database
 from ..eligibility import evaluate_eligibility
 from ..priority import score_target
-from ..profile_data import fetch_profile, fetch_resume_levels
+from ..profile_data import fetch_profile, fetch_resume_levels, fetch_tracked_levels
 from ..schemas import (
     ProfileOut,
     TargetCycleOut,
@@ -98,6 +98,7 @@ async def list_targets(
             )
         ).fetchall()
         resume_levels = await fetch_resume_levels(conn)
+        tracked_levels = await fetch_tracked_levels(conn)
 
     profile = dict(profile_row) if profile_row else {}
     companies_by_id = {row["id"]: row for row in companies}
@@ -119,7 +120,7 @@ async def list_targets(
     readiness_by_company: dict[UUID, int | None] = {}
     for company_id, requirements in requirements_by_company.items():
         readiness_by_company[company_id] = readiness_summary(
-            requirements, resume_levels
+            requirements, resume_levels, tracked_levels
         )[0]
 
     researched_companies = {

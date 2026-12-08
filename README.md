@@ -8,7 +8,9 @@ deterministic live-JD parsing and a read-only JD-vs-profile comparison; Phase 5
 adds the `/tailor` relevance preview — a read-only selection layer over the
 master resume; Phase 6 adds the guardrailed rewrite engine and the side-by-side
 rewrite drawer; Phase 7 adds the one-column ATS-safe PDF/DOCX export, resume
-identity fields, and automated ATS/link checks.
+identity fields, and automated ATS/link checks; Phase 8 adds the full Prep
+workbench with tracked L1–L4 progress, a gap view, a deterministic weekly plan,
+a mock log and a STAR story bank.
 
 - **Web:** Next.js 16 App Router
 - **API:** FastAPI
@@ -23,7 +25,7 @@ The API is the only database client. It uses two least-privilege roles:
 | Role | Access |
 | --- | --- |
 | `app_reader` | `SELECT` only; RLS allows reads |
-| `app_writer` | `SELECT` reference data and `jd_parses`; CRUD on `resume_items`, `resume_item_skills`; insert-only on `jd_parses`; read/update the single `applicant_profile` row |
+| `app_writer` | `SELECT` reference data and `jd_parses`; CRUD on `resume_items`, `resume_item_skills` and the `prep_*` tables; insert-only on `jd_parses`; read/update the single `applicant_profile` row |
 | owner / direct | Migrations and seeding only, never API runtime |
 
 The browser never sees a database credential. Mutating a non-resume table as
@@ -187,6 +189,33 @@ The browser never sees a database credential. Mutating a non-resume table as
 - Uploaded-resume import parsing is deferred (the roadmap's cut line); identity
   and master-resume items are entered through the existing forms.
 
+## What is in Phase 8
+
+- `/prep` is the cross-company Prep workbench with five tabs: Overview, Weekly
+  plan, Gaps, Mocks and Stories. Company dossiers link into the same workbench
+  with the company preselected.
+- Tracked skill progress is stored per skill at L1–L4 (migration
+  `009_prep`). The effective level is `max(resume-derived level, tracked level)`;
+  the UI and API expose the resume level, tracked level, effective level and
+  source separately. Readiness and the company gap view use the effective level.
+- The weekly plan generator is deterministic. It accepts a Monday week start,
+  hours available, target companies and a focus (`auto`, `product`,
+  `consulting` or `balanced`). Blocks cover DSA, SQL, core CS, projects,
+  aptitude, mocks and behavioural prep, with optional MLOps and a named company
+  block. Product weeks weight DSA; consulting weeks weight SQL and
+  communication.
+- Regenerating a week replaces only generated `todo` blocks. Completed/skipped
+  generated blocks and manual blocks survive. Editing any block makes it manual
+  so a later regeneration cannot overwrite it.
+- The mock log records date, company, stage, platform, duration, outcome and
+  notes. The story bank stores STAR stories with tags, an optional company and
+  value, and a required master-resume bullet whenever a resume item is linked.
+- Company pages add resume evidence, proof-of-work lead items and a
+  behavioural/values section linked to the story bank.
+- "Sync" with DSA/system-design/MLOps tracks is tag-based and manual: the app
+  has no external integration with those tracks. The plan copy says
+  "track-aware", not synced.
+
 ## Local development
 
 ### Database and API
@@ -244,9 +273,10 @@ npm run build
 
 The API suite includes proof-bank CRUD, validation, warning behavior, readiness
 shape, eligibility edge cases, priority-factor math, JD parser fixtures, merge
-precedence, SSRF guards, direct database-role checks, rewrite guardrails and
-render/ATS checks. The role tests need the local `app_reader` and `app_writer`
-roles; the parser, rewrite and render tests do not.
+precedence, SSRF guards, direct database-role checks, rewrite guardrails,
+render/ATS checks and the deterministic Prep planner. The role tests need the
+local `app_reader` and `app_writer` roles; the parser, rewrite, render and
+planner tests do not.
 
 ## Neon Postgres
 
@@ -346,9 +376,9 @@ the Vercel origin CORS allowlist. Vercel Services remains the primary target.
 
 ## Security notes
 
-- `app_reader` has `SELECT` only. `app_writer` can only mutate `resume_*`
-  tables and update the single `applicant_profile` row. RLS is enabled on all
-  runtime tables.
+- `app_reader` has `SELECT` only. `app_writer` can only mutate `resume_*` and
+  `prep_*` tables, insert `jd_parses`, and update the single
+  `applicant_profile` row. RLS is enabled on all runtime tables.
 - Login uses a constant-time email comparison, an always-run password hash
   check, and a generic `401` response.
 - JWT cookies are `httpOnly`, `SameSite=Lax`, and `Secure` in production.

@@ -67,15 +67,41 @@ def your_level(skill_id: str, levels: dict[str, int]) -> int:
     return max((levels.get(source, 0) for source in sources), default=0)
 
 
+def effective_level(
+    skill_id: str,
+    levels: dict[str, int],
+    tracked_levels: dict[str, int] | None = None,
+) -> int:
+    """Return the best evidence of a skill: resume proof or self-tracked level."""
+    resume = your_level(skill_id, levels)
+    tracked = int((tracked_levels or {}).get(skill_id, 0))
+    return max(resume, tracked)
+
+
+def level_source(resume_level: int, tracked_level: int | None) -> str:
+    """Describe where the effective level came from for the UI."""
+    if resume_level and tracked_level:
+        return "both"
+    if tracked_level:
+        return "tracked"
+    if resume_level:
+        return "resume"
+    return "none"
+
+
 def readiness_summary(
     requirements: Iterable[tuple[str, int]],
     levels: dict[str, int],
+    tracked_levels: dict[str, int] | None = None,
 ) -> tuple[int | None, int, int]:
     total = 0
     earned = 0
     for skill_id, target_level in requirements:
         target = int(target_level)
         total += target
-        earned += min(your_level(skill_id, levels), target)
+        earned += min(
+            effective_level(skill_id, levels, tracked_levels),
+            target,
+        )
     score = round(earned / total * 100) if total > 0 else None
     return score, earned, total

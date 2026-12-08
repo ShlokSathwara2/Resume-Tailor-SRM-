@@ -6,6 +6,17 @@ import type {
   JDCompanyList,
   JDParseInput,
   JDParseResponse,
+  PrepGenerateInput,
+  PrepGenerateResult,
+  PrepMock,
+  PrepMockInput,
+  PrepOverview,
+  PrepSkillLevelInput,
+  PrepStory,
+  PrepStoryInput,
+  PrepTask,
+  PrepTaskInput,
+  PrepTaskStatus,
   Profile,
   ProfileIdentityInput,
   ProfileInput,
@@ -277,5 +288,143 @@ export async function buildTailoredResume(
   return apiRequest<RenderResult>("/api/render/tailored", token, {
     method: "POST",
     body: JSON.stringify(payload),
+  });
+}
+
+export async function fetchPrepOverview(
+  token: string,
+  weekStart?: string,
+): Promise<PrepOverview> {
+  const query = weekStart
+    ? `?week_start=${encodeURIComponent(weekStart)}`
+    : "";
+  return apiRequest<PrepOverview>(`/api/prep${query}`, token, {
+    method: "GET",
+  });
+}
+
+export async function setPrepSkillLevel(
+  token: string,
+  skillId: string,
+  payload: PrepSkillLevelInput,
+): Promise<{ skill_id: string; level: number | null }> {
+  return apiRequest<{ skill_id: string; level: number | null }>(
+    `/api/prep/skills/${encodeURIComponent(skillId)}`,
+    token,
+    {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    },
+  );
+}
+
+export async function generatePrepPlan(
+  token: string,
+  payload: PrepGenerateInput,
+): Promise<PrepGenerateResult> {
+  return apiRequest<PrepGenerateResult>("/api/prep/generate", token, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function createPrepTask(
+  token: string,
+  payload: PrepTaskInput,
+): Promise<PrepTask> {
+  return apiRequest<PrepTask>("/api/prep/tasks", token, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updatePrepTask(
+  token: string,
+  taskId: string,
+  payload: PrepTaskInput,
+): Promise<PrepTask> {
+  return apiRequest<PrepTask>(`/api/prep/tasks/${taskId}`, token, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function setPrepTaskStatus(
+  token: string,
+  taskId: string,
+  status: PrepTaskStatus,
+): Promise<PrepTask> {
+  return apiRequest<PrepTask>(`/api/prep/tasks/${taskId}/status`, token, {
+    method: "PATCH",
+    body: JSON.stringify({ status }),
+  });
+}
+
+export async function deletePrepTask(
+  token: string,
+  taskId: string,
+): Promise<void> {
+  return apiRequest<void>(`/api/prep/tasks/${taskId}`, token, {
+    method: "DELETE",
+  });
+}
+
+export async function createPrepMock(
+  token: string,
+  payload: PrepMockInput,
+): Promise<PrepMock> {
+  return apiRequest<PrepMock>("/api/prep/mocks", token, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updatePrepMock(
+  token: string,
+  mockId: string,
+  payload: PrepMockInput,
+): Promise<PrepMock> {
+  return apiRequest<PrepMock>(`/api/prep/mocks/${mockId}`, token, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deletePrepMock(
+  token: string,
+  mockId: string,
+): Promise<void> {
+  return apiRequest<void>(`/api/prep/mocks/${mockId}`, token, {
+    method: "DELETE",
+  });
+}
+
+export async function createPrepStory(
+  token: string,
+  payload: PrepStoryInput,
+): Promise<PrepStory> {
+  return apiRequest<PrepStory>("/api/prep/stories", token, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updatePrepStory(
+  token: string,
+  storyId: string,
+  payload: PrepStoryInput,
+): Promise<PrepStory> {
+  return apiRequest<PrepStory>(`/api/prep/stories/${storyId}`, token, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deletePrepStory(
+  token: string,
+  storyId: string,
+): Promise<void> {
+  return apiRequest<void>(`/api/prep/stories/${storyId}`, token, {
+    method: "DELETE",
   });
 }

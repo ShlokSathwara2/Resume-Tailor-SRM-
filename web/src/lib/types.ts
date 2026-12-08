@@ -182,12 +182,41 @@ export type SkillResource = {
   cost: string | null;
 };
 
+export type CompanySkillEvidence = {
+  id: string;
+  kind: string;
+  title: string;
+  bullet: string | null;
+};
+
+export type CompanyLeadItem = {
+  id: string;
+  kind: string;
+  title: string;
+  organization: string | null;
+  matched_skills: string[];
+  level: number;
+  score: number;
+};
+
+export type CompanyStory = {
+  id: string;
+  title: string;
+  tags: string[];
+  value: string | null;
+  resume_item_title: string | null;
+  resume_bullet: string | null;
+};
+
 export type CompanySkill = {
   skill_id: string;
   name: string;
   category: string;
   target_level: number;
   your_level: number;
+  resume_level: number;
+  tracked_level: number | null;
+  level_source: "resume" | "tracked" | "both" | "none";
   gap: number;
   source_type: string;
   source_ref: string | null;
@@ -197,6 +226,7 @@ export type CompanySkill = {
   levels: Record<string, string>;
   resources: SkillResource[];
   resume_keywords: string[];
+  evidence: CompanySkillEvidence[];
 };
 
 export type ProcessNote = {
@@ -228,6 +258,8 @@ export type CompanyProfile = {
   process_notes: ProcessNote[];
   skills: CompanySkill[];
   resume_keywords: string[];
+  lead_items: CompanyLeadItem[];
+  linked_stories: CompanyStory[];
   readiness_score: number | null;
   readiness_earned: number;
   readiness_total: number;
@@ -626,4 +658,174 @@ export type RenderResult = {
   bullet_count: number;
   rewrite_count: number;
   notes: string[];
+};
+
+export type PrepTrack =
+  | "dsa"
+  | "system-design"
+  | "mlops"
+  | "sql"
+  | "aptitude"
+  | "core-cs"
+  | "project"
+  | "mock"
+  | "behavioural"
+  | "company"
+  | "other";
+
+export type PrepTaskStatus = "todo" | "done" | "skipped";
+export type PrepFocus = "auto" | "product" | "consulting" | "balanced";
+export type PrepOutcome = "passed" | "mixed" | "failed" | "pending";
+
+export type PrepTask = {
+  id: string;
+  week_start: string;
+  day_of_week: number;
+  track: PrepTrack;
+  title: string;
+  detail: string | null;
+  minutes: number;
+  status: PrepTaskStatus;
+  source: "manual" | "generated";
+  company_id: string | null;
+  company_name: string | null;
+  skill_id: string | null;
+  sort_order: number;
+  created_at: string;
+};
+
+export type PrepCompany = {
+  id: string;
+  name: string;
+  tier: number;
+  segment: string;
+  readiness_score: number | null;
+  gap_count: number;
+  skill_count: number;
+};
+
+export type PrepGap = {
+  skill_id: string;
+  name: string;
+  category: string;
+  target_level: number;
+  resume_level: number;
+  tracked_level: number | null;
+  your_level: number;
+  gap: number;
+  level_source: "resume" | "tracked" | "both" | "none";
+  company_count: number;
+  resources: SkillResource[];
+};
+
+export type PrepMock = {
+  id: string;
+  mock_date: string;
+  company_id: string | null;
+  company_name: string | null;
+  stage: string;
+  platform: string | null;
+  duration_minutes: number | null;
+  outcome: PrepOutcome;
+  notes: string | null;
+  created_at: string;
+};
+
+export type PrepMockSummary = {
+  total: number;
+  passed: number;
+  mixed: number;
+  failed: number;
+  pending: number;
+  last_date: string | null;
+};
+
+export type PrepStory = {
+  id: string;
+  title: string;
+  situation: string | null;
+  task: string | null;
+  action: string | null;
+  result: string | null;
+  tags: string[];
+  company_id: string | null;
+  company_name: string | null;
+  value: string | null;
+  resume_item_id: string | null;
+  resume_item_title: string | null;
+  bullet_index: number | null;
+  resume_bullet: string | null;
+  created_at: string;
+};
+
+export type PrepResumeItem = {
+  id: string;
+  kind: string;
+  title: string;
+  bullets: string[];
+};
+
+export type PrepOverview = {
+  week_start: string;
+  week_tasks: PrepTask[];
+  companies: PrepCompany[];
+  gaps: PrepGap[];
+  mocks: PrepMock[];
+  mock_summary: PrepMockSummary;
+  stories: PrepStory[];
+  resume_items: PrepResumeItem[];
+};
+
+export type PrepTaskInput = {
+  week_start: string;
+  day_of_week: number;
+  track: PrepTrack;
+  title: string;
+  detail: string | null;
+  minutes: number;
+  company_id: string | null;
+  skill_id: string | null;
+};
+
+export type PrepGenerateInput = {
+  week_start: string;
+  hours_available: number;
+  company_ids: string[];
+  focus: PrepFocus;
+  include_mlops: boolean;
+};
+
+export type PrepGenerateResult = {
+  mode: "product" | "consulting" | "balanced";
+  week_start: string;
+  hours_available: number;
+  tasks: PrepTask[];
+};
+
+export type PrepSkillLevelInput = {
+  level: number | null;
+  note?: string | null;
+};
+
+export type PrepMockInput = {
+  mock_date: string;
+  company_id: string | null;
+  stage: string;
+  platform: string | null;
+  duration_minutes: number | null;
+  outcome: PrepOutcome;
+  notes: string | null;
+};
+
+export type PrepStoryInput = {
+  title: string;
+  situation: string | null;
+  task: string | null;
+  action: string | null;
+  result: string | null;
+  tags: string[];
+  company_id: string | null;
+  value: string | null;
+  resume_item_id: string | null;
+  bullet_index: number | null;
 };

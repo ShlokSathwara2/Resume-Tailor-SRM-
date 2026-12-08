@@ -34,6 +34,13 @@ const flagStyles: Record<string, string> = {
   outlier: "border-rose-300/20 bg-rose-300/10 text-rose-200",
 };
 
+const levelSourceLabels: Record<string, string> = {
+  resume: "Resume proof",
+  tracked: "Tracked",
+  both: "Resume + tracked",
+  none: "No evidence",
+};
+
 const stipendFormatter = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
@@ -195,6 +202,7 @@ function ProcessNoteCard({ note }: { note: ProcessNote }) {
 }
 
 function SkillDetails({ skill }: { skill: CompanySkill }) {
+  const proof = skill.evidence ?? [];
   return (
     <details className="group">
       <summary className="cursor-pointer list-none">
@@ -207,6 +215,38 @@ function SkillDetails({ skill }: { skill: CompanySkill }) {
       </summary>
       <div className="mt-3 space-y-3 border-t border-white/[0.06] pt-3 text-xs leading-5 text-white/45">
         <p>{skill.why}</p>
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-white/30">
+            Your proof
+          </p>
+          {proof.length ? (
+            <ul className="mt-1.5 space-y-2">
+              {proof.map((evidence) => (
+                <li
+                  key={evidence.id}
+                  className="rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2"
+                >
+                  <p className="text-[11px] font-medium text-white/65">
+                    {evidence.title}
+                  </p>
+                  <p className="text-[9px] uppercase tracking-[0.12em] text-white/25">
+                    {evidence.kind}
+                  </p>
+                  {evidence.bullet ? (
+                    <p className="mt-1 text-[11px] leading-5 text-white/40">
+                      {evidence.bullet}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1 text-[11px] text-white/30">
+              No linked master-resume evidence yet. Prove this in a project or
+              track it in Prep; do not add the keyword without proof.
+            </p>
+          )}
+        </div>
         <div className="grid gap-1.5 sm:grid-cols-2">
           {[1, 2, 3, 4].map((level) => (
             <div
@@ -265,6 +305,8 @@ function SkillDetails({ skill }: { skill: CompanySkill }) {
 }
 
 export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
+  const leadItems = profile.lead_items ?? [];
+  const linkedStories = profile.linked_stories ?? [];
   const nextGaps = profile.skills
     .filter((skill) => skill.gap > 0)
     .sort(
@@ -275,10 +317,16 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
     )
     .slice(0, 3);
   const researched = profile.process_notes.length > 0;
+  const trackedSkills = profile.skills.filter(
+    (skill) => skill.tracked_level != null,
+  ).length;
+  const valuesNotes = profile.process_notes.filter((note) =>
+    /value|behav|leadership/i.test(note.stage),
+  );
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
           <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/30">
             Readiness against matrix
@@ -290,8 +338,19 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
           </p>
           <p className="mt-1 text-[10px] text-white/30">
             {profile.readiness_total
-              ? `${profile.readiness_earned} / ${profile.readiness_total} weighted levels`
+              ? `${profile.readiness_earned} / ${profile.readiness_total} weighted levels · tracked included`
               : "No verified skill matrix yet"}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+          <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/30">
+            Tracked prep
+          </p>
+          <p className="mt-1 text-2xl font-semibold tracking-tight text-white">
+            {trackedSkills}
+          </p>
+          <p className="mt-1 text-[10px] text-white/30">
+            Skills with a self-tracked level layered on resume proof
           </p>
         </div>
         <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
@@ -375,29 +434,32 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
 
       <section>
         <SectionHeading
-          eyebrow="Prep v0"
+          eyebrow="Prep"
           title="Skills to build"
           aside={
             <span className="text-[10px] text-white/30">
-              Read-only dataset · your level comes from the proof bank
+              Effective level = max(resume proof, tracked) · dataset is read-only
             </span>
           }
         />
         {profile.skills.length ? (
           <>
             <div className="overflow-x-auto rounded-2xl border border-white/[0.08]">
-              <table className="min-w-[760px] w-full border-collapse text-left text-xs">
+              <table className="min-w-[920px] w-full border-collapse text-left text-xs">
                 <thead className="bg-white/[0.035] text-[10px] uppercase tracking-[0.14em] text-white/30">
                   <tr>
                     <th className="px-4 py-3 font-medium">Skill</th>
                     <th className="px-4 py-3 font-medium">Target</th>
                     <th className="px-4 py-3 font-medium">Your level</th>
+                    <th className="px-4 py-3 font-medium">Evidence</th>
                     <th className="px-4 py-3 font-medium">Gap</th>
                     <th className="px-4 py-3 font-medium">Source</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {profile.skills.map((skill) => (
+                  {profile.skills.map((skill) => {
+                    const evidence = skill.evidence ?? [];
+                    return (
                     <tr
                       key={skill.skill_id}
                       className="border-t border-white/[0.06] align-top"
@@ -414,7 +476,31 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
                         </div>
                       </td>
                       <td className="px-4 py-3 text-white/55">
-                        {skill.your_level ? `L${skill.your_level}` : "—"}
+                        <p>{skill.your_level ? `L${skill.your_level}` : "—"}</p>
+                        <p className="mt-1 text-[9px] text-white/30">
+                          {levelSourceLabels[skill.level_source] ?? "No evidence"}
+                        </p>
+                        {skill.resume_level || skill.tracked_level ? (
+                          <p className="mt-0.5 text-[9px] text-white/25">
+                            Resume L{skill.resume_level || "—"} · Tracked{" "}
+                            {skill.tracked_level ? `L${skill.tracked_level}` : "—"}
+                          </p>
+                        ) : null}
+                      </td>
+                      <td className="px-4 py-3">
+                        {evidence.length ? (
+                          <div>
+                            <p className="text-[10px] text-white/45">
+                              {evidence.length} linked{" "}
+                              {evidence.length === 1 ? "item" : "items"}
+                            </p>
+                            <p className="mt-0.5 max-w-44 truncate text-[10px] text-white/30">
+                              {evidence[0]?.title}
+                            </p>
+                          </div>
+                        ) : (
+                          <span className="text-white/25">—</span>
+                        )}
                       </td>
                       <td className="px-4 py-3">
                         {skill.gap > 0 ? (
@@ -436,7 +522,8 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
                         />
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -502,6 +589,160 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
             a JD or a verified requirement.
           </Unknown>
         )}
+      </section>
+
+      <section>
+        <SectionHeading
+          eyebrow="Proof of work"
+          title="Lead with these master-resume items"
+          aside={
+            <Link
+              href={`/tailor?company=${profile.id}`}
+              className="text-[10px] font-medium text-violet-200/70 transition hover:text-violet-200"
+            >
+              Tailor with this dossier →
+            </Link>
+          }
+        />
+        {leadItems.length ? (
+          <>
+            <div className="grid gap-3 lg:grid-cols-3">
+              {leadItems.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
+                >
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-white/25">
+                    {item.kind}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-white/80">
+                    {item.title}
+                  </p>
+                  {item.organization ? (
+                    <p className="mt-0.5 text-[10px] text-white/35">
+                      {item.organization}
+                    </p>
+                  ) : null}
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {item.matched_skills.map((skill) => (
+                      <span
+                        key={`${item.id}-${skill}`}
+                        className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[9px] text-white/45"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-[10px] text-white/25">
+                    Best mapped level L{item.level} · covers{" "}
+                    {item.matched_skills.length} target
+                    {item.matched_skills.length === 1 ? "" : "s"}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-[10px] leading-4 text-white/25">
+              These are existing master-resume items, ranked by how many of this
+              company&apos;s targets they already prove. Tailoring still renders
+              only approved items and rewrites.
+            </p>
+          </>
+        ) : (
+          <Unknown>
+            No master-resume item maps to this company&apos;s skill targets yet.
+            Add real project or experience proof in the master resume first.
+          </Unknown>
+        )}
+      </section>
+
+      <section>
+        <SectionHeading
+          eyebrow="Behavioural / values"
+          title="Stories to rehearse"
+          aside={
+            <Link
+              href={`/prep?tab=stories&company=${profile.id}`}
+              className="text-[10px] font-medium text-violet-200/70 transition hover:text-violet-200"
+            >
+              Open story bank →
+            </Link>
+          }
+        />
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div>
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/30">
+              Values / behavioural notes
+            </p>
+            {valuesNotes.length ? (
+              <div className="space-y-3">
+                {valuesNotes.map((note) => (
+                  <ProcessNoteCard
+                    key={`values-${note.stage}-${note.detail}`}
+                    note={note}
+                  />
+                ))}
+              </div>
+            ) : (
+              <Unknown>
+                No verified values or behavioural stage for this company yet. Do
+                not invent Leadership Principles or a values loop.
+              </Unknown>
+            )}
+          </div>
+          <div>
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/30">
+              Linked stories
+            </p>
+            {linkedStories.length ? (
+              <div className="space-y-2">
+                {linkedStories.map((story) => (
+                  <div
+                    key={story.id}
+                    className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-3"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-xs font-medium text-white/70">
+                        {story.title}
+                      </p>
+                      {story.value ? (
+                        <span className="rounded-full border border-violet-300/20 bg-violet-300/[0.07] px-2 py-0.5 text-[9px] text-violet-200/75">
+                          {story.value}
+                        </span>
+                      ) : null}
+                    </div>
+                    {story.resume_item_title ? (
+                      <p className="mt-1 text-[10px] text-white/30">
+                        Proof · {story.resume_item_title}
+                      </p>
+                    ) : null}
+                    {story.resume_bullet ? (
+                      <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-white/40">
+                        {story.resume_bullet}
+                      </p>
+                    ) : null}
+                    {story.tags.length ? (
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {story.tags.map((tag) => (
+                          <span
+                            key={`${story.id}-${tag}`}
+                            className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[9px] text-white/30"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <Unknown>
+                No story is linked to this company yet. Add a STAR story in the
+                story bank and tag this company or its value.
+              </Unknown>
+            )}
+          </div>
+        </div>
       </section>
 
       <section>

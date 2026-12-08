@@ -59,7 +59,7 @@ export default async function CompanyDossierPage({
         <div className="mt-5 flex flex-col gap-5 border-b border-white/[0.07] pb-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <p className="eyebrow">Company dossier · Phases 2–4</p>
+              <p className="eyebrow">Company dossier · Phases 2–8</p>
               <span
                 className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${
                   tierStyles[profile.tier] ?? tierStyles[3]
@@ -99,6 +99,12 @@ export default async function CompanyDossierPage({
             >
               Compare a live JD for this company <span aria-hidden="true">→</span>
             </Link>
+            <Link
+              href={`/prep?tab=plan&company=${profile.id}`}
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-300/20 bg-gradient-to-r from-emerald-500/20 via-cyan-500/10 to-violet-500/15 px-4 py-2.5 text-[11px] font-semibold text-emerald-100 shadow-[0_0_24px_rgba(52,211,153,0.12)] transition hover:border-emerald-300/40 hover:text-white"
+            >
+              Build the gaps in Prep <span aria-hidden="true">→</span>
+            </Link>
             <div className="flex flex-wrap gap-2 text-[10px] text-white/35">
               <span className="gradient-ring rounded-full px-3 py-1.5">
                 {profile.roles.length} roles
@@ -123,7 +129,9 @@ export default async function CompanyDossierPage({
           Company research is read-only and every factual line carries its
           source type, confidence and verification date. Eligibility compares
           the published rule with your saved profile; unrelated values stay
-          unknown. The app does not infer a cutoff, package or interview round.
+          unknown. Readiness now layers your tracked Prep levels on top of resume
+          proof, but the dataset itself never changes. The app does not infer a
+          cutoff, package or interview round.
         </p>
     </DashboardShell>
   );

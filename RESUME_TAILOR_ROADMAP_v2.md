@@ -298,6 +298,14 @@ Estimates are working days at evening/weekend pace and are rough. Total ≈ **34
 
 ### Phase 8 — Prep tab, full (5–6 days)
 See §7. Adds progress tracking, gap view, weekly plan, mock log, and sync with your existing DSA / system design / MLOps tracks.
+- **Status (2026-12-08):** shipped — `/prep` workbench with Overview, Weekly
+  plan, Gaps, Mocks and Stories tabs (migration 009); tracked L1–L4 levels with
+  effective level = max(resume proof, tracked); deterministic weekly generator
+  over hours, target companies and focus, preserving completed and manual
+  blocks; mock log and STAR story bank with resume-bullet proof; company
+  dossiers now show evidence, proof-of-work lead items and linked values/stories.
+  The DSA/system-design/MLOps "sync" is honest tag-based manual tracking, not an
+  external integration. 11 planner/schema/progress tests.
 
 ### Phase 9 — Pipeline tracker + calendar (3 days)
 - Pipeline: discovered → eligible → registered → OA → interview rounds → result → offer/PPO.
