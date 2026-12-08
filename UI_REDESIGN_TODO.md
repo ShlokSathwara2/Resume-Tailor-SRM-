@@ -64,5 +64,5 @@ only the demo-account autofill box lives there.
 ## Remaining before deployment
 
 - [x] Apply `007_jd_parses.sql` to production.
-- [ ] Commit and push to `main`; verify the GitHub-driven Vercel deployment.
-- [ ] Run the DB-backed Python suite if Docker is available.
+- [x] Commit and push to `main`; verify the GitHub-driven Vercel deployment.
+- [ ] Run the DB-backed Python suite if Docker is available. (Blocked locally: Docker/Postgres is not running.)
