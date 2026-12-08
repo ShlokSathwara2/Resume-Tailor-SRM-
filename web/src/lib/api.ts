@@ -2,6 +2,7 @@ import "server-only";
 
 import type {
   CompanyListResponse,
+  CompanyProfile,
   ResumeItem,
   ResumeItemInput,
   ResumeResponse,
@@ -136,6 +137,17 @@ export async function fetchCompanies(
   }
 
   return (await response.json()) as CompanyListResponse;
+}
+
+export async function fetchCompanyProfile(
+  token: string,
+  companyId: string,
+): Promise<CompanyProfile> {
+  return apiRequest<CompanyProfile>(
+    `/api/companies/${encodeURIComponent(companyId)}`,
+    token,
+    { method: "GET" },
+  );
 }
 
 export async function fetchCurrentUser(token: string): Promise<{ email: string }> {

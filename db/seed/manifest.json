@@ -18,9 +18,10 @@
   "coreRoles": 123,
   "interns": 286,
   "skills": 34,
-  "requirements": 2018,
+  "requirements": 2027,
   "compBands": 27,
-  "eligibilityRules": 8
+  "eligibilityRules": 8,
+  "processNotes": 10
  },
  "warnings": {
   "missingOverrideKeys": [],

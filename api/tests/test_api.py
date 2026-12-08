@@ -114,3 +114,80 @@ def test_facets_and_comp_flags(client: TestClient, auth_headers: dict[str, str])
 
     known = client.get("/api/companies?q=google&limit=10", headers=auth_headers).json()
     assert known["total"] >= 1
+
+
+def test_company_dossier_requires_auth(client: TestClient) -> None:
+    missing_id = "00000000-0000-0000-0000-000000000000"
+    assert client.get(f"/api/companies/{missing_id}").status_code == 401
+
+
+def test_company_dossier_contains_research_and_unknowns(
+    client: TestClient, auth_headers: dict[str, str]
+) -> None:
+    search = client.get(
+        "/api/companies?q=amazon&limit=10", headers=auth_headers
+    ).json()
+    company_id = search["items"][0]["id"]
+
+    response = client.get(
+        f"/api/companies/{company_id}", headers=auth_headers
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+
+    assert body["name"] == "Amazon"
+    assert body["tier"] == 1
+    assert body["aliases"]
+    assert body["roles"]
+    assert body["comp_bands"]
+    assert len(body["process_notes"]) >= 2
+    assert all(
+        {"stage", "detail", "source_type", "confidence", "last_verified"}
+        <= set(note)
+        for note in body["process_notes"]
+    )
+
+    requirements = {skill["skill_id"]: skill for skill in body["skills"]}
+    assert "dsa" in requirements
+    assert requirements["dsa"]["target_level"] == 3
+    assert 0 <= requirements["dsa"]["your_level"] <= 4
+    assert requirements["dsa"]["gap"] == max(
+        requirements["dsa"]["target_level"] - requirements["dsa"]["your_level"], 0
+    )
+    assert body["resume_keywords"]
+    assert 0 <= body["readiness_score"] <= 100
+    assert body["readiness_earned"] <= body["readiness_total"]
+
+    missing = client.get(
+        "/api/companies/00000000-0000-0000-0000-000000000000",
+        headers=auth_headers,
+    )
+    assert missing.status_code == 404
+
+    invalid = client.get("/api/companies/not-a-uuid", headers=auth_headers)
+    assert invalid.status_code == 422
+
+
+def test_company_dossier_keeps_unknowns_empty(
+    client: TestClient, auth_headers: dict[str, str]
+) -> None:
+    search = client.get(
+        "/api/companies?q=1%20stop&limit=1&cse_only=false",
+        headers=auth_headers,
+    ).json()
+    assert search["total"] >= 1
+    company_id = search["items"][0]["id"]
+
+    response = client.get(
+        f"/api/companies/{company_id}", headers=auth_headers
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+
+    assert body["process_notes"] == []
+    assert body["comp_bands"] == []
+    assert body["eligibility"] is None
+    assert body["skills"] == []
+    assert body["resume_keywords"] == []
+    assert body["readiness_score"] is None
+    assert body["readiness_total"] == 0

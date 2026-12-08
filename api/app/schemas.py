@@ -57,6 +57,94 @@ class CompanyListResponse(BaseModel):
     facets: dict[str, list[FacetItem]]
 
 
+class CompanyRoleOut(BaseModel):
+    batch: int
+    title: str
+    cycle: Literal["intern", "fte", "ppo", "unknown"]
+    role_family: str
+    is_cse: bool
+    has_jd: bool
+    source_company: str | None = None
+
+
+class CompBandOut(BaseModel):
+    batch: int | None = None
+    kind: Literal["ctc_lpa", "stipend_month"]
+    low: float | None = None
+    high: float | None = None
+    flag: Literal["outlier", "verify", "ok"]
+    source_type: str
+    notes: str | None = None
+
+
+class EligibilityOut(BaseModel):
+    min_10th: float | None = None
+    min_12th: float | None = None
+    min_cgpa: float | None = None
+    either_or: bool = False
+    max_backlogs: int | None = None
+    branches: list[str] | None = None
+    notes: str | None = None
+    source_type: str
+    last_verified: date | None = None
+
+
+class SkillResourceOut(BaseModel):
+    title: str
+    url: str | None = None
+    cost: str | None = None
+
+
+class CompanySkillOut(BaseModel):
+    skill_id: str
+    name: str
+    category: str
+    target_level: int
+    your_level: int
+    gap: int
+    source_type: str
+    source_ref: str | None = None
+    confidence: str
+    last_verified: date | None = None
+    why: str
+    levels: dict[str, str]
+    resources: list[SkillResourceOut]
+    resume_keywords: list[str]
+
+
+class ProcessNoteOut(BaseModel):
+    stage: str
+    detail: str
+    platform: str | None = None
+    duration: str | None = None
+    source_type: str
+    source_ref: str | None = None
+    confidence: str
+    last_verified: date | None = None
+
+
+class CompanyProfileOut(BaseModel):
+    id: str
+    name: str
+    slug: str
+    segment: str
+    tier: int
+    batches: list[int]
+    listings_count: int
+    jd_count: int
+    notes: str | None = None
+    aliases: list[str]
+    roles: list[CompanyRoleOut]
+    comp_bands: list[CompBandOut]
+    eligibility: EligibilityOut | None = None
+    process_notes: list[ProcessNoteOut]
+    skills: list[CompanySkillOut]
+    resume_keywords: list[str]
+    readiness_score: int | None = None
+    readiness_earned: int = 0
+    readiness_total: int = 0
+
+
 ResumeKind = Literal[
     "education",
     "experience",

@@ -20178,5 +20178,95 @@
   "source_ref": "SRMIST Placement Insight Dashboard — Skill Set Matrix",
   "confidence": "medium",
   "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "amazon",
+  "role_family": null,
+  "skill_id": "system-design",
+  "target_level": 1,
+  "source_type": "candidate-report",
+  "source_ref": "RESUME_TAILOR_ROADMAP_v2.md sections 2.3 and 7.3 (candidate reports)",
+  "confidence": "medium",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "google",
+  "role_family": null,
+  "skill_id": "dsa",
+  "target_level": 3,
+  "source_type": "candidate-report",
+  "source_ref": "RESUME_TAILOR_ROADMAP_v2.md sections 2.3 and 7.3 (candidate reports)",
+  "confidence": "medium",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "microsoft",
+  "role_family": null,
+  "skill_id": "dsa",
+  "target_level": 3,
+  "source_type": "candidate-report",
+  "source_ref": "RESUME_TAILOR_ROADMAP_v2.md sections 2.3 and 7.3 (candidate reports)",
+  "confidence": "medium",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "microsoft",
+  "role_family": null,
+  "skill_id": "oop",
+  "target_level": 3,
+  "source_type": "candidate-report",
+  "source_ref": "RESUME_TAILOR_ROADMAP_v2.md sections 2.3 and 7.3 (candidate reports)",
+  "confidence": "medium",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "microsoft",
+  "role_family": null,
+  "skill_id": "os",
+  "target_level": 3,
+  "source_type": "candidate-report",
+  "source_ref": "RESUME_TAILOR_ROADMAP_v2.md sections 2.3 and 7.3 (candidate reports)",
+  "confidence": "medium",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "microsoft",
+  "role_family": null,
+  "skill_id": "cn",
+  "target_level": 3,
+  "source_type": "candidate-report",
+  "source_ref": "RESUME_TAILOR_ROADMAP_v2.md sections 2.3 and 7.3 (candidate reports)",
+  "confidence": "medium",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "microsoft",
+  "role_family": null,
+  "skill_id": "system-design",
+  "target_level": 1,
+  "source_type": "candidate-report",
+  "source_ref": "RESUME_TAILOR_ROADMAP_v2.md sections 2.3 and 7.3 (candidate reports)",
+  "confidence": "medium",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "samsung prism",
+  "role_family": null,
+  "skill_id": "dsa",
+  "target_level": 3,
+  "source_type": "candidate-report",
+  "source_ref": "RESUME_TAILOR_ROADMAP_v2.md sections 2.3 and 7.3 (candidate reports)",
+  "confidence": "medium",
+  "last_verified": "2026-12-07"
+ },
+ {
+  "company_key": "twilio",
+  "role_family": null,
+  "skill_id": "dsa",
+  "target_level": 3,
+  "source_type": "candidate-report",
+  "source_ref": "RESUME_TAILOR_ROADMAP_v2.md sections 2.3 and 7.3 (candidate reports)",
+  "confidence": "medium",
+  "last_verified": "2026-12-07"
  }
 ]

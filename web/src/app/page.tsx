@@ -306,7 +306,7 @@ export default async function HomePage() {
           </Link>
         </nav>
         <p className="welcome-footer__meta">
-          Phase 1 live · Company data read-only at runtime · Built for SRMIST KTR CSE
+          Phase 2 live · Company data read-only at runtime · Built for SRMIST KTR CSE
         </p>
       </footer>
     </main>

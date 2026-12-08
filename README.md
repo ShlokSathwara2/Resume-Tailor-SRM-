@@ -2,7 +2,7 @@
 
 A private, single-user workspace for placement prep and resume tailoring. Phase
 0 is the company-intelligence list; Phase 1 adds the master resume and proof
-bank that every tailored resume will draw from.
+bank; Phase 2 adds the company dossier and read-only Prep v0 view.
 
 - **Web:** Next.js 16 App Router
 - **API:** FastAPI
@@ -51,6 +51,21 @@ The browser never sees a database credential. Mutating a non-resume table as
   IT Services, Data/AI and Cybersecurity. Core/Semiconductor is parked and
   shipped inactive.
 - Add/edit/delete works through `/resume`; writes use the separate writer pool.
+
+## What is in Phase 2
+
+- Company dossiers at `/companies/[id]`: segment, tier, batches, roles, package
+  bands, published eligibility rule, aliases and process notes
+- Tier-1 process research for Amazon, Google, Microsoft, Samsung PRISM and
+  Twilio, with source type, confidence and verification date on every line
+- JD skill requirements with target level, your level from the Phase 1 proof
+  bank, gap, category, rubric and resources
+- Weighted readiness against the verified company matrix; an unknown matrix
+  stays `Unknown`
+- Resume keywords collected from the verified requirement set
+- Read-only Prep v0 inside the dossier: skill table plus per-level resources
+- Unknown package bands, cutoffs, process notes and skill matrices render as
+  `Unknown`, never as guessed values
 
 ## Local development
 

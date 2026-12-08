@@ -41,6 +41,94 @@ export type CompanyListResponse = {
   facets: CompanyFacets;
 };
 
+export type CompanyRole = {
+  batch: number;
+  title: string;
+  cycle: Cycle;
+  role_family: string;
+  is_cse: boolean;
+  has_jd: boolean;
+  source_company: string | null;
+};
+
+export type CompBand = {
+  batch: number | null;
+  kind: "ctc_lpa" | "stipend_month";
+  low: number | null;
+  high: number | null;
+  flag: "outlier" | "verify" | "ok";
+  source_type: string;
+  notes: string | null;
+};
+
+export type Eligibility = {
+  min_10th: number | null;
+  min_12th: number | null;
+  min_cgpa: number | null;
+  either_or: boolean;
+  max_backlogs: number | null;
+  branches: string[] | null;
+  notes: string | null;
+  source_type: string;
+  last_verified: string | null;
+};
+
+export type SkillResource = {
+  title: string;
+  url: string | null;
+  cost: string | null;
+};
+
+export type CompanySkill = {
+  skill_id: string;
+  name: string;
+  category: string;
+  target_level: number;
+  your_level: number;
+  gap: number;
+  source_type: string;
+  source_ref: string | null;
+  confidence: string;
+  last_verified: string | null;
+  why: string;
+  levels: Record<string, string>;
+  resources: SkillResource[];
+  resume_keywords: string[];
+};
+
+export type ProcessNote = {
+  stage: string;
+  detail: string;
+  platform: string | null;
+  duration: string | null;
+  source_type: string;
+  source_ref: string | null;
+  confidence: string;
+  last_verified: string | null;
+};
+
+export type CompanyProfile = {
+  id: string;
+  name: string;
+  slug: string;
+  segment: string;
+  tier: number;
+  batches: number[];
+  listings_count: number;
+  jd_count: number;
+  notes: string | null;
+  aliases: string[];
+  roles: CompanyRole[];
+  comp_bands: CompBand[];
+  eligibility: Eligibility | null;
+  process_notes: ProcessNote[];
+  skills: CompanySkill[];
+  resume_keywords: string[];
+  readiness_score: number | null;
+  readiness_earned: number;
+  readiness_total: number;
+};
+
 export type TokenResponse = {
   access_token: string;
   token_type: "bearer";

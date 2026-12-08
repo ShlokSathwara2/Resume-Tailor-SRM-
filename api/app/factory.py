@@ -42,8 +42,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     docs_enabled = settings.environment != "production"
     app = FastAPI(
         title="Resume Tailor API",
-        version="0.2.0",
-        description="SRMIST placement knowledge base + master resume — Phase 1",
+        version="0.3.0",
+        description="SRMIST placement knowledge base, master resume and company dossiers — Phase 2",
         lifespan=lifespan,
         docs_url="/api/docs" if docs_enabled else None,
         redoc_url=None,

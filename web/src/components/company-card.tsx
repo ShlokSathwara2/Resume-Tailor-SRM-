@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { CompanyOut, Cycle } from "@/lib/types";
 
 const tierStyles: Record<number, string> = {
@@ -30,7 +32,12 @@ export function CompanyCard({ company }: { company: CompanyOut }) {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-base font-semibold tracking-tight text-white">
-              {company.name}
+              <Link
+                href={`/companies/${company.id}`}
+                className="transition hover:text-violet-200"
+              >
+                {company.name}
+              </Link>
             </h2>
             <span
               className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${tierStyles[company.tier] ?? tierStyles[3]}`}
@@ -95,6 +102,12 @@ export function CompanyCard({ company }: { company: CompanyOut }) {
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/70 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
           {lastSeen ? `Last seen ${lastSeen}` : "Batch unknown"}
         </span>
+        <Link
+          href={`/companies/${company.id}`}
+          className="basis-full pt-1 text-[11px] font-medium text-violet-200/70 transition hover:text-violet-100"
+        >
+          Open company dossier →
+        </Link>
       </div>
     </article>
   );

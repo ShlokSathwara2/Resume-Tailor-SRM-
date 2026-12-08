@@ -132,6 +132,7 @@ def seed_database(conninfo: str) -> None:
     requirements = _load_json("skill_requirements.json")
     comp_bands = _load_json("comp_bands.json")
     eligibility = _load_json("eligibility.json")
+    process_notes = _load_json("company_process_notes.json")
     resume = _load_json("resume.json")
 
     with psycopg.connect(conninfo, autocommit=False) as conn:
@@ -337,6 +338,57 @@ def seed_database(conninfo: str) -> None:
                 ],
             )
 
+            missing_process_companies = sorted(
+                {
+                    note["company_key"]
+                    for note in process_notes
+                    if note["company_key"] not in ids
+                }
+            )
+            if missing_process_companies:
+                raise SystemExit(
+                    "Process notes reference unknown companies: "
+                    f"{missing_process_companies[:10]}"
+                )
+
+            _executemany(
+                conn,
+                """
+                insert into company_process_notes
+                    (seed_key, company_id, stage, detail, platform, duration,
+                     source_type, source_ref, confidence, last_verified, sort_order)
+                values
+                    (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s::date, %s::smallint)
+                on conflict (seed_key) do update set
+                    company_id = excluded.company_id,
+                    stage = excluded.stage,
+                    detail = excluded.detail,
+                    platform = excluded.platform,
+                    duration = excluded.duration,
+                    source_type = excluded.source_type,
+                    source_ref = excluded.source_ref,
+                    confidence = excluded.confidence,
+                    last_verified = excluded.last_verified,
+                    sort_order = excluded.sort_order
+                """,
+                [
+                    (
+                        note["seed_key"],
+                        ids[note["company_key"]],
+                        note["stage"],
+                        note["detail"],
+                        note.get("platform"),
+                        note.get("duration"),
+                        note["source_type"],
+                        note.get("source_ref"),
+                        note["confidence"],
+                        note.get("last_verified"),
+                        note.get("sort_order", 0),
+                    )
+                    for note in process_notes
+                ],
+            )
+
             catalog = resume["catalog"]
             _executemany(
                 conn,
@@ -442,6 +494,7 @@ def seed_database(conninfo: str) -> None:
         f"{len(requirements)} skill requirements,",
         f"{len(band_rows)} comp bands,",
         f"{len(eligibility_rows)} eligibility rules,",
+        f"{len(process_notes)} process notes,",
         f"{inserted_items} resume items,",
         f"{inserted_links} resume skill links",
     )
