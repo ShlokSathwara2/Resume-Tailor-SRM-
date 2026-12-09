@@ -1568,3 +1568,97 @@ a {
     transition: none !important;
   }
 }
+
+/* ------------------------------------------------------------------------- */
+/* Instant route loading                                                      */
+/* ------------------------------------------------------------------------- */
+
+.route-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(620px 420px at 50% 36%, rgba(45, 212, 191, 0.07), transparent 70%),
+    radial-gradient(760px 520px at 50% 62%, rgba(124, 58, 237, 0.11), transparent 72%),
+    #05040a;
+}
+
+.route-loading__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #2dd4bf 42%, #a78bfa 72%, transparent);
+  animation: route-loading-bar 1.1s ease-in-out infinite;
+  will-change: transform;
+}
+
+.route-loading__core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.route-loading__ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-top-color: #2dd4bf;
+  border-right-color: rgba(167, 139, 250, 0.8);
+  border-radius: 50%;
+  animation: route-loading-spin 0.9s linear infinite;
+}
+
+.route-loading__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+@keyframes route-loading-bar {
+  from {
+    transform: translate3d(-110%, 0, 0);
+  }
+  to {
+    transform: translate3d(320%, 0, 0);
+  }
+}
+
+@keyframes route-loading-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-loading__bar,
+  .route-loading__ring {
+    animation-duration: 3s;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* Compositor hints                                                           */
+/* The atmosphere layers animate forever; promoting them once keeps the blur  */
+/* rasterised and makes each frame a texture move instead of a full repaint.  */
+/* ------------------------------------------------------------------------- */
+
+.dashboard-backdrop__grid,
+.dashboard-backdrop__aurora,
+.dashboard-backdrop__stars,
+.dashboard-backdrop__orbit,
+.dashboard-backdrop__sweep,
+.dashboard-backdrop__orb,
+.dashboard-backdrop__beam,
+.page-intro__beam,
+.page-intro__orbit {
+  will-change: transform;
+  backface-visibility: hidden;
+}

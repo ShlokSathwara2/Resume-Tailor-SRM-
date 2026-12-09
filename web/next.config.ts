@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
       // Uploads are capped at 4 MB by the API; leave room for multipart overhead.
       bodySizeLimit: "5mb",
     },
+    // Keep recently visited page segments in the client cache so tab and
+    // back/forward navigation is instant instead of refetching on every click.
+    staleTimes: {
+      dynamic: 30,
+      static: 180,
+    },
   },
   turbopack: {
     root: process.cwd(),

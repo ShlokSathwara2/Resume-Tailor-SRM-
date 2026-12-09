@@ -19,9 +19,10 @@ function formatUpdated(value: string | null): string {
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString(undefined, {
+  return date.toLocaleDateString("en-GB", {
     month: "short",
     year: "numeric",
+    timeZone: "Asia/Kolkata",
   });
 }
 

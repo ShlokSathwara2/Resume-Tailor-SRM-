@@ -1,5 +1,3 @@
-import { toCanvas } from "html-to-image";
-
 import { AURORA_TIMINGS } from "./constants";
 
 type Rect = {
@@ -52,13 +50,33 @@ function quadratic(
   return inverse * inverse * start + 2 * inverse * t * control + t * t * end;
 }
 
-function setMask(element: HTMLElement, frontPercent: number): void {
+function setMask(
+  element: HTMLElement,
+  frontPercent: number,
+  /** Entry reveals ahead of the wipe; exit keeps the closing edge exact. */
+  leading = false,
+): void {
   const front = clamp(frontPercent, 0, 100);
   const feather = 13;
-  const mask =
-    front <= 0.2
-      ? "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%)"
-      : `linear-gradient(to bottom, #000 0%, #000 ${Math.max(0, front - feather).toFixed(2)}%, rgba(0,0,0,0) ${front.toFixed(2)}%)`;
+
+  if (front <= 0.2) {
+    const hidden =
+      "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%)";
+    element.style.maskImage = hidden;
+    element.style.webkitMaskImage = hidden;
+    return;
+  }
+
+  if (leading && front >= 99.9) {
+    // Without this the trailing feather would keep the last rows partially
+    // transparent and then pop when the mask is cleared.
+    clearMask(element);
+    return;
+  }
+
+  const mask = leading
+    ? `linear-gradient(to bottom, #000 0%, #000 ${front.toFixed(2)}%, rgba(0,0,0,0) ${Math.min(100, front + feather).toFixed(2)}%)`
+    : `linear-gradient(to bottom, #000 0%, #000 ${Math.max(0, front - feather).toFixed(2)}%, rgba(0,0,0,0) ${front.toFixed(2)}%)`;
 
   element.style.maskImage = mask;
   element.style.webkitMaskImage = mask;
@@ -227,6 +245,9 @@ export class CardMaterializer {
         ]);
       }
 
+      // Loaded on demand so the login route stays light until the card is
+      // actually ready to be sampled.
+      const { toCanvas } = await import("html-to-image");
       const snapshot = toCanvas(card, {
         pixelRatio: 1,
         // The particles only need the card's colour field, so skip webfont
@@ -370,8 +391,14 @@ export class CardMaterializer {
     ctx.clearRect(0, 0, this.width, this.height);
 
     if (this.mode === "entry") {
-      const reveal = clamp((elapsed - 0.62) / 1.48, 0, 1);
-      if (card) setMask(card, easeOutQuint(reveal) * 100);
+      // Linear so the final rows get the same screen time as the top ones;
+      // an ease-out curve leaves the bottom lingering half-visible.
+      const reveal = clamp(
+        (elapsed - 0.55) / (AURORA_TIMINGS.cardAssemblySec - 0.75),
+        0,
+        1,
+      );
+      if (card) setMask(card, reveal * 100, true);
 
       ctx.save();
       ctx.globalCompositeOperation = "lighter";

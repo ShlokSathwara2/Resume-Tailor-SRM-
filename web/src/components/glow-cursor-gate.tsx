@@ -1,8 +1,10 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 
-import GlowCursor from "./glow-cursor";
+// Kept out of every route's initial bundle; mounts right after hydration.
+const GlowCursor = dynamic(() => import("./glow-cursor"), { ssr: false });
 
 /**
  * The cursor trail is an atmosphere layer for the public showcase and auth

@@ -30,10 +30,11 @@ function formatDate(value: string): string {
   const parsed = new Date(value);
   return Number.isNaN(parsed.valueOf())
     ? value
-    : parsed.toLocaleDateString(undefined, {
+    : parsed.toLocaleDateString("en-GB", {
         day: "numeric",
         month: "short",
         year: "numeric",
+        timeZone: "Asia/Kolkata",
       });
 }
 
