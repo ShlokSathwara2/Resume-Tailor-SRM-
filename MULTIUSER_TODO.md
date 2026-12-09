@@ -1,6 +1,6 @@
 # Multi-user Resume Tailor — implementation todo
 
-Status: merged to `main` and deployed on 2026-12-09. Production migration is applied; owner signup and the two-account smoke test remain.
+Status: merged to `main` and deployed on 2026-12-09. Production migration is applied and the owner account is claimed; the two-account smoke test remains.
 Branch: `main`
 Rule: the first person to sign up claims the existing owner data until the owner signs up.
 
@@ -112,4 +112,5 @@ Verification snapshot (2026-12-09):
 - [x] `pytest` full suite against a database (157 passed)
 - [x] Apply migration to production
 - [x] Merge to `main`, deploy and verify the live auth path
-- [ ] Owner signup and two-account production smoke test
+- [x] Owner signup and data claim
+- [ ] Two-account production smoke test

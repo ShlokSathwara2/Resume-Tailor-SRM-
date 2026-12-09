@@ -93,7 +93,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
             max="100"
             step="0.01"
             defaultValue={value(profile.tenth_percent)}
-            placeholder="e.g. 92.4"
+            placeholder="e.g. 90"
           />
         </label>
         <label className={labelClass}>
@@ -107,7 +107,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
             max="100"
             step="0.01"
             defaultValue={value(profile.twelfth_percent)}
-            placeholder="e.g. 89.6"
+            placeholder="e.g. 85"
           />
         </label>
         <label className={labelClass}>
@@ -121,7 +121,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
             max="10"
             step="0.01"
             defaultValue={value(profile.cgpa)}
-            placeholder="e.g. 9.44"
+            placeholder="e.g. 8.7"
           />
         </label>
         <label className={labelClass}>

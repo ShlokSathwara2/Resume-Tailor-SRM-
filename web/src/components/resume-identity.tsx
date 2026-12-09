@@ -109,7 +109,7 @@ export function ResumeIdentity({ profile }: { profile: Profile }) {
               autoComplete="name"
               value={fullName}
               onChange={(event) => setFullName(event.target.value)}
-              placeholder="e.g. Shlok Sathwara"
+              placeholder="e.g. Alex Sharma"
             />
           </label>
           <label className={labelClass}>

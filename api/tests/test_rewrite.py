@@ -26,7 +26,7 @@ def make_item(**overrides: Any) -> dict[str, Any]:
     item: dict[str, Any] = {
         "id": str(uuid4()),
         "kind": "project",
-        "title": "SurplusShare",
+        "title": "Campus Marketplace",
         "organization": "SRMIST",
         "summary": "Food-rescue platform for campus events",
         "bullets": ["Built a Django backend with REST APIs"],
@@ -51,7 +51,7 @@ def make_item(**overrides: Any) -> dict[str, Any]:
                 "level": 2,
             },
         ],
-        "url": "https://github.com/example/surplusshare",
+        "url": "https://github.com/example/campus-marketplace",
         "metric": None,
         "metric_how_measured": None,
         "is_current": False,
@@ -205,10 +205,10 @@ def test_style_is_chosen_by_archetype() -> None:
 
 
 def test_redaction_round_trips_personal_data() -> None:
-    text = "Contact shlok@example.com or +91 98765 43210 for details"
+    text = "Contact alex@example.com or +91 90000 00000 for details"
     redacted, replacements = redact_personal(text)
-    assert "shlok@example.com" not in redacted
-    assert "98765" not in redacted
+    assert "alex@example.com" not in redacted
+    assert "90000" not in redacted
     assert "[email]" in redacted
     assert "[phone]" in redacted
     assert restore_personal(redacted, replacements) == text
@@ -291,7 +291,7 @@ async def test_provider_prompt_redacts_personal_data(
 ) -> None:
     item = make_item(
         bullets=[
-            "Built a campus dashboard; contact shlok@example.com or +91 98765 43210"
+            "Built a campus dashboard; contact alex@example.com or +91 90000 00000"
         ]
     )
     captured: dict[str, str] = {}
@@ -313,8 +313,8 @@ async def test_provider_prompt_redacts_personal_data(
     )
 
     prompt = captured["prompt"]
-    assert "shlok@example.com" not in prompt
-    assert "98765" not in prompt
+    assert "alex@example.com" not in prompt
+    assert "90000" not in prompt
     assert "[email]" in prompt
     assert "[phone]" in prompt
     assert result["bullets"][0]["blocked"] is False

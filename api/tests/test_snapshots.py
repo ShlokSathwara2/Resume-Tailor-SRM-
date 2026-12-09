@@ -23,7 +23,7 @@ def _document() -> ResumeDocument:
     return ResumeDocument(
         name="Jane Doe",
         email="jane.doe@example.com",
-        phone="+91 98765 43210",
+        phone="+91 90000 00000",
         location="Chennai",
         profile_links=["https://github.com/jane"],
         sections=[

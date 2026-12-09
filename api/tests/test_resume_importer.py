@@ -17,7 +17,7 @@ from app.resume_importer import (
 SAMPLE_RESUME = """\
 Jane Doe
 jane.doe@example.com
-+91 98765 43210
++91 90000 00000
 
 EDUCATION
 B.Tech in Computer Science | SRM Institute of Science and Technology

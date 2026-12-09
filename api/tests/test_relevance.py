@@ -79,7 +79,7 @@ def test_matching_project_ranks_above_unrelated_item() -> None:
         make_item(
             "p1",
             "project",
-            "SurplusShare",
+            "Campus Marketplace",
             skills=[make_skill("python", "Python", level=3)],
             bullets=["Built a Django backend with REST APIs"],
             tags=["python", "django"],
@@ -87,7 +87,7 @@ def test_matching_project_ranks_above_unrelated_item() -> None:
         make_item(
             "p2",
             "project",
-            "CineMatch",
+            "Movie Recommender",
             skills=[make_skill("cpp", "C++", level=2)],
             bullets=["Implemented a movie recommender"],
             tags=["cpp"],

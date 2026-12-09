@@ -58,7 +58,7 @@ def test_live_jd_precedence_over_company_and_archetype() -> None:
             {"skill_id": "mongodb", "target_level": 1, "name": "MongoDB", "category": "Databases"},
         ],
         profile={
-            "cgpa": 9.44,
+            "cgpa": 8.70,
             "branch": "CSE",
             "active_backlogs": 0,
             "graduation_date": date(2027, 6, 1),
@@ -93,7 +93,7 @@ def test_company_segment_selects_archetype_and_gap_is_reported() -> None:
             "tier": 2,
         },
         overrides=[],
-        profile={"cgpa": 9.44, "branch": "CSE", "active_backlogs": 0},
+        profile={"cgpa": 8.70, "branch": "CSE", "active_backlogs": 0},
         resume_levels={"python": 4},
     )
     by_id = {item["skill_id"]: item for item in result["requirements"]}
@@ -111,7 +111,7 @@ def test_graduation_batch_mismatch_is_not_eligible() -> None:
         company=None,
         overrides=[],
         profile={
-            "cgpa": 9.44,
+            "cgpa": 8.70,
             "branch": "CSE",
             "active_backlogs": 0,
             "graduation_date": date(2028, 6, 1),

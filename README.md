@@ -53,9 +53,8 @@ The browser never sees a database credential. Mutating a non-resume table as
   metric proof link, and self-assessed skills at L1–L4
 - A metric with no `metric_how_measured` is saved but flagged in the API and on
   the item card with a visible warning
-- A seeded proof bank with 20 items and 71 skill links covering SRMIST, Linde,
-  Aaruush, SurplusShare, Shopwise, Lecturn, LearnPath, Threshold, CineMatch,
-  the ICICCS intrusion-detection paper, certifications and achievements
+- A generic seeded proof bank with 20 sample items and 71 skill links covering
+  education, experience, projects, research, certifications and achievements
 - A 57-skill catalog across 10 labelled categories. The grouped master-skills
   section is derived from per-item levels; it is not a second editable list.
 - Server-computed completeness checklists for Product/SDE, BFSI/GCC, Consulting,

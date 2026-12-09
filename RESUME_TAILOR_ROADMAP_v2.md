@@ -1,6 +1,6 @@
 # Resume Tailor + Placement Prep — Roadmap v2
 
-**Owner:** Shlok · **Scope:** personal use, SRMIST Kattankulathur CSE placements and internships · **Status:** replaces the v1 roadmap
+**Owner:** project maintainer · **Scope:** personal use, SRMIST Kattankulathur CSE placements and internships · **Status:** replaces the v1 roadmap
 **Stack (updated 2026-12-07):** Next.js (Vercel) + FastAPI (Render) + **Neon Postgres + pgvector** + Gemini/Groq · single-user auth in FastAPI
 
 > **One-line goal:** upload your resume → pick a company (or paste its live job posting) → get a resume rewritten for that company's screening style, plus a **Prep tab** that says what to learn for that company, how deep, and from where.
@@ -224,7 +224,7 @@ Live JD (paste/URL) ─► JD parser ──────────────�
 | **Consulting / Big 4** (Deloitte, EY, KPMG, PwC, Accenture, ZS) | SQL, dashboards, stakeholder communication, business-impact numbers | SQL + Excel/BI L3, communication L3, aptitude, case practice; DSA L1–L2 | Impact-first, light on code |
 | **IT services** (TCS, Infosys, Wipro, Cognizant, HCL, Capgemini…) | Language + OOP + SQL + certifications | Aptitude L3 (timed), one language L2–L3, OOP/DBMS/SQL L3, basic DSA | ATS-simple, keyword-dense |
 | **Data / AI** (Fractal, Tredence, Mu Sigma, Quantiphi, Mathco, Hyperverge) | Python/Pandas, ML metrics, a written insight, Kaggle/real-data projects | Python + SQL + ML + statistics L3, communication L3 | Portfolio-first |
-| **Cybersecurity** (Microsoft security interns, Razorpay security, MUFG, Mindsprint, PwC/Optum/Cognizant/Citi cyber roles) | Security projects, OWASP/PortSwigger labs, networks, Python; **your ICICCS intrusion-detection paper** | Networks + Linux + Python L3, security tooling L2–L3, SIEM/OWASP basics | Research + labs first |
+| **Cybersecurity** (Microsoft security interns, Razorpay security, MUFG, Mindsprint, PwC/Optum/Cognizant/Citi cyber roles) | Security projects, OWASP/PortSwigger labs, networks, Python; **your published research paper** | Networks + Linux + Python L3, security tooling L2–L3, SIEM/OWASP basics | Research + labs first |
 | **Core / semiconductor** | Hidden by default for CSE; kept only for software-in-auto / embedded roles | C/C++ + embedded L3 where relevant | — |
 
 Cybersecurity is only ~1.4% of listings but is a natural fit for your research, so it gets its own archetype instead of being folded into SDE.
@@ -246,7 +246,7 @@ Estimates are working days at evening/weekend pace and are rough. Total ≈ **34
 ### Phase 1 — Master resume + proof bank (3 days)
 - Items: education (exact month-year graduation date), experience, projects, research, achievements, certifications, skills grouped as labelled categories.
 - Per item: tags, self-assessed skill levels (L1–L4), **metric + "how measured" + link** (repo / demo / paper). A metric without a "how measured" gets a warning.
-- Seed from your completed-projects list (SurplusShare, Shopwise, Lecturn, LearnPath, Threshold, CineMatch, …), your Linde internship, and the ICICCS paper.
+- Seed from your completed-projects list, your internship, and your research paper.
 - **Done when:** you can add/edit items and see them by category, with a completeness checklist per archetype.
 
 ### Phase 2 — Company knowledge base + Prep v0 (4–5 days)
@@ -406,8 +406,8 @@ Inputs: target companies, readiness gaps, hours available. Output: a week of blo
 | 3 | **Intern season is live now** | The 2027 list already has Amazon SDE-1 intern, Visa, Microsoft, SAP, Dell, Razorpay, Broadridge and more; waiting for the tool means missing drives | §9 (M0) |
 | 4 | **10th/12th marks in the eligibility engine** | Cutoffs range 40%–85%; strict ones (Acies 85%, Xperi/ZoomInfo 80%, Ion/DevRev/WBD 75%) can silently disqualify | Phase 3 |
 | 5 | **Verifiable metrics only** | Recruiters say you may be asked how a number was measured; ties to the honesty guardrail | Phase 1, Phase 6 |
-| 6 | **Be ready to defend research numbers** (ICICCS paper: Random Forest, CICIDS2017, 98.2%) | Interviewers probe headline accuracies — know the split method, class imbalance handling, and what the dataset does/doesn't represent | Phase 1, Prep (cyber/data) |
-| 7 | **Use the paper and the Linde internship as lead items** for AI/cyber/data archetypes | They are your strongest differentiators for those roles | Phase 5 |
+| 6 | **Be ready to defend research numbers** (your research paper: dataset, model and headline accuracy) | Interviewers probe headline accuracies — know the split method, class imbalance handling, and what the dataset does/doesn't represent | Phase 1, Prep (cyber/data) |
+| 7 | **Use your research paper and internship as lead items** for AI/cyber/data archetypes | They are your strongest differentiators for those roles | Phase 5 |
 
 ### 8.2 Medium priority
 

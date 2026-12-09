@@ -8,11 +8,11 @@ from app.schemas import ProfileIdentityIn
 
 def test_identity_cleans_blank_fields() -> None:
     payload = ProfileIdentityIn(
-        full_name="  Shlok Sathwara  ",
+        full_name="  Alex Sharma  ",
         phone="  ",
         linkedin_url="",
     )
-    assert payload.full_name == "Shlok Sathwara"
+    assert payload.full_name == "Alex Sharma"
     assert payload.phone is None
     assert payload.linkedin_url is None
 

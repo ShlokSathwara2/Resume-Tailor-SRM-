@@ -16,7 +16,7 @@ insert into applicant_profile
     (id, tenth_percent, twelfth_percent, cgpa, active_backlogs,
      graduation_date, branch)
 values
-    (1, null, null, 9.44, null, '2028-06-01', 'CSE')
+    (1, null, null, null, null, null, null)
 on conflict (id) do nothing;
 
 alter table applicant_profile enable row level security;
