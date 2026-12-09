@@ -336,6 +336,14 @@
   will-change: opacity, mask-image;
 }
 
+/* The signup and recovery panel assembles from pixels too, but it never
+   bursts: particles only converge and fade into the finished card. */
+.auth-card {
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity, mask-image;
+}
+
 .login-card--ready {
   opacity: 1;
 }

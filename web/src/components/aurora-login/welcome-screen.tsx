@@ -7,27 +7,11 @@ import { AURORA_TIMINGS } from "./constants";
 
 type WelcomeScreenProps = {
   userName: string;
-  redirectTo: string;
   reducedMotion: boolean;
-  onContinue: () => void;
 };
 
-export function WelcomeScreen({
-  userName,
-  redirectTo,
-  reducedMotion,
-  onContinue,
-}: WelcomeScreenProps) {
+export function WelcomeScreen({ userName, reducedMotion }: WelcomeScreenProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const charsRef = useRef<Array<HTMLSpanElement | null>>([]);
-
-  const prefix = "Welcome to the sky, ";
-  const prefixChars = [...prefix];
-  const nameChars = [...userName];
-  const holdMs = reducedMotion
-    ? 900
-    : (AURORA_TIMINGS.welcomeDelaySec + AURORA_TIMINGS.welcomeRedirectMs) *
-      1000;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -46,28 +30,36 @@ export function WelcomeScreen({
       gsap.fromTo(
         root,
         { opacity: 0 },
-        { opacity: 1, duration: 0.45, ease: "power2.out" },
+        { opacity: 1, duration: 0.4, ease: "power2.out" },
       );
 
-      const letters = charsRef.current.filter(
-        (node): node is HTMLSpanElement => Boolean(node),
+      gsap.fromTo(
+        ".welcome-title-line",
+        { opacity: 0, y: 30, filter: "blur(10px)" },
+        {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          duration: 0.85,
+          stagger: 0.12,
+          delay: AURORA_TIMINGS.welcomeDelaySec,
+          ease: "power3.out",
+        },
       );
-      if (letters.length) {
-        gsap.fromTo(
-          letters,
-          { opacity: 0, y: 26, rotateX: -70, filter: "blur(8px)" },
-          {
-            opacity: 1,
-            y: 0,
-            rotateX: 0,
-            filter: "blur(0px)",
-            duration: 0.7,
-            stagger: 0.024,
-            delay: AURORA_TIMINGS.welcomeDelaySec,
-            ease: "power3.out",
-          },
-        );
-      }
+
+      gsap.fromTo(
+        ".welcome-name",
+        { opacity: 0, y: 24, scale: 0.97, filter: "blur(12px)" },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 0.9,
+          delay: AURORA_TIMINGS.welcomeDelaySec + 0.14,
+          ease: "power3.out",
+        },
+      );
 
       gsap.fromTo(
         ".welcome-auto-hint",
@@ -76,21 +68,16 @@ export function WelcomeScreen({
           opacity: 1,
           y: 0,
           duration: 0.5,
-          delay: AURORA_TIMINGS.welcomeDelaySec + 0.55,
+          delay: AURORA_TIMINGS.welcomeDelaySec + 0.6,
           ease: "power2.out",
         },
       );
     }, root);
 
-    const timer = window.setTimeout(onContinue, holdMs);
-
     return () => {
-      window.clearTimeout(timer);
       ctx.revert();
     };
-  }, [holdMs, onContinue, reducedMotion, redirectTo]);
-
-  let charIndex = 0;
+  }, [reducedMotion]);
 
   return (
     <div
@@ -104,41 +91,17 @@ export function WelcomeScreen({
         <span className="welcome-screen__orbit-dot" />
       </div>
 
-      <div className="relative flex flex-col items-center">
-        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.34em] text-teal-200/80">
+      <div className="relative flex w-full max-w-4xl flex-col items-center">
+        <p className="welcome-title-line mb-4 text-[11px] font-semibold uppercase tracking-[0.34em] text-teal-200/80">
           Sky awakened
         </p>
 
-        <h2 className="max-w-4xl text-balance text-3xl font-semibold tracking-[-0.03em] text-white drop-shadow-[0_8px_40px_rgba(34,211,238,0.28)] sm:text-5xl lg:text-6xl">
-          {prefixChars.map((ch) => {
-            const idx = charIndex++;
-            return (
-              <span
-                key={`p-${idx}`}
-                ref={(el) => {
-                  charsRef.current[idx] = el;
-                }}
-                className="inline-block [perspective:600px]"
-              >
-                {ch === " " ? "\u00A0" : ch}
-              </span>
-            );
-          })}
-          <span className="bg-gradient-to-r from-teal-300 via-cyan-200 to-violet-300 bg-clip-text text-transparent">
-            {nameChars.map((ch) => {
-              const idx = charIndex++;
-              return (
-                <span
-                  key={`n-${idx}`}
-                  ref={(el) => {
-                    charsRef.current[idx] = el;
-                  }}
-                  className="inline-block [perspective:600px]"
-                >
-                  {ch === " " ? "\u00A0" : ch}
-                </span>
-              );
-            })}
+        <h2 className="w-full text-3xl font-semibold tracking-[-0.03em] text-white drop-shadow-[0_8px_40px_rgba(34,211,238,0.28)] sm:text-5xl lg:text-6xl">
+          <span className="welcome-title-line block text-white/90">
+            Welcome,
+          </span>
+          <span className="welcome-name mt-2 block break-words bg-gradient-to-r from-teal-300 via-cyan-200 to-violet-300 bg-clip-text pb-1 text-transparent">
+            {userName}
           </span>
         </h2>
 

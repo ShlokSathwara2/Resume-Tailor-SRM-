@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { AuthCardReveal } from "./auth-card-reveal";
 import { BrandMark } from "./brand-mark";
 import { LoginBackdrop, LoginWordmark } from "./login-visuals";
 
@@ -48,21 +49,9 @@ export function AuthShell({
           </div>
         </section>
 
-        <section className="glass-panel relative rounded-3xl p-6 sm:p-8">
-          <div className="hairline absolute inset-x-8 top-0 h-px" />
-          <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">
-            {title}
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-white/45">{subtitle}</p>
-
+        <AuthCardReveal eyebrow={eyebrow} title={title} subtitle={subtitle}>
           {children}
-
-          <p className="mt-7 text-center text-[11px] leading-5 text-white/25">
-            Read-only company intelligence · Data from the SRMIST placement
-            portal, 2024–2027
-          </p>
-        </section>
+        </AuthCardReveal>
       </div>
 
       <footer className="relative z-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-white/[0.06] px-5 py-4 text-center text-[11px] tracking-wide text-white/25 sm:px-8">

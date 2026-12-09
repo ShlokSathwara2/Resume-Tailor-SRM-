@@ -153,11 +153,21 @@ export function AuroraLoginExperience({
     }
   };
 
-  const handleContinue = useCallback(() => {
-    if (!welcomeData) return;
-    // A full navigation guarantees the new httpOnly session cookie is sent.
-    window.location.assign(welcomeData.redirectTo);
-  }, [welcomeData]);
+  // The parent owns the redirect timer. Keeping it outside the welcome view
+  // means an animation effect can never cancel the navigation.
+  useEffect(() => {
+    if (phase !== "welcome" || !welcomeData) return;
+
+    const delay = reducedMotion
+      ? 900
+      : AURORA_TIMINGS.welcomeDelaySec * 1000 +
+        AURORA_TIMINGS.welcomeRedirectMs;
+    const timer = window.setTimeout(() => {
+      window.location.replace(welcomeData.redirectTo);
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [phase, welcomeData, reducedMotion]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -330,9 +340,7 @@ export function AuroraLoginExperience({
       {phase === "welcome" && welcomeData ? (
         <WelcomeScreen
           userName={welcomeData.userName}
-          redirectTo={welcomeData.redirectTo}
           reducedMotion={reducedMotion}
-          onContinue={handleContinue}
         />
       ) : null}
 

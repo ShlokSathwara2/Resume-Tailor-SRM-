@@ -72,12 +72,14 @@ function clearMask(element: HTMLElement): void {
 function prepareCard(element: HTMLElement): void {
   element.classList.add("login-card--ready");
   element.classList.remove("login-card--hidden");
+  element.style.opacity = "1";
   element.style.visibility = "visible";
   clearMask(element);
 }
 
 function hideCard(element: HTMLElement): void {
   element.classList.add("login-card--hidden");
+  element.style.opacity = "0";
   element.style.visibility = "hidden";
   clearMask(element);
 }
@@ -310,20 +312,20 @@ export class CardMaterializer {
         };
 
         if (mode === "entry") {
-          const spread = rect.width * 0.72;
+          // Calm convergence only: a wide ambient cloud drifts inward and
+          // fades into each pixel. No burst, no gravity — the outward blast
+          // stays exclusive to the successful-login exit.
+          const spreadX = Math.max(160, rect.width * 0.85 + 120);
+          const spreadY = Math.max(180, rect.height * 0.85 + 140);
           particle.startX =
-            targetX + (Math.random() - 0.5) * spread + (Math.random() - 0.5) * 80;
+            targetX + (Math.random() - 0.5) * spreadX;
           particle.startY =
-            rect.top -
-            50 -
-            Math.random() * Math.min(520, Math.max(220, rect.height * 0.85));
-          particle.controlX =
-            targetX + (Math.random() - 0.5) * Math.max(80, rect.width * 0.4);
-          particle.controlY =
-            targetY - 70 - Math.random() * Math.min(180, rect.height * 0.3);
+            targetY + (Math.random() - 0.5) * spreadY;
+          particle.controlX = targetX + (Math.random() - 0.5) * 30;
+          particle.controlY = targetY + (Math.random() - 0.5) * 30;
           particle.delay =
-            normalizedY * ENTRY_WAVE_SEC + Math.random() * 0.24;
-          particle.duration = 0.58 + Math.random() * 0.34;
+            normalizedY * ENTRY_WAVE_SEC + Math.random() * 0.18;
+          particle.duration = 0.68 + Math.random() * 0.32;
         } else {
           const centerX = rect.left + rect.width * 0.5;
           const centerY = rect.top + rect.height * 0.5;
