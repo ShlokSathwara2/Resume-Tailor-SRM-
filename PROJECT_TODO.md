@@ -64,6 +64,11 @@ screen. Generated light/rebuild copies still use the ATS template and say so in
       companies were readable, and both accounts were removed afterward.
 - [x] Owner resume imported: PDF stored as the master upload, four missing
       projects added, identity fields filled and onboarding completed.
+- [x] Git history scrubbed: the original seed resume content was replaced with
+      the current scrubbed sample in every commit, old objects were pruned, and
+      `main` plus `phase-9-multiuser` were force-pushed. GitHub caches, forks or
+      already-cloned copies may still retain old commit SHAs until GitHub Support
+      purges them.
 
 ## Future option: public signup
 
