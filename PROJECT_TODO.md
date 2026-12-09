@@ -58,7 +58,7 @@ screen. Generated light/rebuild copies still use the ATS template and say so in
 - [x] PDF/DOCX upload, original download, light edit and rebuild code paths
 - [x] Backup -> restore -> verify drill on a disposable Neon branch
 - [x] Create a clean project export archive
-      (`exports/resume-tailor-cb532b6.zip`, git-ignored)
+      (`exports/resume-tailor-20261209.zip`, git-ignored)
 - [ ] Two-account isolation smoke test on production. Blocked until the owner
       login code or a second invited account is available; the 157-test suite
       already covers cross-user RLS on a disposable branch.
