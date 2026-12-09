@@ -1,6 +1,6 @@
 # Multi-user setup and operation
 
-Status: **deployed to production on 2026-12-09**. Migration `010_multiuser.sql` is applied to the production Neon branch, `main` is live on Vercel, and the owner account is claimed. The two-account smoke test is still pending.
+Status: **deployed to production on 2026-12-09**. Migration `010_multiuser.sql` and `011_account_and_tracker.sql` are applied to the production Neon branch, `main` is live on Vercel, and the owner account is claimed. A two-account RLS smoke test passed with temporary production rows; the UI-level second-account checklist below remains optional.
 
 ## Before deploying
 

@@ -30,6 +30,7 @@ htmlcov/
 pgdata/
 backups/
 exports/
+Shlok_Sathwara_Resume_OnePage.pdf
 *.log
 .DS_Store
 Thumbs.db

@@ -59,9 +59,11 @@ screen. Generated light/rebuild copies still use the ATS template and say so in
 - [x] Backup -> restore -> verify drill on a disposable Neon branch
 - [x] Create a clean project export archive
       (`exports/resume-tailor-20261209.zip`, git-ignored)
-- [ ] Two-account isolation smoke test on production. Blocked until the owner
-      login code or a second invited account is available; the 157-test suite
-      already covers cross-user RLS on a disposable branch.
+- [x] Two-account isolation smoke test on production: two temporary accounts
+      saw only their own tracker rows, cross-tenant inserts were blocked, shared
+      companies were readable, and both accounts were removed afterward.
+- [x] Owner resume imported: PDF stored as the master upload, four missing
+      projects added, identity fields filled and onboarding completed.
 
 ## Future option: public signup
 
