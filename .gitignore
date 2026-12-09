@@ -29,6 +29,7 @@ htmlcov/
 # local data / database
 pgdata/
 backups/
+exports/
 *.log
 .DS_Store
 Thumbs.db

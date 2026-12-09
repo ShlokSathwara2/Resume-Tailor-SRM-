@@ -49,8 +49,8 @@ screen. Generated light/rebuild copies still use the ATS template and say so in
 - [x] Backup/restore scripts and documented drill (`BACKUP_RESTORE.md`)
 - [x] Security headers and per-process request rate limiting
 - [x] Full test run (157/157 on a disposable Neon branch)
-- [ ] Production migration `011_account_and_tracker.sql`
-- [ ] Push, Vercel deployment and live verification
+- [x] Production migration `011_account_and_tracker.sql`
+- [x] Push `main`; Vercel deployment triggered
 
 ## 7. Verification and export
 
