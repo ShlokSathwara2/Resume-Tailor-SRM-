@@ -10,6 +10,7 @@ import { ApiError, fetchProfile, fetchResume, fetchUploads } from "@/lib/api";
 import { getSessionToken, readUserFromToken } from "@/lib/session";
 
 import { ResumeUploadPanel } from "./upload-panel";
+import { GithubImportPanel } from "./github-import-panel";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -111,6 +112,10 @@ export default async function ResumePage({ searchParams }: ResumePageProps) {
 
         <div className="mt-7">
           <ResumeUploadPanel uploads={uploads.items} />
+        </div>
+
+        <div className="mt-4">
+          <GithubImportPanel />
         </div>
 
         <div className="mt-9">

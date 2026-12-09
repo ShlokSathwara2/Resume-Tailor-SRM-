@@ -55,6 +55,21 @@ class SignupRequest(BaseModel):
         return validate_code(value)
 
 
+class AccountDeleteIn(BaseModel):
+    code: str = Field(min_length=6, max_length=6)
+    confirm_handle: str = Field(min_length=3, max_length=32)
+
+    @field_validator("code")
+    @classmethod
+    def clean_code(cls, value: str) -> str:
+        return validate_code(value)
+
+    @field_validator("confirm_handle")
+    @classmethod
+    def clean_confirm_handle(cls, value: str) -> str:
+        return validate_handle(value)
+
+
 class RecoverRequest(BaseModel):
     handle: str = Field(min_length=3, max_length=32)
     recovery_code: str = Field(min_length=12, max_length=20)
@@ -1198,11 +1213,46 @@ class UploadSummaryOut(BaseModel):
     text_chars: int
     item_count: int
     warning_count: int
+    has_original: bool = False
 
 
 class UploadOut(UploadSummaryOut):
     raw_text: str
     parsed: dict[str, Any]
+
+
+class UploadDraftItemOut(BaseModel):
+    kind: ResumeKind
+    title: str = Field(min_length=1, max_length=200)
+    organization: str | None = Field(default=None, max_length=200)
+    location: str | None = Field(default=None, max_length=200)
+    summary: str | None = Field(default=None, max_length=4000)
+    bullets: list[str] = Field(default_factory=list, max_length=20)
+    url: str | None = Field(default=None, max_length=500)
+    start_date: date | None = None
+    end_date: date | None = None
+    is_current: bool = False
+    dates_text: str | None = Field(default=None, max_length=200)
+
+
+class UploadRecheckIn(BaseModel):
+    consent: bool = False
+    provider: Literal["auto", "gemini", "groq"] = "auto"
+
+    @model_validator(mode="after")
+    def require_consent(self) -> UploadRecheckIn:
+        if not self.consent:
+            raise ValueError(
+                "Confirm that the extracted text may be sent to the AI provider."
+            )
+        return self
+
+
+class UploadRecheckOut(BaseModel):
+    provider: str
+    items: list[UploadDraftItemOut]
+    skills: list[str]
+    notes: list[str]
 
 
 class UploadListOut(BaseModel):
@@ -1215,6 +1265,53 @@ class UploadImportIn(BaseModel):
 
 class UploadImportOut(BaseModel):
     upload: UploadSummaryOut
+    imported_count: int
+    notes: list[str]
+
+
+class GithubRepoOut(BaseModel):
+    full_name: str
+    name: str
+    html_url: str
+    description: str | None = None
+    language: str | None = None
+    topics: list[str] = Field(default_factory=list)
+    stars: int = 0
+    fork: bool = False
+    updated_at: datetime | None = None
+
+
+class GithubReposOut(BaseModel):
+    username: str
+    items: list[GithubRepoOut]
+    notes: list[str]
+
+
+class GithubRepoIn(BaseModel):
+    full_name: str = Field(min_length=1, max_length=200)
+    name: str = Field(min_length=1, max_length=100)
+    html_url: str = Field(min_length=1, max_length=500)
+    description: str | None = Field(default=None, max_length=1000)
+    language: str | None = Field(default=None, max_length=100)
+    topics: list[str] = Field(default_factory=list, max_length=20)
+
+    @field_validator("html_url")
+    @classmethod
+    def github_url(cls, value: str) -> str:
+        cleaned = _validate_http_url(value)
+        if cleaned is None or urlsplit(cleaned).netloc.lower() not in {
+            "github.com",
+            "www.github.com",
+        }:
+            raise ValueError("Only https://github.com repository links are allowed.")
+        return cleaned
+
+
+class GithubImportIn(BaseModel):
+    items: list[GithubRepoIn] = Field(min_length=1, max_length=10)
+
+
+class GithubImportOut(BaseModel):
     imported_count: int
     notes: list[str]
 
@@ -1267,6 +1364,214 @@ class SavedResumeDetailOut(SavedResumeOut):
 
 class SavedResumeListOut(BaseModel):
     items: list[SavedResumeOut]
+
+
+ApplicationStage = Literal[
+    "saved", "applied", "oa", "interview", "offer", "rejected", "withdrawn"
+]
+ApplicationCycle = Literal["intern", "fte", "ppo", "unknown"]
+ApplicationEventKind = Literal["interview", "deadline", "follow_up", "note"]
+
+
+def _clean_limited(value: str | None, limit: int) -> str | None:
+    if value is None:
+        return None
+    cleaned = value.strip()
+    if not cleaned:
+        return None
+    if len(cleaned) > limit:
+        raise ValueError(f"Keep this under {limit} characters.")
+    return cleaned
+
+
+class ApplicationIn(BaseModel):
+    company_name: str = Field(min_length=1, max_length=200)
+    role_title: str = Field(min_length=1, max_length=200)
+    company_id: UUID | None = None
+    cycle: ApplicationCycle = "unknown"
+    stage: ApplicationStage = "saved"
+    applied_on: date | None = None
+    deadline: date | None = None
+    location: str | None = Field(default=None, max_length=200)
+    job_url: str | None = Field(default=None, max_length=2000)
+    notes: str | None = Field(default=None, max_length=5000)
+
+    @field_validator("company_name", "role_title")
+    @classmethod
+    def clean_required(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("This field is required.")
+        return cleaned
+
+    @field_validator("location")
+    @classmethod
+    def clean_location(cls, value: str | None) -> str | None:
+        return _clean_limited(value, 200)
+
+    @field_validator("notes")
+    @classmethod
+    def clean_notes(cls, value: str | None) -> str | None:
+        return _clean_limited(value, 5000)
+
+    @field_validator("job_url")
+    @classmethod
+    def clean_job_url(cls, value: str | None) -> str | None:
+        cleaned = _clean_limited(value, 2000)
+        if cleaned is None:
+            return None
+        parsed = urlsplit(cleaned)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError("Job URL must be a full http:// or https:// URL.")
+        return cleaned
+
+
+class ApplicationPatch(BaseModel):
+    company_name: str | None = Field(default=None, min_length=1, max_length=200)
+    role_title: str | None = Field(default=None, min_length=1, max_length=200)
+    company_id: UUID | None = None
+    cycle: ApplicationCycle | None = None
+    stage: ApplicationStage | None = None
+    applied_on: date | None = None
+    deadline: date | None = None
+    location: str | None = Field(default=None, max_length=200)
+    job_url: str | None = Field(default=None, max_length=2000)
+    notes: str | None = Field(default=None, max_length=5000)
+
+    @field_validator("company_name", "role_title")
+    @classmethod
+    def clean_required(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("This field cannot be empty.")
+        return cleaned
+
+    @field_validator("location")
+    @classmethod
+    def clean_location(cls, value: str | None) -> str | None:
+        return _clean_limited(value, 200)
+
+    @field_validator("notes")
+    @classmethod
+    def clean_notes(cls, value: str | None) -> str | None:
+        return _clean_limited(value, 5000)
+
+    @field_validator("job_url")
+    @classmethod
+    def clean_job_url(cls, value: str | None) -> str | None:
+        cleaned = _clean_limited(value, 2000)
+        if cleaned is None:
+            return None
+        parsed = urlsplit(cleaned)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError("Job URL must be a full http:// or https:// URL.")
+        return cleaned
+
+
+class ApplicationOut(BaseModel):
+    id: UUID
+    company_id: UUID | None = None
+    company_name: str
+    role_title: str
+    cycle: ApplicationCycle
+    stage: ApplicationStage
+    applied_on: date | None = None
+    deadline: date | None = None
+    location: str | None = None
+    job_url: str | None = None
+    notes: str | None = None
+    created_at: datetime
+    updated_at: datetime
+
+
+class ApplicationEventIn(BaseModel):
+    kind: ApplicationEventKind = "interview"
+    title: str = Field(min_length=1, max_length=200)
+    starts_at: datetime
+    duration_minutes: int | None = Field(default=None, ge=1, le=1440)
+    location: str | None = Field(default=None, max_length=200)
+    notes: str | None = Field(default=None, max_length=5000)
+
+    @field_validator("title")
+    @classmethod
+    def clean_title(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("This field is required.")
+        return cleaned
+
+    @field_validator("location")
+    @classmethod
+    def clean_location(cls, value: str | None) -> str | None:
+        return _clean_limited(value, 200)
+
+    @field_validator("notes")
+    @classmethod
+    def clean_notes(cls, value: str | None) -> str | None:
+        return _clean_limited(value, 5000)
+
+
+class ApplicationEventPatch(BaseModel):
+    kind: ApplicationEventKind | None = None
+    title: str | None = Field(default=None, min_length=1, max_length=200)
+    starts_at: datetime | None = None
+    duration_minutes: int | None = Field(default=None, ge=1, le=1440)
+    location: str | None = Field(default=None, max_length=200)
+    notes: str | None = Field(default=None, max_length=5000)
+    completed: bool | None = None
+
+    @field_validator("title")
+    @classmethod
+    def clean_title(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("This field cannot be empty.")
+        return cleaned
+
+    @field_validator("location")
+    @classmethod
+    def clean_location(cls, value: str | None) -> str | None:
+        return _clean_limited(value, 200)
+
+    @field_validator("notes")
+    @classmethod
+    def clean_notes(cls, value: str | None) -> str | None:
+        return _clean_limited(value, 5000)
+
+
+class ApplicationEventOut(BaseModel):
+    id: UUID
+    application_id: UUID
+    kind: ApplicationEventKind
+    title: str
+    starts_at: datetime
+    duration_minutes: int | None = None
+    location: str | None = None
+    notes: str | None = None
+    completed: bool = False
+    company_name: str | None = None
+    role_title: str | None = None
+    created_at: datetime
+    updated_at: datetime
+
+
+class TrackerSummaryOut(BaseModel):
+    total: int
+    active: int
+    interviews: int
+    offers: int
+    upcoming_events: int
+
+
+class TrackerResponse(BaseModel):
+    summary: TrackerSummaryOut
+    applications: list[ApplicationOut]
+    events: list[ApplicationEventOut]
+
 
 
 class TailorGenerateOut(BaseModel):

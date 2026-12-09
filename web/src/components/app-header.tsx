@@ -107,6 +107,16 @@ function IconPrep({ className }: { className?: string }) {
   );
 }
 
+function IconTracker({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <rect x="4" y="5.5" width="16" height="15" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 3.5v4M16 3.5v4M4 10h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="m8 14.5 1.4 1.4L12 13.3M13.5 15h3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function IconHelp({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
@@ -139,6 +149,7 @@ const NAV_ITEMS = [
   { key: "prep", href: "/prep", label: "Prep", icon: IconPrep },
   { key: "jd", href: "/jd", label: "Live JD", icon: IconLiveJd },
   { key: "tailor", href: "/tailor", label: "Tailor", icon: IconTailor },
+  { key: "tracker", href: "/tracker", label: "Tracker", icon: IconTracker },
   { key: "help", href: "/help", label: "Help", icon: IconHelp },
 ] as const;
 

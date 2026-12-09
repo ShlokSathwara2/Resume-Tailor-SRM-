@@ -33,7 +33,9 @@ class Settings(BaseSettings):
     groq_api_key: str | None = None
     gemini_model: str = "gemini-2.5-flash"
     groq_model: str = "llama-3.3-70b-versatile"
+    github_token: str | None = None
     rewrite_timeout_seconds: int = Field(default=30, ge=5, le=120)
+    llm_extract_timeout_seconds: int = Field(default=60, ge=10, le=180)
 
     @property
     def origins(self) -> list[str]:

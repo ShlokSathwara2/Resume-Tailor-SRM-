@@ -7,10 +7,11 @@ import {
   ApiError,
   deleteUpload,
   importUpload,
+  recheckUpload,
   uploadResumeFile,
 } from "@/lib/api";
 import { getSessionToken } from "@/lib/session";
-import type { ResumeItemInput } from "@/lib/types";
+import type { ResumeItemInput, UploadRecheckResult } from "@/lib/types";
 
 export type UploadActionState = {
   error?: string;
@@ -140,4 +141,29 @@ export async function importReviewedItemsAction(
   revalidatePath("/onboarding");
   revalidatePath("/tailor");
   redirect(`/resume?imported=${imported}`);
+}
+
+export type RecheckActionState = {
+  result?: UploadRecheckResult;
+  error?: string;
+};
+
+export async function recheckUploadAction(
+  uploadId: string,
+): Promise<RecheckActionState> {
+  const token = await getSessionToken();
+  if (!token) redirect("/login?next=/resume");
+
+  try {
+    const result = await recheckUpload(token, uploadId);
+    return { result };
+  } catch (error) {
+    if (error instanceof ApiError) {
+      return { error: error.message };
+    }
+    return {
+      error:
+        "AI-assisted extraction could not run. The deterministic draft is unchanged.",
+    };
+  }
 }

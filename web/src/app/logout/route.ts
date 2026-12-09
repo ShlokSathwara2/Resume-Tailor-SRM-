@@ -9,7 +9,9 @@ async function clearAndRedirect(request: NextRequest) {
   cookieStore.delete(SESSION_COOKIE);
 
   const expired = request.nextUrl.searchParams.get("expired");
-  redirect(expired === "1" ? "/login?expired=1" : "/login");
+  if (expired === "1") redirect("/login?expired=1");
+  const deleted = request.nextUrl.searchParams.get("deleted");
+  redirect(deleted === "1" ? "/login?deleted=1" : "/login");
 }
 
 export async function GET(request: NextRequest) {

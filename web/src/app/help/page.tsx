@@ -23,6 +23,7 @@ const SECTIONS = [
   { id: "company-research", label: "Company research" },
   { id: "eligibility", label: "Eligibility" },
   { id: "jd-parsing", label: "JD parsing" },
+  { id: "tracker", label: "Application tracker" },
   { id: "tailoring", label: "Tailoring modes" },
   { id: "saved", label: "Saved resumes" },
   { id: "export", label: "PDF & DOCX export" },
@@ -112,8 +113,9 @@ export default async function HelpPage() {
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-white/45">
             A precise guide to accounts, privacy, the master resume, company
-            intelligence, JD parsing, tailoring, exports and the Prep workbench.
-            If a feature is not built, it is labelled as not built.
+            intelligence, JD parsing, the application tracker, tailoring,
+            exports and the Prep workbench. If a feature is not built, it is
+            labelled as not built.
           </p>
         </div>
 
@@ -196,10 +198,11 @@ export default async function HelpPage() {
             title="Your data stays scoped to your account"
           >
             <p>
-              Your profile, resume items, uploaded resume text, saved tailored
-              snapshots, JD parses, prep tasks, mocks and stories are personal
-              rows scoped to the signed-in user. Company dossiers, skills and
-              research are shared reference data and are read-only.
+              Your profile, resume items, uploaded resume text and original
+              files, saved tailored snapshots, JD parses, prep tasks, mocks,
+              stories and tracked applications are personal rows scoped to the
+              signed-in user. Company dossiers, skills and research are shared
+              reference data and are read-only.
             </p>
             <p>
               The session token is stored in an <strong>httpOnly</strong> cookie,
@@ -208,9 +211,18 @@ export default async function HelpPage() {
               hash-based verifiers for codes, never plaintext codes. The app does
               not use a third-party auth provider.
             </p>
-            <Callout tone="amber" title="Not in this build">
-              There is no account-deletion or self-service data-export screen
-              yet. Ask the deployment owner if you need either.
+            <p>
+              The Account page can download a JSON export of your personal data:
+              profile, resume items, extracted upload text, tailored snapshots,
+              prep data and tracker rows. Shared company and skill data is
+              excluded because it is not yours. Invited members can delete their
+              own account with their handle and six-digit code after downloading
+              anything they want to keep.
+            </p>
+            <Callout tone="amber" title="Owner account">
+              The owner account cannot be deleted from inside the app, so the
+              deployment never loses its last administrator. Delete it from the
+              database only as a deliberate, backed-up operation.
             </Callout>
           </HelpSection>
 
@@ -277,7 +289,8 @@ export default async function HelpPage() {
             <p>
               Tailoring reads from the master resume but never edits it. Existing
               resumes can be imported from the master resume page; see the
-              resume import section below.
+              resume import section below. The same page can seed project items
+              from selected public GitHub repositories.
             </p>
           </HelpSection>
 
@@ -294,19 +307,41 @@ export default async function HelpPage() {
               marked as your master source.
             </p>
             <p>
-              Extraction is deterministic and offline. It does not call an LLM.
-              The review screen shows every parsed item, the raw extracted text,
-              parser notes and any skills section it found. Nothing is added to
-              the master resume until you edit or confirm the drafts and press
+              Extraction is deterministic and offline by default. The review
+              screen shows every parsed item, the raw extracted text, parser
+              notes and any skills section it found. Nothing is added to the
+              master resume until you edit or confirm the drafts and press
               import. Imported items still need skills and metrics attached
               manually, because the parser cannot know which item proves which
               skill or how a number was measured.
             </p>
+            <p>
+              <strong>Optional AI re-check:</strong> if the deployment has a
+              Gemini or Groq key, the review screen can send the extracted text
+              to that provider for a second draft. It runs only after you tick
+              the consent box, replaces the draft on screen only, and still
+              requires review before import. AI output can be wrong, so compare
+              every field with your file. Without a key the button returns a
+              clear &quot;unavailable&quot; message rather than a fake result.
+            </p>
+            <p>
+              <strong>GitHub projects:</strong> on the master resume page you
+              can load a public GitHub username and import selected repositories
+              as project items. Only public metadata is read: name, description,
+              link, primary language, topics and stars. No code or commit
+              history is fetched. Dates, bullets, metrics and skills must be
+              added by you.
+            </p>
+            <Callout tone="emerald" title="Original file kept">
+              The uploaded PDF or DOCX is stored byte-for-byte so you can
+              download its original layout at any time from the review screen.
+              Generated light and rebuild copies still use the app template;
+              see the export section.
+            </Callout>
             <Callout tone="amber" title="Not a format converter">
               Scanned or image-only PDFs have no selectable text and are
-              rejected. The original file is not stored and its visual layout is
-              not preserved; only the extracted text and reviewed structured
-              items are kept.
+              rejected. Original downloads preserve the uploaded file only;
+              tailoring never rewrites an arbitrary layout.
             </Callout>
           </HelpSection>
 
@@ -391,6 +426,37 @@ export default async function HelpPage() {
           </HelpSection>
 
           <HelpSection
+            id="tracker"
+            kicker="Tracker"
+            title="Your application pipeline and calendar"
+          >
+            <p>
+              The Tracker page keeps one row per application: company, role,
+              internship/full-time cycle, stage, applied date, deadline,
+              location, job URL and notes. Stages are Saved, Applied, Online
+              assessment, Interview, Offer, Rejected and Withdrawn. Change a
+              stage from the row itself.
+            </p>
+            <p>
+              Calendar events attach to an application. Each event has a kind
+              (interview, deadline, follow-up or note), a start time, optional
+              duration, location and notes. The month grid shows events on their
+              day and the open-events list stays until you mark an item done.
+            </p>
+            <p>
+              The summary counts total applications, active ones and open events
+              in the next seven days. Everything on this page is private to your
+              account, and the app never changes an application&apos;s stage on
+              its own.
+            </p>
+            <Callout tone="violet" title="Manual on purpose">
+              No email or calendar integration reads your inbox. You add and
+              update applications yourself; the tracker never guesses that an
+              interview was scheduled.
+            </Callout>
+          </HelpSection>
+
+          <HelpSection
             id="tailoring"
             kicker="Tailor"
             title="Two copies: light edit and full rebuild"
@@ -418,7 +484,9 @@ export default async function HelpPage() {
             <Callout tone="amber" title="Layout limitation">
               Both copies use the app&apos;s single-column ATS template. They do{" "}
               <strong>not</strong> preserve the layout of an uploaded original
-              PDF or DOCX. No arbitrary-layout conversion is built.
+              PDF or DOCX. The original upload itself can be downloaded
+              unchanged from its review screen, but no arbitrary-layout
+              conversion is built.
             </Callout>
             <p>
               Locked rewrites are re-checked by the server before rendering. A
@@ -498,10 +566,15 @@ export default async function HelpPage() {
               <li>Invent a metric, skill, tool, employer or date.</li>
               <li>Infer an eligibility cutoff, package or interview round.</li>
               <li>Edit the master resume as a side effect of tailoring.</li>
-              <li>Preserve arbitrary original PDF/DOCX layout.</li>
+              <li>Preserve arbitrary original PDF/DOCX layout in generated files.</li>
               <li>Use a free-form prompt as unguarded model instructions.</li>
               <li>Show a recovery code twice or store it in the browser.</li>
               <li>Treat a missing value as a pass.</li>
+              <li>Delete the owner account from inside the app.</li>
+              <li>
+                Import GitHub code, commits or private repositories; only
+                public metadata you select is read.
+              </li>
             </ul>
           </HelpSection>
         </div>

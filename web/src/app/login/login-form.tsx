@@ -33,9 +33,11 @@ function SubmitButton() {
 export function LoginForm({
   next,
   expired,
+  deleted,
 }: {
   next: string;
   expired: boolean;
+  deleted: boolean;
 }) {
   const [state, formAction] = useActionState(loginAction, initialState);
   const [handle, setHandle] = useState("");
@@ -51,6 +53,15 @@ export function LoginForm({
           className="rounded-xl border border-amber-400/20 bg-amber-400/10 px-4 py-3 text-sm text-amber-200"
         >
           Your session expired. Sign in again to continue.
+        </p>
+      ) : null}
+
+      {deleted ? (
+        <p
+          role="status"
+          className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200"
+        >
+          Your account and private data were deleted. You can close this tab.
         </p>
       ) : null}
 

@@ -93,14 +93,30 @@ export default async function ResumeImportPage({ params }: ImportPageProps) {
         </div>
       </div>
 
+      {upload.has_original ? (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.04] px-4 py-3">
+          <p className="text-[12px] leading-5 text-cyan-100/60">
+            The original file is stored byte-for-byte. Download it to keep its
+            exact layout; generated light/rebuild versions use the app template.
+          </p>
+          <a
+            href={`/resume/import/${upload.id}/original`}
+            className="rounded-full border border-cyan-300/25 bg-cyan-300/[0.08] px-4 py-2 text-[11px] font-semibold text-cyan-100 transition hover:border-cyan-200/45 hover:bg-cyan-300/[0.14]"
+          >
+            Download original file
+          </a>
+        </div>
+      ) : null}
+
       <div className="mt-7">
         <UploadReview upload={upload} />
       </div>
 
       <p className="mt-10 border-t border-white/[0.06] pt-5 text-[11px] leading-5 text-white/25">
-        The original file is not stored, only its extracted text and draft. The
-        text is private to your account and is never included in a generated
-        resume or shared with another user.
+        The original file and its extracted text are private to your account.
+        The deterministic parser never invents content, and generated resumes
+        never copy an original layout. Omit anything you cannot verify before
+        importing.
       </p>
     </DashboardShell>
   );

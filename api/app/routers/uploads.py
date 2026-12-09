@@ -1,13 +1,16 @@
 from __future__ import annotations
 
+import hashlib
 from typing import Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
+from fastapi.responses import Response
 from psycopg.types.json import Jsonb
 
 from ..auth import AuthenticatedUser, require_user
 from ..db import Database
+from ..llm_extract import recheck_with_provider
 from ..resume_importer import (
     MAX_UPLOAD_BYTES,
     ResumeImportError,
@@ -19,6 +22,8 @@ from ..schemas import (
     UploadImportOut,
     UploadListOut,
     UploadOut,
+    UploadRecheckIn,
+    UploadRecheckOut,
     UploadSummaryOut,
 )
 from .resume import INSERT_ITEM, _ensure_skills, _item_params, _replace_skills
@@ -30,7 +35,8 @@ SUMMARY_COLUMNS = """
 id, filename, mime_type, is_master, created_at, raw_text, parsed,
 char_length(raw_text) as text_chars,
 coalesce(jsonb_array_length(parsed->'items'), 0) as item_count,
-coalesce(jsonb_array_length(parsed->'warnings'), 0) as warning_count
+coalesce(jsonb_array_length(parsed->'warnings'), 0) as warning_count,
+(original_bytes is not null) as has_original
 """
 
 
@@ -44,6 +50,7 @@ def _summary(row: dict[str, Any]) -> UploadSummaryOut:
         text_chars=int(row["text_chars"]),
         item_count=int(row["item_count"]),
         warning_count=int(row["warning_count"]),
+        has_original=bool(row.get("has_original")),
     )
 
 
@@ -115,11 +122,12 @@ async def upload_resume(
             await conn.execute(
                 """
                 insert into resume_uploads
-                    (user_id, filename, mime_type, raw_text, parsed, is_master)
+                    (user_id, filename, mime_type, raw_text, parsed, is_master,
+                     original_bytes, original_sha256)
                 values
                     (%s, %s, %s, %s, %s, not exists (
                         select 1 from resume_uploads where user_id = %s
-                    ))
+                    ), %s, %s)
                 returning id
                 """,
                 (
@@ -129,6 +137,8 @@ async def upload_resume(
                     raw_text,
                     Jsonb(parsed),
                     user.id,
+                    data,
+                    hashlib.sha256(data).hexdigest(),
                 ),
             )
         ).fetchone()
@@ -151,6 +161,52 @@ async def get_upload(
     if row is None:
         raise HTTPException(status_code=404, detail="Upload not found")
     return _detail(row)
+
+
+@router.get("/{upload_id}/original")
+async def download_original(
+    upload_id: UUID,
+    request: Request,
+    user: AuthenticatedUser = Depends(require_user),
+) -> Response:
+    """Return the exact uploaded file, preserving its original layout."""
+    db: Database = request.app.state.db
+    async with db.user_connection(user.id) as conn:
+        row = await (
+            await conn.execute(
+                """
+                select filename, mime_type, original_bytes
+                from resume_uploads
+                where id = %s and user_id = %s
+                """,
+                (upload_id, user.id),
+            )
+        ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Upload not found")
+    if row["original_bytes"] is None:
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                "This upload was stored before original files were preserved. "
+                "Upload it again to download the original layout."
+            ),
+        )
+    safe_name = (
+        str(row["filename"])
+        .replace('"', "")
+        .replace("\r", "")
+        .replace("\n", "")
+        or "resume"
+    )
+    return Response(
+        content=bytes(row["original_bytes"]),
+        media_type=str(row["mime_type"]),
+        headers={
+            "Content-Disposition": f'attachment; filename="{safe_name}"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 @router.post("/{upload_id}/import", response_model=UploadImportOut)
@@ -209,8 +265,54 @@ async def import_upload(
             "Only the reviewed drafts you submitted were added to the master resume.",
             "Skills are not attached automatically. Add the skills each imported "
             "item proves in the master resume.",
-            "The uploaded file text stays private and is not included in exports.",
+            "The uploaded file text stays private and is not included in a "
+            "generated resume.",
         ],
+    )
+
+
+@router.post("/{upload_id}/recheck", response_model=UploadRecheckOut)
+async def recheck_upload(
+    upload_id: UUID,
+    payload: UploadRecheckIn,
+    request: Request,
+    user: AuthenticatedUser = Depends(require_user),
+) -> UploadRecheckOut:
+    """Re-extract a stored upload with an optional LLM reviewer.
+
+    This is review-only. The response is never saved to the master resume by
+    this endpoint; the client must submit edited drafts through the normal
+    import path.
+    """
+    row = await _load(request.app.state.db, user.id, upload_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Upload not found")
+
+    settings = request.app.state.settings
+    provider_name, result, error = await recheck_with_provider(
+        settings, str(row["raw_text"]), payload.provider
+    )
+    if result is None or provider_name is None:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "AI-assisted extraction is unavailable. "
+                f"{error or 'No provider is configured.'} "
+                "The deterministic draft is still available."
+            ),
+        )
+
+    notes = [
+        "AI output can be wrong. Compare every item with the source text before "
+        "importing.",
+        "Nothing was saved; this screen is still a review draft.",
+        *result.notes,
+    ]
+    return UploadRecheckOut(
+        provider=provider_name,
+        items=result.items,
+        skills=result.skills,
+        notes=notes,
     )
 
 

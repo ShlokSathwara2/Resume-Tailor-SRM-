@@ -8,6 +8,7 @@ import { getSessionToken } from "@/lib/session";
 import type { User } from "@/lib/types";
 
 import { InviteForm } from "./invite-form";
+import { DeleteAccountForm } from "./delete-account-form";
 
 export const metadata: Metadata = {
   title: "Account",
@@ -38,9 +39,9 @@ export default async function AccountPage() {
             You are <span className="text-gradient">@{user.handle}</span>.
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-white/45">
-            Your profile, master resume, JD parses and Prep data are private to
-            this account. Tailored resumes are generated on demand and are not
-            stored. Company and skill reference data is shared read-only.
+            Your profile, master resume, uploads, saved tailored resumes, JD
+            parses, Prep data and application tracker are private to this
+            account. Company and skill reference data is shared read-only.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -135,10 +136,42 @@ export default async function AccountPage() {
         </section>
       </div>
 
+      <section className="mt-5 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="eyebrow">Your data</p>
+            <h2 className="mt-1 text-xl font-semibold tracking-tight text-white">
+              Export or remove this workspace
+            </h2>
+            <p className="mt-2 max-w-2xl text-[12px] leading-5 text-white/40">
+              Export downloads a JSON file with your account row and every
+              private profile, resume, upload, tailored snapshot, JD, prep and
+              tracker record. Shared company and skill research is not personal
+              data and is not included.
+            </p>
+          </div>
+          <a
+            href="/account/export"
+            className="rounded-full border border-violet-300/25 bg-violet-300/[0.08] px-4 py-2 text-[11px] font-semibold text-violet-100 transition hover:border-violet-200/45 hover:bg-violet-300/[0.14]"
+          >
+            Download my data (JSON)
+          </a>
+        </div>
+        {user.is_owner ? (
+          <p className="mt-4 rounded-xl border border-amber-300/15 bg-amber-300/[0.04] px-4 py-3 text-[12px] leading-5 text-amber-100/60">
+            The owner account cannot be deleted from the app because it owns the
+            shared workspace and invite history. Use the database runbook in
+            MULTIUSER_SETUP.md instead.
+          </p>
+        ) : (
+          <DeleteAccountForm handle={user.handle} />
+        )}
+      </section>
+
       <p className="mt-10 border-t border-white/[0.06] pt-5 text-[11px] leading-5 text-white/25">
-        There is no self-service account deletion or data export in this build.
         Signing out clears the httpOnly session cookie; your private rows remain
-        attached to this account.
+        attached to this account. Export and deletion live in the data controls
+        above.
       </p>
     </DashboardShell>
   );

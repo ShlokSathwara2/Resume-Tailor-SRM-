@@ -894,6 +894,7 @@ export type UploadSummary = {
   text_chars: number;
   item_count: number;
   warning_count: number;
+  has_original: boolean;
 };
 
 export type UploadDraftItem = {
@@ -936,6 +937,13 @@ export type UploadImportResult = {
   notes: string[];
 };
 
+export type UploadRecheckResult = {
+  provider: string;
+  items: UploadDraftItem[];
+  skills: string[];
+  notes: string[];
+};
+
 export type TailorSource = "master" | "upload";
 export type TailoredMode = "light" | "rebuild";
 
@@ -975,5 +983,118 @@ export type SavedResumeList = {
 export type TailorGenerateResult = {
   light: SavedResume;
   rebuild: SavedResume;
+  notes: string[];
+};
+
+export type ApplicationStage =
+  | "saved"
+  | "applied"
+  | "oa"
+  | "interview"
+  | "offer"
+  | "rejected"
+  | "withdrawn";
+
+export type ApplicationCycle = "intern" | "fte" | "ppo" | "unknown";
+
+export type ApplicationEventKind = "interview" | "deadline" | "follow_up" | "note";
+
+export type Application = {
+  id: string;
+  company_id: string | null;
+  company_name: string;
+  role_title: string;
+  cycle: ApplicationCycle;
+  stage: ApplicationStage;
+  applied_on: string | null;
+  deadline: string | null;
+  location: string | null;
+  job_url: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ApplicationEvent = {
+  id: string;
+  application_id: string;
+  kind: ApplicationEventKind;
+  title: string;
+  starts_at: string;
+  duration_minutes: number | null;
+  location: string | null;
+  notes: string | null;
+  completed: boolean;
+  company_name: string | null;
+  role_title: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TrackerSummary = {
+  total: number;
+  active: number;
+  interviews: number;
+  offers: number;
+  upcoming_events: number;
+};
+
+export type TrackerResponse = {
+  summary: TrackerSummary;
+  applications: Application[];
+  events: ApplicationEvent[];
+};
+
+export type ApplicationInput = {
+  company_name: string;
+  role_title: string;
+  company_id?: string | null;
+  cycle: ApplicationCycle;
+  stage: ApplicationStage;
+  applied_on: string | null;
+  deadline: string | null;
+  location: string | null;
+  job_url: string | null;
+  notes: string | null;
+};
+
+export type ApplicationEventInput = {
+  kind: ApplicationEventKind;
+  title: string;
+  starts_at: string;
+  duration_minutes: number | null;
+  location: string | null;
+  notes: string | null;
+};
+
+export type GithubRepo = {
+  full_name: string;
+  name: string;
+  html_url: string;
+  description: string | null;
+  language: string | null;
+  topics: string[];
+  stars: number;
+  fork: boolean;
+  updated_at: string | null;
+};
+
+export type GithubReposResult = {
+  username: string;
+  items: GithubRepo[];
+  notes: string[];
+};
+
+export type GithubRepoInput = {
+  full_name: string;
+  name: string;
+  html_url: string;
+  description: string | null;
+  language: string | null;
+  topics: string[];
+};
+
+export type GithubImportResult = {
+  imported_count: number;
   notes: string[];
 };

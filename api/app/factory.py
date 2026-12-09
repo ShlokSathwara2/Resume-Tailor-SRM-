@@ -6,12 +6,16 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from .config import Settings, get_settings
 from .db import Database
+from .rate_limit import client_key, limit_for_path
 from .routers import (
+    account,
     auth,
     companies,
+    github,
     jd,
     prep,
     profile,
@@ -20,6 +24,7 @@ from .routers import (
     resumes_library,
     targets,
     tailor,
+    tracker,
     rewrite,
     uploads,
 )
@@ -81,6 +86,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Permissions-Policy"] = (
+            "camera=(), microphone=(), geolocation=(), payment=()"
+        )
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+        )
+        response.headers["Strict-Transport-Security"] = (
+            "max-age=31536000; includeSubDomains"
+        )
+        response.headers["X-Permitted-Cross-Domain-Policies"] = "none"
         response.headers["Cache-Control"] = "no-store"
         logger.info(
             "%s %s %s %.0fms",
@@ -90,6 +105,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             (time.perf_counter() - started) * 1000,
         )
         return response
+
+    @app.middleware("http")
+    async def rate_limit(request: Request, call_next):
+        if settings.environment == "test" or request.method == "OPTIONS":
+            return await call_next(request)
+        selected = limit_for_path(request)
+        if selected is not None:
+            limiter, _limit = selected
+            allowed, retry_after = limiter.check(client_key(request))
+            if not allowed:
+                return JSONResponse(
+                    status_code=429,
+                    content={
+                        "detail": "Too many requests. Try again shortly."
+                    },
+                    headers={
+                        "Retry-After": str(retry_after),
+                        "Cache-Control": "no-store",
+                    },
+                )
+        return await call_next(request)
 
     @app.get("/api/health", tags=["health"])
     async def health() -> dict[str, str]:
@@ -101,7 +137,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"status": "ok", "database": "ok"}
 
     app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
+    app.include_router(account.router, prefix="/api/account", tags=["account"])
     app.include_router(companies.router, prefix="/api/companies", tags=["companies"])
+    app.include_router(github.router, prefix="/api/github", tags=["github"])
     app.include_router(jd.router, prefix="/api/jd", tags=["jd"])
     app.include_router(profile.router, prefix="/api/profile", tags=["profile"])
     app.include_router(resume.router, prefix="/api/resume", tags=["resume"])
@@ -110,6 +148,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         resumes_library.router, prefix="/api/resumes", tags=["saved resumes"]
     )
     app.include_router(targets.router, prefix="/api/targets", tags=["targets"])
+    app.include_router(tracker.router, prefix="/api/tracker", tags=["tracker"])
     app.include_router(prep.router, prefix="/api/prep", tags=["prep"])
     app.include_router(tailor.router, prefix="/api/tailor", tags=["tailor"])
     app.include_router(rewrite.router, prefix="/api/rewrite", tags=["rewrite"])

@@ -1,9 +1,16 @@
 import "server-only";
 
 import type {
+  Application,
+  ApplicationEvent,
+  ApplicationEventInput,
+  ApplicationInput,
   AuthResponse,
   CompanyListResponse,
   CompanyProfile,
+  GithubImportResult,
+  GithubRepoInput,
+  GithubReposResult,
   Invite,
   JDCompanyList,
   JDParseInput,
@@ -37,12 +44,14 @@ import type {
   SignupResponse,
   TargetsResponse,
   TailorGenerateInput,
+  TrackerResponse,
   TailorGenerateResult,
   TailorPreview,
   UploadDetail,
   UploadImportInput,
   UploadImportResult,
   UploadList,
+  UploadRecheckResult,
   User,
 } from "./types";
 
@@ -556,4 +565,127 @@ export async function deletePrepStory(
   return apiRequest<void>(`/api/prep/stories/${storyId}`, token, {
     method: "DELETE",
   });
+}
+
+export async function fetchTracker(token: string): Promise<TrackerResponse> {
+  return apiRequest<TrackerResponse>("/api/tracker", token, {
+    method: "GET",
+  });
+}
+
+export async function createApplication(
+  token: string,
+  payload: ApplicationInput,
+): Promise<Application> {
+  return apiRequest<Application>("/api/tracker/applications", token, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateApplication(
+  token: string,
+  applicationId: string,
+  payload: Partial<ApplicationInput> & { stage?: Application["stage"] },
+): Promise<Application> {
+  return apiRequest<Application>(
+    `/api/tracker/applications/${applicationId}`,
+    token,
+    {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    },
+  );
+}
+
+export async function deleteApplication(
+  token: string,
+  applicationId: string,
+): Promise<void> {
+  return apiRequest<void>(
+    `/api/tracker/applications/${applicationId}`,
+    token,
+    { method: "DELETE" },
+  );
+}
+
+export async function createApplicationEvent(
+  token: string,
+  applicationId: string,
+  payload: ApplicationEventInput,
+): Promise<ApplicationEvent> {
+  return apiRequest<ApplicationEvent>(
+    `/api/tracker/applications/${applicationId}/events`,
+    token,
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    },
+  );
+}
+
+export async function updateApplicationEvent(
+  token: string,
+  eventId: string,
+  payload: Partial<ApplicationEventInput> & { completed?: boolean },
+): Promise<ApplicationEvent> {
+  return apiRequest<ApplicationEvent>(`/api/tracker/events/${eventId}`, token, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteApplicationEvent(
+  token: string,
+  eventId: string,
+): Promise<void> {
+  return apiRequest<void>(`/api/tracker/events/${eventId}`, token, {
+    method: "DELETE",
+  });
+}
+
+export async function deleteAccount(
+  token: string,
+  code: string,
+  confirmHandle: string,
+): Promise<void> {
+  return apiRequest<void>("/api/account", token, {
+    method: "DELETE",
+    body: JSON.stringify({ code, confirm_handle: confirmHandle }),
+  });
+}
+
+export async function fetchGithubRepos(
+  token: string,
+  username: string,
+): Promise<GithubReposResult> {
+  return apiRequest<GithubReposResult>(
+    `/api/github/repos?username=${encodeURIComponent(username)}`,
+    token,
+    { method: "GET" },
+  );
+}
+
+export async function importGithubRepos(
+  token: string,
+  items: GithubRepoInput[],
+): Promise<GithubImportResult> {
+  return apiRequest<GithubImportResult>("/api/github/import", token, {
+    method: "POST",
+    body: JSON.stringify({ items }),
+  });
+}
+
+export async function recheckUpload(
+  token: string,
+  uploadId: string,
+): Promise<UploadRecheckResult> {
+  return apiRequest<UploadRecheckResult>(
+    `/api/uploads/${encodeURIComponent(uploadId)}/recheck`,
+    token,
+    {
+      method: "POST",
+      body: JSON.stringify({ consent: true, provider: "auto" }),
+    },
+  );
 }

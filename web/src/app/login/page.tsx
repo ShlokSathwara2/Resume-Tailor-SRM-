@@ -17,6 +17,7 @@ type LoginPageProps = {
   searchParams: Promise<{
     next?: string | string[];
     expired?: string | string[];
+    deleted?: string | string[];
   }>;
 };
 
@@ -40,6 +41,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
   const next = safeNext(first(params.next));
   const expired = first(params.expired) === "1";
+  const deleted = first(params.deleted) === "1";
 
   let authenticatedUser: Awaited<ReturnType<typeof fetchCurrentUser>> | null =
     null;
@@ -61,7 +63,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       title="Sign in"
       subtitle="No email. No password. Use your handle and six-digit code."
     >
-      <LoginForm next={next} expired={expired} />
+      <LoginForm next={next} expired={expired} deleted={deleted} />
     </AuthShell>
   );
 }

@@ -7,9 +7,13 @@ import type {
   ResumeKind,
   UploadDetail,
   UploadDraftItem,
+  UploadRecheckResult,
 } from "@/lib/types";
 
-import { importReviewedItemsAction } from "../../upload-actions";
+import {
+  importReviewedItemsAction,
+  recheckUploadAction,
+} from "../../upload-actions";
 
 type Draft = {
   include: boolean;
@@ -66,14 +70,89 @@ function splitLines(value: string): string[] {
     .filter(Boolean);
 }
 
+function RecheckPanel({
+  uploadId,
+  onResult,
+}: {
+  uploadId: string;
+  onResult: (result: UploadRecheckResult) => void;
+}) {
+  const [consent, setConsent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+
+  function run() {
+    setError(null);
+    start(async () => {
+      const response = await recheckUploadAction(uploadId);
+      if (response.error || !response.result) {
+        setError(response.error ?? "The AI review returned no draft.");
+        return;
+      }
+      onResult(response.result);
+    });
+  }
+
+  return (
+    <details className="group rounded-2xl border border-violet-300/15 bg-violet-300/[0.03] px-4 py-3">
+      <summary className="cursor-pointer text-[11px] font-medium text-violet-100/60 transition hover:text-violet-50">
+        Optional: re-check this draft with AI
+      </summary>
+      <p className="mt-3 text-[11px] leading-5 text-white/40">
+        Sends the extracted text to this deployment&apos;s configured AI
+        provider (Gemini or Groq). The response replaces the draft on this
+        screen only; nothing is saved until you review and import it. AI output
+        can be wrong or invent details, so compare every field with your file.
+      </p>
+      <label className="mt-3 flex items-start gap-2 text-[11px] leading-5 text-white/50">
+        <input
+          type="checkbox"
+          className="mt-0.5 h-4 w-4 accent-violet-400"
+          checked={consent}
+          onChange={(event) => setConsent(event.target.checked)}
+        />
+        I understand the extracted resume text will leave this app for the
+        configured AI provider.
+      </label>
+      {error ? (
+        <p
+          role="alert"
+          className="mt-3 rounded-lg border border-rose-400/20 bg-rose-400/10 px-3 py-2 text-[11px] text-rose-200"
+        >
+          {error}
+        </p>
+      ) : null}
+      <div className="mt-3">
+        <button
+          type="button"
+          onClick={run}
+          disabled={!consent || pending}
+          className="rounded-full border border-violet-300/25 bg-violet-300/[0.08] px-4 py-2 text-[11px] font-semibold text-violet-100 transition hover:border-violet-200/45 hover:bg-violet-300/[0.14] disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          {pending ? "AI is reading the file…" : "Re-check with AI"}
+        </button>
+      </div>
+    </details>
+  );
+}
+
 export function UploadReview({ upload }: { upload: UploadDetail }) {
   const parsedItems = upload.parsed.items ?? [];
   const warnings = upload.parsed.warnings ?? [];
   const skills = upload.parsed.skills ?? [];
   const [drafts, setDrafts] = useState<Draft[]>(parsedItems.map(toDraft));
   const [error, setError] = useState<string | null>(null);
+  const [aiNotes, setAiNotes] = useState<string[]>([]);
+  const [aiProvider, setAiProvider] = useState<string | null>(null);
   const [pending, startImport] = useTransition();
   const selectedCount = drafts.filter((draft) => draft.include).length;
+
+  function applyRecheck(result: UploadRecheckResult) {
+    setDrafts(result.items.map(toDraft));
+    setAiNotes(result.notes);
+    setAiProvider(result.provider);
+    setError(null);
+  }
 
   function update(index: number, patch: Partial<Draft>) {
     setDrafts((current) =>
@@ -131,18 +210,36 @@ export function UploadReview({ upload }: { upload: UploadDetail }) {
 
   if (!drafts.length) {
     return (
-      <div className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] px-4 py-4 text-sm leading-6 text-amber-100/75">
-        No sections were detected in this file. Add your items manually in the{" "}
-        <a href="/resume#resume-editor" className="underline underline-offset-2">
-          master resume editor
-        </a>
-        . The extracted text is shown below so you can copy from it.
+      <div className="space-y-4">
+        <RecheckPanel uploadId={upload.id} onResult={applyRecheck} />
+        <div className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.06] px-4 py-4 text-sm leading-6 text-amber-100/75">
+          No sections were detected in this file. Add your items manually in the{" "}
+          <a href="/resume#resume-editor" className="underline underline-offset-2">
+            master resume editor
+          </a>
+          , or use the optional AI re-check above to produce a draft you can
+          review. The extracted text is shown below so you can copy from it.
+        </div>
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
+      <RecheckPanel uploadId={upload.id} onResult={applyRecheck} />
+
+      {aiProvider ? (
+        <div className="rounded-2xl border border-violet-300/20 bg-violet-300/[0.05] px-4 py-3 text-[11px] leading-5 text-violet-100/60">
+          <p className="font-medium text-violet-100/80">
+            Draft replaced by the {aiProvider} re-check.
+          </p>
+          {aiNotes.map((note) => (
+            <p key={note} className="mt-1">
+              {note}
+            </p>
+          ))}
+        </div>
+      ) : null}
       {warnings.length ? (
         <ul className="space-y-2 rounded-2xl border border-amber-300/20 bg-amber-300/[0.05] px-4 py-3 text-[11px] leading-5 text-amber-100/65">
           {warnings.map((warning) => (
