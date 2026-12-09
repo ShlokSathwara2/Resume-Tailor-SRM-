@@ -372,7 +372,7 @@ function Results({ data }: { data: JDParseResponse }) {
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent" />
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="eyebrow">Live JD read · Phase 4</p>
+            <p className="eyebrow">Live JD read</p>
             <h2 className="mt-1 max-w-2xl text-2xl font-semibold tracking-tight text-white">
               {parse.title ?? "Untitled role"}
             </h2>
@@ -470,7 +470,7 @@ function EmptyState() {
   return (
     <div className="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-8">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-300/40 to-transparent" />
-      <p className="eyebrow">Phase 4 · Live JD</p>
+      <p className="eyebrow">Live JD</p>
       <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">
         Paste the posting. See the delta.
       </h2>

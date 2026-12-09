@@ -83,7 +83,7 @@ export default async function ResumePage({ searchParams }: ResumePageProps) {
           <span aria-hidden="true" className="page-intro__beam" />
           <span aria-hidden="true" className="page-intro__orbit" />
           <div>
-            <p className="eyebrow">Master resume · Phase 1</p>
+            <p className="eyebrow">Master resume</p>
             <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
               One proof bank.{" "}
               <span className="text-gradient">Every version of you.</span>

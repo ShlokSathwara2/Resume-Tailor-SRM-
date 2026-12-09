@@ -146,7 +146,7 @@ export function RewritePanel({
       >
         <header className="flex items-start justify-between gap-4 border-b border-white/[0.08] px-5 py-4">
           <div className="min-w-0">
-            <p className="eyebrow">Phase 6 · Rewrite preview</p>
+            <p className="eyebrow">Rewrite preview</p>
             <h2
               id={titleId}
               className="mt-1 truncate text-lg font-semibold tracking-tight text-white"

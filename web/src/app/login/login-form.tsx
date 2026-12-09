@@ -90,7 +90,7 @@ export function LoginForm({
           required
           minLength={3}
           maxLength={32}
-          pattern="[a-z0-9][a-z0-9_-]{2,31}"
+          pattern="[a-z0-9][a-z0-9_\-]{2,31}"
           title="3–32 characters: lowercase letters, numbers, underscores or hyphens, starting with a letter or number."
           value={handle}
           onChange={(event) => setHandle(event.target.value.toLowerCase())}

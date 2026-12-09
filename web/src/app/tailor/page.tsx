@@ -100,7 +100,7 @@ export default async function TailorPage({ searchParams }: TailorPageProps) {
         <span aria-hidden="true" className="page-intro__beam" />
         <span aria-hidden="true" className="page-intro__orbit" />
         <div>
-          <p className="eyebrow">Phases 5–7 · Rank, rewrite & export</p>
+          <p className="eyebrow">Rank, rewrite & export</p>
           <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Pick a company.{" "}
             <span className="text-gradient">

@@ -55,7 +55,7 @@ export default async function TargetsPage() {
           <span aria-hidden="true" className="page-intro__beam" />
           <span aria-hidden="true" className="page-intro__orbit" />
           <div>
-            <p className="eyebrow">Targets · Phase 3</p>
+            <p className="eyebrow">Targets</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
               Eligibility first.{" "}
               <span className="text-gradient">Then priority.</span>

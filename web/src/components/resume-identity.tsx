@@ -54,7 +54,7 @@ export function ResumeIdentity({ profile }: { profile: Profile }) {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent" />
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="eyebrow">Resume identity · Phase 7</p>
+          <p className="eyebrow">Resume identity</p>
           <h2 className="mt-1 text-xl font-semibold tracking-tight text-white">
             What the exported file says about you
           </h2>

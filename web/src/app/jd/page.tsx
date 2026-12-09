@@ -52,7 +52,7 @@ export default async function JdPage({ searchParams }: JdPageProps) {
         <span aria-hidden="true" className="page-intro__beam" />
         <span aria-hidden="true" className="page-intro__orbit" />
         <div>
-          <p className="eyebrow">Phase 4 · Live job descriptions</p>
+          <p className="eyebrow">Live job descriptions</p>
           <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Read the posting.{" "}
             <span className="text-gradient">See the delta.</span>

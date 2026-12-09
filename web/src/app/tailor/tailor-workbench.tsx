@@ -252,7 +252,7 @@ export function TailorWorkbench({
     return (
       <div className="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-8">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-300/40 to-transparent" />
-        <p className="eyebrow">Phases 5–7 · Tailor, rewrite & export</p>
+        <p className="eyebrow">Tailor, rewrite & export</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">
           Select a company to build a preview
         </h2>
@@ -330,7 +330,7 @@ export function TailorWorkbench({
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent" />
         <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
           <div className="min-w-0">
-            <p className="eyebrow">Tailoring workbench · Phases 5–7</p>
+            <p className="eyebrow">Tailoring workbench</p>
             <h2 className="mt-1 max-w-2xl text-2xl font-semibold tracking-tight text-white">
               {preview.company.name}
             </h2>

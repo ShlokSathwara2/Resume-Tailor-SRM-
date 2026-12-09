@@ -106,7 +106,7 @@ export default async function HelpPage() {
           <div className="flex flex-wrap items-center gap-2">
             <p className="eyebrow">Help · field guide</p>
             <span className="rounded-full border border-violet-300/20 bg-violet-300/[0.07] px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-violet-200/80">
-              Phase 9 · multi-user
+              Multi-user
             </span>
           </div>
           <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">

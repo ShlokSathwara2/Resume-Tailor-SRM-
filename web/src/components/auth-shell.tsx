@@ -73,7 +73,7 @@ export function AuthShell({
         <span aria-hidden="true" className="text-white/10">
           /
         </span>
-        <span>Resume Tailor · Phase 9 · Built for SRMIST KTR CSE</span>
+        <span>Resume Tailor · Built for SRMIST KTR CSE</span>
       </footer>
     </main>
   );

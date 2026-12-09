@@ -57,7 +57,7 @@ export default async function PrepPage({ searchParams }: PrepPageProps) {
         <span aria-hidden="true" className="page-intro__orbit" />
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="eyebrow">Prep · Phase 8</p>
+            <p className="eyebrow">Prep</p>
             <span className="rounded-full border border-violet-300/20 bg-violet-300/[0.07] px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-violet-200/80">
               progress + plan + proof
             </span>

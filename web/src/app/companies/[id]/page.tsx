@@ -59,7 +59,7 @@ export default async function CompanyDossierPage({
         <div className="mt-5 flex flex-col gap-5 border-b border-white/[0.07] pb-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <p className="eyebrow">Company dossier · Phases 2–8</p>
+              <p className="eyebrow">Company dossier</p>
               <span
                 className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${
                   tierStyles[profile.tier] ?? tierStyles[3]

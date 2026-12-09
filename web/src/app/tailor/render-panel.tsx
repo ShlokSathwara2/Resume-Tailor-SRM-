@@ -333,7 +333,7 @@ export function RenderPanel({
       >
         <header className="flex items-start justify-between gap-4 border-b border-white/[0.08] px-5 py-4">
           <div className="min-w-0">
-            <p className="eyebrow">Phase 7 · ATS export</p>
+            <p className="eyebrow">ATS export</p>
             <h2
               id={titleId}
               className="mt-1 truncate text-lg font-semibold tracking-tight text-white"
