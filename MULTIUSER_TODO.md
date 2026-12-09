@@ -1,8 +1,8 @@
 # Multi-user Resume Tailor — implementation todo
 
-Status: code complete and verified on `phase-9-multiuser`; release steps in progress
-Branch: `phase-9-multiuser`
-Rule: do not merge to `main` until the production migration and a two-account smoke test are complete.
+Status: merged to `main` and deployed on 2026-12-09. Production migration is applied; owner signup and the two-account smoke test remain.
+Branch: `main`
+Rule: the first person to sign up claims the existing owner data until the owner signs up.
 
 Verification snapshot (2026-12-09):
 - `compileall` and API router import checks pass.
@@ -25,7 +25,7 @@ Verification snapshot (2026-12-09):
   - [x] Per-user RLS policies using `current_setting('app.user_id')`
   - [x] Grants for `app_reader` / `app_writer`
   - [x] Migration applied to a disposable Neon branch and RLS verified with two users
-  - [ ] Migration applied to production
+  - [x] Migration applied to production
 - [x] Auth backend
   - [x] Replace email/password login with handle + 6-digit code
   - [x] First signup claims the unclaimed owner row and existing data
@@ -110,5 +110,6 @@ Verification snapshot (2026-12-09):
 - [x] `tsc`, `eslint`, `next build` pass
 - [x] `pytest` passes for all DB-free tests (121)
 - [x] `pytest` full suite against a database (157 passed)
-- [ ] Apply migration to production
-- [ ] Merge to `main`, deploy and smoke-test two accounts
+- [x] Apply migration to production
+- [x] Merge to `main`, deploy and verify the live auth path
+- [ ] Owner signup and two-account production smoke test

@@ -1,6 +1,8 @@
 # Multi-user setup and operation
 
-Status: branch `phase-9-multiuser`. Migration `010_multiuser.sql` is tested on a disposable Neon branch; it is **not** applied to production yet.
+Status: **deployed to production on 2026-12-09**. Migration `010_multiuser.sql` is applied to the production Neon branch, and `main` is live on Vercel. The owner account is still unclaimed.
+
+> **Claim the owner account now.** The first signup claims the existing profile, master resume and Prep data. Until the owner signs up, anyone who reaches `/signup` can claim that row. Sign up at <https://resume-tailor-srm.vercel.app/signup> before sharing the link, and save the recovery code shown once.
 
 ## Before deploying
 
@@ -71,11 +73,14 @@ regeneration. RLS was also verified manually on `br-misty-hall-bdgbggrt`.
 
 ## Release checklist
 
-- [ ] Apply migration `010` to production.
-- [ ] Deploy API and web together.
+- [x] Apply migration `010` to production.
+- [x] Deploy API and web together.
+- [x] Verify production RLS: owner context sees 20 resume items and 1 profile; another user context and the unscoped reader see zero; `app_reader` cannot read `users`.
+- [x] Verify the live login server action reaches the API and returns `Invalid handle or code.` for an unknown handle.
+- [x] Verify `/help`, `/resume`, `/account` and `/onboarding` redirect to login without a session.
 - [ ] Sign up the owner and confirm existing data is claimed.
 - [ ] Generate an invite, sign up a second account and confirm isolation in profile, master resume, uploads, saved resumes, JD parses and Prep.
 - [ ] Upload and review a PDF and a DOCX with the second account.
 - [ ] Generate a light edit and a rebuild, download both formats, then edit the master resume and re-download to confirm the saved copies are unchanged.
 - [ ] Delete a saved copy and an upload; confirm the master resume and other user's data are unaffected.
-- [ ] Expire the disposable Neon branch.
+- [ ] Expire the disposable Neon branches `br-misty-hall-bdgbggrt` and `br-plain-bar-bdfekucb`; keep `pre-phase9-backup-20261209` until the smoke test passes.
