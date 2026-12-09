@@ -38,11 +38,11 @@ def _role_cycle(cycle: str) -> str | None:
 @router.get("", response_model=TargetsResponse)
 async def list_targets(
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> TargetsResponse:
     db: Database = request.app.state.db
-    async with db.connection() as conn:
-        profile_row = await fetch_profile(conn)
+    async with db.user_connection(user.id) as conn:
+        profile_row = await fetch_profile(conn, user.id)
         companies = await (
             await conn.execute(
                 """
@@ -97,8 +97,8 @@ async def list_targets(
                 """
             )
         ).fetchall()
-        resume_levels = await fetch_resume_levels(conn)
-        tracked_levels = await fetch_tracked_levels(conn)
+        resume_levels = await fetch_resume_levels(conn, user.id)
+        tracked_levels = await fetch_tracked_levels(conn, user.id)
 
     profile = dict(profile_row) if profile_row else {}
     companies_by_id = {row["id"]: row for row in companies}

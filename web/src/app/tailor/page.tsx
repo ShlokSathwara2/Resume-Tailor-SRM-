@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { DashboardShell } from "@/components/dashboard-shell";
@@ -7,10 +8,12 @@ import {
   fetchJdCompanies,
   fetchProfile,
   fetchTailorPreview,
+  fetchUploads,
 } from "@/lib/api";
-import { getSessionToken, readEmailFromToken } from "@/lib/session";
+import { getSessionToken, readUserFromToken } from "@/lib/session";
 import type { TailorPreview } from "@/lib/types";
 
+import { GeneratePanel } from "./generate-panel";
 import { TailorWorkbench } from "./tailor-workbench";
 
 export const metadata: Metadata = {
@@ -37,10 +40,12 @@ export default async function TailorPage({ searchParams }: TailorPageProps) {
 
   let companies;
   let profile;
+  let uploads;
   try {
-    [companies, profile] = await Promise.all([
+    [companies, profile, uploads] = await Promise.all([
       fetchJdCompanies(token),
       fetchProfile(token),
+      fetchUploads(token),
     ]);
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
@@ -63,7 +68,7 @@ export default async function TailorPage({ searchParams }: TailorPageProps) {
 
   const pageBudget = requestedPages === "2" ? 2 : 1;
 
-  const email = readEmailFromToken(token);
+  const user = readUserFromToken(token);
 
   let preview: TailorPreview | null = null;
   let previewError: string | null = null;
@@ -90,7 +95,7 @@ export default async function TailorPage({ searchParams }: TailorPageProps) {
   }
 
   return (
-    <DashboardShell email={email} current="tailor">
+    <DashboardShell user={user} current="tailor">
       <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <p className="eyebrow">Phases 5–7 · Rank, rewrite & export</p>
@@ -132,6 +137,17 @@ export default async function TailorPage({ searchParams }: TailorPageProps) {
       </div>
 
       <div className="mt-7">
+        <GeneratePanel
+          companies={companies.items}
+          uploads={uploads.items}
+          initialCompanyId={initialCompanyId}
+          initialJdId={requestedJd || undefined}
+          initialPageBudget={pageBudget}
+          identityReady={Boolean(profile.full_name?.trim() && profile.email?.trim())}
+        />
+      </div>
+
+      <div className="mt-7">
         <TailorWorkbench
           companies={companies.items}
           initialCompanyId={initialCompanyId}
@@ -146,8 +162,15 @@ export default async function TailorPage({ searchParams }: TailorPageProps) {
       <p className="mt-10 border-t border-white/[0.06] pt-5 text-[11px] leading-5 text-white/25">
         Exports are generated on demand and are never written to your master
         resume. Locked rewrites are re-checked by the server before they reach a
-        file; unlocked drafts and blocked suggestions are ignored. Importing an
-        existing resume is deferred to a later phase.
+        file; unlocked drafts and blocked suggestions are ignored. Existing
+        resumes can be imported from the{" "}
+        <Link
+          href="/resume"
+          className="underline underline-offset-2 hover:text-white/50"
+        >
+          master resume page
+        </Link>{" "}
+        for use as a light-edit source.
       </p>
     </DashboardShell>
   );

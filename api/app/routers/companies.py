@@ -332,10 +332,10 @@ async def list_companies(
 async def get_company_profile(
     company_id: UUID,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> CompanyProfileOut:
     db: Database = request.app.state.db
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         company = await (
             await conn.execute(
                 """
@@ -425,17 +425,21 @@ async def get_company_profile(
                 (company_id,),
             )
         ).fetchall()
-        resume_levels = await fetch_resume_levels(conn)
-        tracked_levels = await fetch_tracked_levels(conn)
+        resume_levels = await fetch_resume_levels(conn, user.id)
+        tracked_levels = await fetch_tracked_levels(conn, user.id)
         resume_skill_rows = await (
             await conn.execute(
                 """
                 select ri.id::text as item_id, ri.kind, ri.title,
                        ri.organization, ri.bullets, ris.skill_id, ris.level
                 from resume_items ri
-                join resume_item_skills ris on ris.resume_item_id = ri.id
+                join resume_item_skills ris
+                    on ris.resume_item_id = ri.id
+                   and ris.user_id = ri.user_id
+                where ri.user_id = %s
                 order by ri.kind asc, ri.sort_order asc, ri.created_at asc
-                """
+                """,
+                (user.id,),
             )
         ).fetchall()
         linked_story_rows = await (
@@ -448,20 +452,24 @@ async def get_company_profile(
                            then ri.bullets[st.bullet_index + 1]
                        end as resume_bullet
                 from prep_stories st
-                left join resume_items ri on ri.id = st.resume_item_id
-                where st.company_id = %s
-                   or exists (
-                       select 1
-                       from unnest(st.tags) as tag
-                       where lower(tag) = lower(%s)
-                   )
+                left join resume_items ri
+                    on ri.id = st.resume_item_id and ri.user_id = st.user_id
+                where st.user_id = %s
+                  and (
+                    st.company_id = %s
+                    or exists (
+                        select 1
+                        from unnest(st.tags) as tag
+                        where lower(tag) = lower(%s)
+                    )
+                  )
                 order by st.created_at desc
                 limit 10
                 """,
-                (company_id, company["name"]),
+                (user.id, company_id, company["name"]),
             )
         ).fetchall()
-        applicant = await fetch_profile(conn)
+        applicant = await fetch_profile(conn, user.id)
 
     items = _build_resume_items(resume_skill_rows)
     skills: list[CompanySkillOut] = []

@@ -38,18 +38,20 @@ async def _skill_lexicon(db: Database) -> set[str]:
 async def rewrite_preview(
     payload: RewritePreviewIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> RewritePreviewOut:
     """Suggest bullet rewrites for one item. Read-only: nothing is persisted."""
     db: Database = request.app.state.db
     settings = request.app.state.settings
 
-    items = await fetch_items(db, payload.item_id)
+    items = await fetch_items(db, user.id, payload.item_id)
     if not items:
         raise HTTPException(status_code=404, detail="Resume item not found")
     item = items[0].model_dump()
 
-    context = await load_tailor_context(db, str(payload.company_id), payload.jd_id)
+    context = await load_tailor_context(
+        db, user.id, str(payload.company_id), payload.jd_id
+    )
     comparison = context["comparison"]
 
     result = await rewrite_item_bullets(

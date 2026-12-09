@@ -31,13 +31,7 @@ function SubmitButton() {
   );
 }
 
-export function ResumeIdentity({
-  profile,
-  email,
-}: {
-  profile: Profile;
-  email: string;
-}) {
+export function ResumeIdentity({ profile }: { profile: Profile }) {
   const router = useRouter();
   const initialState: IdentityActionState = {};
   const [state, formAction] = useActionState(saveIdentityAction, initialState);
@@ -66,8 +60,8 @@ export function ResumeIdentity({
           </h2>
           <p className="mt-1 max-w-2xl text-xs leading-5 text-white/40">
             These fields are printed on tailored PDFs and DOCX files. The
-            filename uses your full name; the email comes from your login. Leave
-            anything you do not want on the page blank.
+            filename uses your full name. The email is your contact email, not a
+            sign-in credential. Leave anything you do not want on the page blank.
           </p>
         </div>
         <div className="rounded-xl border border-white/[0.08] bg-black/20 px-3 py-2 text-right">
@@ -119,14 +113,15 @@ export function ResumeIdentity({
             />
           </label>
           <label className={labelClass}>
-            Email (from login)
+            Contact email
             <input
-              className={`${fieldClass} mt-1.5 cursor-not-allowed opacity-60`}
+              className={`${fieldClass} mt-1.5`}
+              name="email"
               type="email"
-              value={email}
-              readOnly
-              tabIndex={-1}
-              aria-readonly="true"
+              maxLength={320}
+              autoComplete="email"
+              defaultValue={profile.email ?? ""}
+              placeholder="you@example.com"
             />
           </label>
           <label className={labelClass}>
@@ -190,8 +185,8 @@ export function ResumeIdentity({
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-2xl text-[11px] leading-5 text-white/30">
-            A full name is required before building a resume. Email and phone
-            are never invented; blank fields are left off the page.
+            A full name is required before building a resume. Contact email and
+            phone are never invented; blank fields are left off the page.
           </p>
           <SubmitButton />
         </div>

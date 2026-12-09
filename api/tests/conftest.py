@@ -1,16 +1,25 @@
 from __future__ import annotations
 
 import os
+from uuid import UUID
 
 import pytest
 from argon2 import PasswordHasher
 from fastapi.testclient import TestClient
 
+from app.auth import AuthenticatedUser, create_access_token
 from app.config import Settings
 from app.factory import create_app
 
 TEST_PASSWORD = "correct-horse-battery-staple"
 TEST_EMAIL = "test@example.com"
+TEST_USER_ID = UUID("00000000-0000-0000-0000-000000000001")
+TEST_USER = AuthenticatedUser(
+    id=TEST_USER_ID,
+    handle="owner",
+    display_name="Owner",
+    is_owner=True,
+)
 
 
 @pytest.fixture(scope="session")
@@ -43,11 +52,6 @@ def client(settings: Settings):
 
 
 @pytest.fixture(scope="session")
-def auth_headers(client: TestClient) -> dict[str, str]:
-    response = client.post(
-        "/api/auth/login",
-        json={"email": TEST_EMAIL, "password": TEST_PASSWORD},
-    )
-    assert response.status_code == 200, response.text
-    token = response.json()["access_token"]
+def auth_headers(settings: Settings) -> dict[str, str]:
+    token, _ttl = create_access_token(settings, TEST_USER)
     return {"Authorization": f"Bearer {token}"}

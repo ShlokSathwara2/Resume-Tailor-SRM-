@@ -6,8 +6,10 @@ import { ResumeIdentity } from "@/components/resume-identity";
 import { ResumeItems } from "@/components/resume-items";
 import { ResumeReadiness } from "@/components/resume-readiness";
 import { ResumeSkills } from "@/components/resume-skills";
-import { ApiError, fetchProfile, fetchResume } from "@/lib/api";
-import { getSessionToken, readEmailFromToken } from "@/lib/session";
+import { ApiError, fetchProfile, fetchResume, fetchUploads } from "@/lib/api";
+import { getSessionToken, readUserFromToken } from "@/lib/session";
+
+import { ResumeUploadPanel } from "./upload-panel";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -28,16 +30,22 @@ function Stat({ label, value }: { label: string; value: string | number }) {
   );
 }
 
-export default async function ResumePage() {
+type ResumePageProps = {
+  searchParams: Promise<{ imported?: string | string[] }>;
+};
+
+export default async function ResumePage({ searchParams }: ResumePageProps) {
   const token = await getSessionToken();
   if (!token) redirect("/login");
 
   let data;
   let profile;
+  let uploads;
   try {
-    [data, profile] = await Promise.all([
+    [data, profile, uploads] = await Promise.all([
       fetchResume(token),
       fetchProfile(token),
+      fetchUploads(token),
     ]);
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
@@ -46,7 +54,13 @@ export default async function ResumePage() {
     throw error;
   }
 
-  const email = readEmailFromToken(token);
+  const params = await searchParams;
+  const importedRaw = Array.isArray(params.imported)
+    ? params.imported[0]
+    : params.imported;
+  const importedCount = Number.parseInt(importedRaw ?? "", 10);
+
+  const user = readUserFromToken(token);
   const activeArchetypes = data.archetypes.filter(
     (archetype) => archetype.active,
   );
@@ -63,7 +77,7 @@ export default async function ResumePage() {
   );
 
   return (
-    <DashboardShell email={email} current="resume">
+    <DashboardShell user={user} current="resume">
         <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <p className="eyebrow">Master resume · Phase 1</p>
@@ -87,8 +101,20 @@ export default async function ResumePage() {
           </div>
         </div>
 
+        {Number.isFinite(importedCount) && importedCount > 0 ? (
+          <div className="mt-5 rounded-2xl border border-emerald-300/20 bg-emerald-300/[0.06] px-4 py-3 text-sm leading-6 text-emerald-100/75">
+            Imported {importedCount} reviewed item
+            {importedCount === 1 ? "" : "s"}. Add the skills each item proves and
+            check any metrics before tailoring.
+          </div>
+        ) : null}
+
+        <div className="mt-7">
+          <ResumeUploadPanel uploads={uploads.items} />
+        </div>
+
         <div className="mt-9">
-          <ResumeIdentity profile={profile} email={email ?? ""} />
+          <ResumeIdentity profile={profile} />
         </div>
 
         <div className="mt-9">

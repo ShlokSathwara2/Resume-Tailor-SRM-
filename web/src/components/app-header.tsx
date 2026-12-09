@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import type { SessionUser } from "@/lib/types";
+
 import { BrandMark } from "./brand-mark";
 
 function IconCompanies({ className }: { className?: string }) {
@@ -105,6 +107,21 @@ function IconPrep({ className }: { className?: string }) {
   );
 }
 
+function IconHelp({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M9.6 9.2a2.5 2.5 0 1 1 3.6 2.25c-.75.4-1.2.88-1.2 1.7v.35"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <circle cx="12" cy="16.8" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
 function IconSignOut({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
@@ -117,10 +134,12 @@ function IconSignOut({ className }: { className?: string }) {
 const NAV_ITEMS = [
   { key: "companies", href: "/companies", label: "Companies", icon: IconCompanies },
   { key: "resume", href: "/resume", label: "Master resume", icon: IconResume },
+  { key: "resumes", href: "/resumes", label: "Saved", icon: IconResume },
   { key: "targets", href: "/targets", label: "Targets", icon: IconTargets },
   { key: "prep", href: "/prep", label: "Prep", icon: IconPrep },
   { key: "jd", href: "/jd", label: "Live JD", icon: IconLiveJd },
   { key: "tailor", href: "/tailor", label: "Tailor", icon: IconTailor },
+  { key: "help", href: "/help", label: "Help", icon: IconHelp },
 ] as const;
 
 export type CurrentPage = (typeof NAV_ITEMS)[number]["key"];
@@ -180,7 +199,7 @@ function NavTab({
       ref={linkRef}
       onFocus={onFocus}
       onBlur={onBlur}
-      className={`nav-icon group relative z-10 flex h-10 w-10 items-center justify-center rounded-xl outline-none transition duration-200 focus-visible:ring-2 focus-visible:ring-violet-300/50 ${
+      className={`nav-icon group relative z-10 flex h-9 w-9 items-center justify-center rounded-xl outline-none transition duration-200 focus-visible:ring-2 focus-visible:ring-violet-300/50 sm:h-10 sm:w-10 ${
         active
           ? "nav-icon--active text-white"
           : "text-white/40 hover:text-white/85"
@@ -206,11 +225,17 @@ function NavTab({
   );
 }
 
+function accountInitials(user: SessionUser): string {
+  const source = user.display_name.trim() || user.handle;
+  const parts = source.split(/\s+/).filter(Boolean);
+  return (parts[0]?.[0] ?? "?") + (parts[1]?.[0] ?? "");
+}
+
 export function AppHeader({
-  email,
-  current = "companies",
+  user,
+  current,
 }: {
-  email: string | null;
+  user: SessionUser | null;
   current?: CurrentPage;
 }) {
   const headerRef = useRef<HTMLElement | null>(null);
@@ -355,7 +380,7 @@ export function AppHeader({
             href="/companies"
             aria-label="Resume Tailor — go to the dashboard"
             title="Go to dashboard"
-            className="brand group flex min-w-0 items-center gap-2.5 rounded-xl px-1.5 py-1 outline-none transition focus-visible:ring-2 focus-visible:ring-violet-300/50"
+            className="brand group flex shrink-0 items-center gap-2.5 rounded-xl px-1.5 py-1 outline-none transition focus-visible:ring-2 focus-visible:ring-violet-300/50"
           >
             <span className="transition duration-300 group-hover:scale-105 group-active:scale-95">
               <BrandMark size="sm" />
@@ -406,14 +431,29 @@ export function AppHeader({
             ))}
           </nav>
 
-          <div className="ml-auto flex min-w-0 items-center gap-2">
-            {email ? (
-              <span className="hidden max-w-[200px] truncate text-[11px] text-white/30 lg:block">
-                {email}
-              </span>
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            {user ? (
+              <Link
+                href="/account"
+                title={`Account · @${user.handle}`}
+                className="group flex min-w-0 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-1.5 py-1.5 outline-none transition hover:border-white/20 hover:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-violet-300/50 sm:px-2"
+              >
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500/85 to-fuchsia-500/85 text-[9px] font-bold uppercase tracking-wide text-white shadow-[0_0_16px_rgba(168,85,247,0.25)]">
+                  {accountInitials(user)}
+                </span>
+                <span className="hidden min-w-0 flex-col leading-tight lg:flex">
+                  <span className="max-w-[140px] truncate text-[11px] font-medium text-white/75 group-hover:text-white">
+                    {user.display_name}
+                  </span>
+                  <span className="max-w-[140px] truncate text-[9px] text-white/30">
+                    @{user.handle}
+                  </span>
+                </span>
+              </Link>
             ) : null}
             <a
               href="/logout"
+              title="Sign out"
               className="signout-button inline-flex items-center gap-1.5 rounded-xl border border-rose-400/30 bg-rose-500/10 px-2.5 py-2 text-[11px] font-semibold text-rose-200 shadow-[0_0_20px_rgba(244,63,94,0.12)] outline-none transition hover:border-rose-300/50 hover:bg-rose-500/20 hover:text-white focus-visible:ring-2 focus-visible:ring-rose-300/50 sm:px-3.5"
             >
               <IconSignOut className="h-3.5 w-3.5" />

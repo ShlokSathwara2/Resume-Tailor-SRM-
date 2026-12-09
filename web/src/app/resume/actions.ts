@@ -207,8 +207,13 @@ export async function saveIdentityAction(
           "Add your full name. It is printed on the resume and used in the filename.",
       };
     }
+    const email = text(formData, "email");
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return { error: "Contact email must be a valid email address." };
+    }
     payload = {
       full_name: fullName,
+      email: email || null,
       phone: text(formData, "phone") || null,
       location: text(formData, "location") || null,
       github_url: optionalUrl(formData, "github_url", "GitHub URL"),

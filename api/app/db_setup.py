@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MIGRATIONS_DIR = ROOT / "db" / "migrations"
 SEED_DIR = ROOT / "db" / "seed"
 COMPANY_NAMESPACE = uuid.UUID("6f6f6c4e-2f5f-4f8e-9d5a-1b2c3d4e5f60")
+OWNER_USER_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
 
 
 def company_id(slug: str) -> uuid.UUID:
@@ -435,17 +436,18 @@ def seed_database(conninfo: str) -> None:
                 row = conn.execute(
                     """
                     insert into resume_items
-                        (seed_key, kind, title, organization, location,
+                        (user_id, seed_key, kind, title, organization, location,
                          start_date, end_date, is_current, summary, bullets,
                          tags, url, metric, metric_how_measured, metric_link,
                          sort_order)
                     values
-                        (%s, %s, %s, %s, %s, %s::date, %s::date, %s, %s,
+                        (%s, %s, %s, %s, %s, %s, %s::date, %s::date, %s, %s,
                          %s::text[], %s::text[], %s, %s, %s, %s, %s)
                     on conflict (seed_key) do nothing
                     returning id
                     """,
                     (
+                        OWNER_USER_ID,
                         item["seed_key"],
                         item["kind"],
                         item["title"],
@@ -470,7 +472,7 @@ def seed_database(conninfo: str) -> None:
                 inserted_items += 1
                 item_id = row[0]
                 skill_rows = [
-                    (item_id, skill_id, level)
+                    (OWNER_USER_ID, item_id, skill_id, level)
                     for skill_id, level in item["skills"].items()
                 ]
                 if skill_rows:
@@ -478,8 +480,8 @@ def seed_database(conninfo: str) -> None:
                         conn,
                         """
                         insert into resume_item_skills
-                            (resume_item_id, skill_id, level)
-                        values (%s, %s, %s::smallint)
+                            (user_id, resume_item_id, skill_id, level)
+                        values (%s, %s, %s, %s::smallint)
                         on conflict (resume_item_id, skill_id) do nothing
                         """,
                         skill_rows,

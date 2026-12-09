@@ -2,7 +2,12 @@
 
 import { redirect } from "next/navigation";
 
-import { ApiError, buildTailoredResume, previewRewrite } from "@/lib/api";
+import {
+  ApiError,
+  buildTailoredResume,
+  generateTailoredResumes,
+  previewRewrite,
+} from "@/lib/api";
 import { getSessionToken } from "@/lib/session";
 import type {
   RenderBulletInput,
@@ -21,6 +26,10 @@ export type RewriteActionState = {
 export type RenderActionState = {
   error?: string;
   data?: RenderResult;
+};
+
+export type GenerateActionState = {
+  error?: string;
 };
 
 function text(formData: FormData, name: string): string {
@@ -116,6 +125,57 @@ function parseRenderInput(raw: string): RenderInput | null {
     page_budget: pageBudget,
     items: normalizedItems,
   };
+}
+
+export async function generateResumesAction(
+  _previous: GenerateActionState,
+  formData: FormData,
+): Promise<GenerateActionState> {
+  const token = await getSessionToken();
+  if (!token) redirect("/login?next=/tailor");
+
+  const companyId = text(formData, "company_id");
+  const jdId = text(formData, "jd_id");
+  const source = text(formData, "source") === "upload" ? "upload" : "master";
+  const sourceUploadId = text(formData, "source_upload_id");
+  const prompt = text(formData, "prompt");
+  const pageBudget = text(formData, "page_budget") === "2" ? 2 : 1;
+
+  if (!companyId) {
+    return { error: "Choose a company from the search results." };
+  }
+  if (source === "upload" && !sourceUploadId) {
+    return { error: "Choose an uploaded resume, or switch the source to master." };
+  }
+
+  let result;
+  try {
+    result = await generateTailoredResumes(token, {
+      company_id: companyId,
+      page_budget: pageBudget,
+      source,
+      ...(jdId ? { jd_id: jdId } : {}),
+      ...(sourceUploadId && source === "upload"
+        ? { source_upload_id: sourceUploadId }
+        : {}),
+      ...(prompt ? { prompt } : {}),
+    });
+  } catch (error) {
+    if (error instanceof ApiError) {
+      if (error.status === 401) redirect("/logout?expired=1");
+      return { error: error.message };
+    }
+    return {
+      error:
+        "The tailor service could not be reached. Nothing was saved - try again.",
+    };
+  }
+
+  redirect(
+    `/resumes?generated=${encodeURIComponent(
+      `${result.light.id},${result.rebuild.id}`,
+    )}`,
+  );
 }
 
 export async function buildResumeAction(

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
+from uuid import UUID
 
 from psycopg import AsyncConnection
 from psycopg.rows import dict_row
@@ -38,6 +39,19 @@ class Database:
     async def connection(self) -> AsyncIterator[AsyncConnection]:
         async with self._pool.connection() as conn:
             yield conn
+
+    @asynccontextmanager
+    async def user_connection(
+        self, user_id: UUID
+    ) -> AsyncIterator[AsyncConnection]:
+        """Open a transaction whose RLS context is the authenticated user."""
+        async with self._pool.connection() as conn:
+            async with conn.transaction():
+                await conn.execute(
+                    "select set_config('app.user_id', %s, true)",
+                    (str(user_id),),
+                )
+                yield conn
 
     async def ping(self) -> None:
         async with self.connection() as conn:

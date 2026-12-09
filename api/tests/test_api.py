@@ -2,9 +2,6 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
-TEST_EMAIL = "test@example.com"
-TEST_PASSWORD = "correct-horse-battery-staple"
-
 
 def test_health(client: TestClient) -> None:
     response = client.get("/api/health")
@@ -12,27 +9,33 @@ def test_health(client: TestClient) -> None:
     assert response.json() == {"status": "ok", "database": "ok"}
 
 
-def test_login_rejects_wrong_password(client: TestClient) -> None:
+def test_login_rejects_wrong_code(client: TestClient) -> None:
     response = client.post(
         "/api/auth/login",
-        json={"email": TEST_EMAIL, "password": "definitely-wrong"},
+        json={"handle": "owner", "code": "000000"},
     )
     assert response.status_code == 401
-    assert response.json()["detail"] == "Invalid email or password"
+    assert response.json()["detail"] == "Invalid handle or code."
 
 
-def test_login_rejects_wrong_email(client: TestClient) -> None:
+def test_login_rejects_unknown_handle(client: TestClient) -> None:
     response = client.post(
         "/api/auth/login",
-        json={"email": "someone@example.com", "password": TEST_PASSWORD},
+        json={"handle": "someone", "code": "123456"},
     )
     assert response.status_code == 401
+    assert response.json()["detail"] == "Invalid handle or code."
 
 
-def test_me_returns_logged_in_user(client: TestClient, auth_headers: dict[str, str]) -> None:
+def test_me_returns_logged_in_user(
+    client: TestClient, auth_headers: dict[str, str]
+) -> None:
     response = client.get("/api/auth/me", headers=auth_headers)
-    assert response.status_code == 200
-    assert response.json() == {"email": TEST_EMAIL}
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["id"] == "00000000-0000-0000-0000-000000000001"
+    assert body["is_owner"] is True
+    assert {"handle", "display_name", "onboarded_at"} <= set(body)
 
 
 def test_companies_requires_auth(client: TestClient) -> None:

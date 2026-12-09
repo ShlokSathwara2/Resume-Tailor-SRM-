@@ -17,9 +17,11 @@ from .routers import (
     profile,
     render,
     resume,
+    resumes_library,
     targets,
     tailor,
     rewrite,
+    uploads,
 )
 
 logger = logging.getLogger("resume_tailor.api")
@@ -103,6 +105,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(jd.router, prefix="/api/jd", tags=["jd"])
     app.include_router(profile.router, prefix="/api/profile", tags=["profile"])
     app.include_router(resume.router, prefix="/api/resume", tags=["resume"])
+    app.include_router(uploads.router, prefix="/api/uploads", tags=["uploads"])
+    app.include_router(
+        resumes_library.router, prefix="/api/resumes", tags=["saved resumes"]
+    )
     app.include_router(targets.router, prefix="/api/targets", tags=["targets"])
     app.include_router(prep.router, prefix="/api/prep", tags=["prep"])
     app.include_router(tailor.router, prefix="/api/tailor", tags=["tailor"])

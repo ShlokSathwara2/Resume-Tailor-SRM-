@@ -28,6 +28,7 @@ BASE_PARSED: dict[str, Any] = {
 
 async def load_tailor_context(
     db: Database,
+    user_id: UUID,
     company_id: str,
     jd_id: UUID | None = None,
 ) -> dict[str, Any]:
@@ -35,7 +36,7 @@ async def load_tailor_context(
 
     Read-only: this never writes to ``resume_items`` or ``jd_parses``.
     """
-    async with db.connection() as conn:
+    async with db.user_connection(user_id) as conn:
         company_row = await (
             await conn.execute(
                 """
@@ -71,9 +72,9 @@ async def load_tailor_context(
                     """
                     select id, title, employment_type, source_type, parsed, created_at
                     from jd_parses
-                    where id = %s and company_id = %s
+                    where id = %s and company_id = %s and user_id = %s
                     """,
-                    (jd_id, company_id),
+                    (jd_id, company_id, user_id),
                 )
             ).fetchone()
             if jd_row is None:
@@ -87,16 +88,16 @@ async def load_tailor_context(
                     """
                     select id, title, employment_type, source_type, parsed, created_at
                     from jd_parses
-                    where company_id = %s
+                    where company_id = %s and user_id = %s
                     order by created_at desc
                     limit 1
                     """,
-                    (company_id,),
+                    (company_id, user_id),
                 )
             ).fetchone()
 
-        profile_row = await fetch_profile(conn)
-        resume_levels = await fetch_resume_levels(conn)
+        profile_row = await fetch_profile(conn, user_id)
+        resume_levels = await fetch_resume_levels(conn, user_id)
 
     parsed = dict(BASE_PARSED)
     if jd_row is not None:

@@ -6,7 +6,7 @@ import { DashboardShell } from "@/components/dashboard-shell";
 import { ProfileForm } from "@/components/profile-form";
 import { TargetCycles } from "@/components/target-cycles";
 import { ApiError, fetchTargets } from "@/lib/api";
-import { getSessionToken, readEmailFromToken } from "@/lib/session";
+import { getSessionToken, readUserFromToken } from "@/lib/session";
 
 export const metadata: Metadata = {
   title: "Targets",
@@ -46,11 +46,11 @@ export default async function TargetsPage() {
     throw error;
   }
 
-  const email = readEmailFromToken(token);
+  const user = readUserFromToken(token);
   const missing = missingFields(data.profile);
 
   return (
-    <DashboardShell email={email} current="targets">
+    <DashboardShell user={user} current="targets">
         <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <p className="eyebrow">Targets · Phase 3</p>

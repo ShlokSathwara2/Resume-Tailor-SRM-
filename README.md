@@ -1,6 +1,6 @@
 # Resume Tailor — SRMIST KTR CSE
 
-A private, single-user workspace for placement prep and resume tailoring. Phase
+A private multi-user workspace for placement prep and resume tailoring. Phase
 0 is the company-intelligence list; Phase 1 adds the master resume and proof
 bank; Phase 2 adds the company dossier and read-only Prep v0 view; Phase 3 adds
 eligibility verdicts and explainable target-cycle priority lists; Phase 4 adds
@@ -9,8 +9,9 @@ adds the `/tailor` relevance preview — a read-only selection layer over the
 master resume; Phase 6 adds the guardrailed rewrite engine and the side-by-side
 rewrite drawer; Phase 7 adds the one-column ATS-safe PDF/DOCX export, resume
 identity fields, and automated ATS/link checks; Phase 8 adds the full Prep
-workbench with tracked L1–L4 progress, a gap view, a deterministic weekly plan,
-a mock log and a STAR story bank.
+workbench; Phase 9 adds handle + code accounts, invite-only signup, per-user
+row-level security, reviewed PDF/DOCX resume import, generated light + rebuild
+snapshots with a saved-resume library, and an expanded onboarding flow.
 
 - **Web:** Next.js 16 App Router
 - **API:** FastAPI
@@ -24,8 +25,8 @@ The API is the only database client. It uses two least-privilege roles:
 
 | Role | Access |
 | --- | --- |
-| `app_reader` | `SELECT` only; RLS allows reads |
-| `app_writer` | `SELECT` reference data and `jd_parses`; CRUD on `resume_items`, `resume_item_skills` and the `prep_*` tables; insert-only on `jd_parses`; read/update the single `applicant_profile` row |
+| `app_reader` | `SELECT` only; RLS limits rows to the authenticated user |
+| `app_writer` | `SELECT` and CRUD on user-owned rows; RLS limits writes to the authenticated user; reference data stays read-only |
 | owner / direct | Migrations and seeding only, never API runtime |
 
 The browser never sees a database credential. Mutating a non-resume table as
@@ -33,7 +34,9 @@ The browser never sees a database credential. Mutating a non-resume table as
 
 ## What is in Phase 0
 
-- Email/password login with an argon2id hash + HS256 JWT in an `httpOnly` cookie
+- Handle + 6-digit code login with an Argon2 hash + HS256 JWT in an `httpOnly` cookie
+- First signup claims the existing owner workspace; later signups need a one-time invite
+- One-time recovery code with rotation on use; five failed attempts lock the account for 15 minutes
 - Protected app shell, logout, and expired-session handling
 - Company list with search, segment/tier/batch filters, pagination, and a
   CSE-only toggle
@@ -341,9 +344,9 @@ Set these environment variables in the Vercel project for **Production**:
 | `ENVIRONMENT` | `production` |
 | `DATABASE_URL` | pooled Neon `app_reader` URL |
 | `DATABASE_WRITER_URL` | pooled Neon `app_writer` URL |
-| `APP_EMAIL` | the single login email |
-| `APP_PASSWORD_HASH` | the argon2id hash, without surrounding quotes |
 | `AUTH_SECRET` | a fresh random 48+ character secret |
+| `OWNER_SETUP_CODE` | optional second secret for the first-owner claim |
+| `INVITE_TTL_HOURS` | optional invite lifetime; defaults to 7 days |
 | `ALLOWED_ORIGINS` | `https://resume-tailor-srm.vercel.app` |
 | `ACCESS_TOKEN_TTL_SECONDS` | `604800` |
 | `GEMINI_API_KEY` | optional; enables Gemini rewrite polish |
@@ -379,8 +382,7 @@ the Vercel origin CORS allowlist. Vercel Services remains the primary target.
 - `app_reader` has `SELECT` only. `app_writer` can only mutate `resume_*` and
   `prep_*` tables, insert `jd_parses`, and update the single
   `applicant_profile` row. RLS is enabled on all runtime tables.
-- Login uses a constant-time email comparison, an always-run password hash
-  check, and a generic `401` response.
+- Login uses a handle lookup, an always-run Argon2 check and a generic `401` response. Recovery codes and invite codes are stored only as hashes.
 - JWT cookies are `httpOnly`, `SameSite=Lax`, and `Secure` in production.
 - Resume writes fail with `503` when `DATABASE_WRITER_URL` is not configured,
   rather than silently falling back to the owner or reader pool.

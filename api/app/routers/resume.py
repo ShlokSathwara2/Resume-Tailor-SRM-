@@ -55,7 +55,7 @@ select ris.resume_item_id, c.id, c.name, c.category, c.category_order,
        c.sort_order, ris.level
 from resume_item_skills ris
 join resume_skill_catalog c on c.id = ris.skill_id
-where ris.resume_item_id = any(%s)
+where ris.resume_item_id = any(%s) and ris.user_id = %s
 order by c.category_order asc, c.category asc, c.sort_order asc
 """
 
@@ -67,10 +67,11 @@ order by category_order asc, category asc, sort_order asc
 
 INSERT_ITEM = """
 insert into resume_items
-    (kind, title, organization, location, start_date, end_date, is_current,
-     summary, bullets, tags, url, metric, metric_how_measured, metric_link)
+    (user_id, kind, title, organization, location, start_date, end_date,
+     is_current, summary, bullets, tags, url, metric, metric_how_measured,
+     metric_link)
 values
-    (%s, %s, %s, %s, %s::date, %s::date, %s, %s, %s::text[], %s::text[],
+    (%s, %s, %s, %s, %s, %s::date, %s::date, %s, %s, %s::text[], %s::text[],
      %s, %s, %s, %s)
 returning id
 """
@@ -91,7 +92,7 @@ update resume_items set
     metric = %s,
     metric_how_measured = %s,
     metric_link = %s
-where id = %s
+where id = %s and user_id = %s
 returning id
 """
 
@@ -234,18 +235,23 @@ def _skill_groups(
 
 
 async def _fetch_items(
-    db: Database, item_id: UUID | None = None
+    db: Database, user_id: UUID, item_id: UUID | None = None
 ) -> list[ResumeItemOut]:
-    async with db.connection() as conn:
+    async with db.user_connection(user_id) as conn:
         if item_id is None:
             rows = await (
-                await conn.execute(ITEM_SELECT.format(where=""))
+                await conn.execute(
+                    ITEM_SELECT.format(where="where user_id = %s"),
+                    (user_id,),
+                )
             ).fetchall()
         else:
             rows = await (
                 await conn.execute(
-                    ITEM_SELECT.format(where="where id = %s"),
-                    (item_id,),
+                    ITEM_SELECT.format(
+                        where="where user_id = %s and id = %s"
+                    ),
+                    (user_id, item_id),
                 )
             ).fetchall()
 
@@ -253,7 +259,9 @@ async def _fetch_items(
             return []
 
         ids = [row["id"] for row in rows]
-        skill_rows = await (await conn.execute(SKILL_SELECT, (ids,))).fetchall()
+        skill_rows = await (
+            await conn.execute(SKILL_SELECT, (ids, user_id))
+        ).fetchall()
         skills_by_item: dict[UUID, list[dict[str, Any]]] = defaultdict(list)
         for skill in skill_rows:
             skills_by_item[skill["resume_item_id"]].append(skill)
@@ -264,10 +272,10 @@ async def _fetch_items(
 
 
 async def fetch_items(
-    db: Database, item_id: UUID | None = None
+    db: Database, user_id: UUID, item_id: UUID | None = None
 ) -> list[ResumeItemOut]:
-    """Public alias for reading master-resume items with skills joined."""
-    return await _fetch_items(db, item_id)
+    """Public alias for reading a user's master-resume items with skills."""
+    return await _fetch_items(db, user_id, item_id)
 
 
 async def _ensure_skills(
@@ -292,18 +300,24 @@ async def _ensure_skills(
 
 
 async def _replace_skills(
-    conn: AsyncConnection, item_id: UUID, skills: list[ResumeItemSkillIn]
+    conn: AsyncConnection,
+    user_id: UUID,
+    item_id: UUID,
+    skills: list[ResumeItemSkillIn],
 ) -> None:
     await conn.execute(
-        "delete from resume_item_skills where resume_item_id = %s", (item_id,)
+        "delete from resume_item_skills "
+        "where resume_item_id = %s and user_id = %s",
+        (item_id, user_id),
     )
     for skill in skills:
         await conn.execute(
             """
-            insert into resume_item_skills (resume_item_id, skill_id, level)
-            values (%s, %s, %s::smallint)
+            insert into resume_item_skills
+                (user_id, resume_item_id, skill_id, level)
+            values (%s, %s, %s, %s::smallint)
             """,
-            (item_id, skill.skill_id, skill.level),
+            (user_id, item_id, skill.skill_id, skill.level),
         )
 
 
@@ -329,13 +343,13 @@ def _item_params(payload: ResumeItemIn) -> tuple[Any, ...]:
 @router.get("", response_model=ResumeResponse)
 async def get_resume(
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> ResumeResponse:
     db: Database = request.app.state.db
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         catalog, catalog_groups = await _fetch_catalog(conn)
 
-    items = await _fetch_items(db)
+    items = await _fetch_items(db, user.id)
     readiness_items = [
         {
             "kind": item.kind,
@@ -370,10 +384,10 @@ async def get_resume(
 async def get_resume_item(
     item_id: UUID,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> ResumeItemOut:
     db: Database = request.app.state.db
-    items = await _fetch_items(db, item_id)
+    items = await _fetch_items(db, user.id, item_id)
     if not items:
         raise HTTPException(status_code=404, detail="Resume item not found")
     return items[0]
@@ -387,21 +401,22 @@ async def get_resume_item(
 async def create_resume_item(
     payload: ResumeItemIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
     db: Database = Depends(get_writer_db),
 ) -> ResumeItemOut:
     item_id: UUID | None = None
-    async with db.connection() as conn:
-        async with conn.transaction():
-            await _ensure_skills(conn, payload.skills)
-            row = await (
-                await conn.execute(INSERT_ITEM, _item_params(payload))
-            ).fetchone()
-            if row is None:
-                raise HTTPException(status_code=500, detail="Could not create item")
-            item_id = row["id"]
-            await _replace_skills(conn, item_id, payload.skills)
-    items = await _fetch_items(request.app.state.db, item_id)
+    async with db.user_connection(user.id) as conn:
+        await _ensure_skills(conn, payload.skills)
+        row = await (
+            await conn.execute(
+                INSERT_ITEM, (user.id, *_item_params(payload))
+            )
+        ).fetchone()
+        if row is None:
+            raise HTTPException(status_code=500, detail="Could not create item")
+        item_id = row["id"]
+        await _replace_skills(conn, user.id, item_id, payload.skills)
+    items = await _fetch_items(request.app.state.db, user.id, item_id)
     if not items:
         raise HTTPException(status_code=500, detail="Could not load created item")
     return items[0]
@@ -412,22 +427,21 @@ async def update_resume_item(
     item_id: UUID,
     payload: ResumeItemIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
     db: Database = Depends(get_writer_db),
 ) -> ResumeItemOut:
-    async with db.connection() as conn:
-        async with conn.transaction():
-            await _ensure_skills(conn, payload.skills)
-            row = await (
-                await conn.execute(
-                    UPDATE_ITEM,
-                    (*_item_params(payload), item_id),
-                )
-            ).fetchone()
-            if row is None:
-                raise HTTPException(status_code=404, detail="Resume item not found")
-            await _replace_skills(conn, item_id, payload.skills)
-    items = await _fetch_items(request.app.state.db, item_id)
+    async with db.user_connection(user.id) as conn:
+        await _ensure_skills(conn, payload.skills)
+        row = await (
+            await conn.execute(
+                UPDATE_ITEM,
+                (*_item_params(payload), item_id, user.id),
+            )
+        ).fetchone()
+        if row is None:
+            raise HTTPException(status_code=404, detail="Resume item not found")
+        await _replace_skills(conn, user.id, item_id, payload.skills)
+    items = await _fetch_items(request.app.state.db, user.id, item_id)
     if not items:
         raise HTTPException(status_code=404, detail="Resume item not found")
     return items[0]
@@ -436,12 +450,13 @@ async def update_resume_item(
 @router.delete("/items/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_resume_item(
     item_id: UUID,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
     db: Database = Depends(get_writer_db),
 ) -> None:
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         result = await conn.execute(
-            "delete from resume_items where id = %s", (item_id,)
+            "delete from resume_items where id = %s and user_id = %s",
+            (item_id, user.id),
         )
     if result.rowcount == 0:
         raise HTTPException(status_code=404, detail="Resume item not found")

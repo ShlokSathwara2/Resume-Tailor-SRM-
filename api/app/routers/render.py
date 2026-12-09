@@ -47,7 +47,7 @@ async def _skill_lexicon(db: Database) -> set[str]:
 async def render_tailored(
     payload: RenderResumeIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> RenderResumeOut:
     """Build an ATS-checked PDF and DOCX from the selected tailored set.
 
@@ -56,11 +56,13 @@ async def render_tailored(
     new claim into the exported file.
     """
     db: Database = request.app.state.db
-    settings = request.app.state.settings
 
-    context = await load_tailor_context(db, str(payload.company_id), payload.jd_id)
-    items = await fetch_items(db)
+    context = await load_tailor_context(
+        db, user.id, str(payload.company_id), payload.jd_id
+    )
+    items = await fetch_items(db, user.id)
     items_by_id = {item.id: item.model_dump() for item in items}
+    profile_email = (context["profile"] or {}).get("email") or ""
 
     approved: dict[str, dict[int, str]] = {}
     for entry in payload.items:
@@ -73,7 +75,7 @@ async def render_tailored(
     try:
         document, rewrite_count = build_document(
             profile=context["profile"],
-            email=settings.app_email,
+            email=profile_email,
             items_by_id=items_by_id,
             item_order=[str(entry.item_id) for entry in payload.items],
             approved=approved,

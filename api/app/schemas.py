@@ -1,26 +1,107 @@
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Literal
+from typing import Any, Literal
 from urllib.parse import urlsplit
 from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from .auth import (
+    normalize_recovery_code,
+    validate_code,
+    validate_handle,
+)
+
 
 class LoginRequest(BaseModel):
-    email: str = Field(min_length=3, max_length=320)
-    password: str = Field(min_length=1, max_length=256)
+    handle: str = Field(min_length=3, max_length=32)
+    code: str = Field(min_length=6, max_length=6)
+
+    @field_validator("handle")
+    @classmethod
+    def clean_handle(cls, value: str) -> str:
+        return validate_handle(value)
+
+    @field_validator("code")
+    @classmethod
+    def clean_code(cls, value: str) -> str:
+        return validate_code(value)
+
+
+class SignupRequest(BaseModel):
+    handle: str = Field(min_length=3, max_length=32)
+    display_name: str = Field(min_length=1, max_length=80)
+    code: str = Field(min_length=6, max_length=6)
+    invite_code: str | None = Field(default=None, max_length=40)
+    owner_setup_code: str | None = Field(default=None, max_length=200)
+
+    @field_validator("handle")
+    @classmethod
+    def clean_handle(cls, value: str) -> str:
+        return validate_handle(value)
+
+    @field_validator("display_name")
+    @classmethod
+    def clean_display_name(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Display name is required.")
+        return cleaned
+
+    @field_validator("code")
+    @classmethod
+    def clean_code(cls, value: str) -> str:
+        return validate_code(value)
+
+
+class RecoverRequest(BaseModel):
+    handle: str = Field(min_length=3, max_length=32)
+    recovery_code: str = Field(min_length=12, max_length=20)
+    new_code: str = Field(min_length=6, max_length=6)
+
+    @field_validator("handle")
+    @classmethod
+    def clean_handle(cls, value: str) -> str:
+        return validate_handle(value)
+
+    @field_validator("recovery_code")
+    @classmethod
+    def clean_recovery(cls, value: str) -> str:
+        return normalize_recovery_code(value)
+
+    @field_validator("new_code")
+    @classmethod
+    def clean_code(cls, value: str) -> str:
+        return validate_code(value)
+
+
+class UserOut(BaseModel):
+    id: UUID
+    handle: str
+    display_name: str
+    is_owner: bool
+    onboarded_at: datetime | None = None
 
 
 class TokenResponse(BaseModel):
     access_token: str
     token_type: Literal["bearer"] = "bearer"
     expires_in: int
+    user: UserOut
 
 
-class UserResponse(BaseModel):
-    email: str
+class SignupResponse(TokenResponse):
+    recovery_code: str
+
+
+class RecoverResponse(TokenResponse):
+    recovery_code: str
+
+
+class InviteOut(BaseModel):
+    code: str
+    expires_at: datetime
 
 
 class RoleOut(BaseModel):
@@ -246,6 +327,7 @@ class ProfileIn(BaseModel):
 
 class ProfileIdentityIn(BaseModel):
     full_name: str | None = Field(default=None, max_length=120)
+    email: str | None = Field(default=None, max_length=320)
     phone: str | None = Field(default=None, max_length=40)
     location: str | None = Field(default=None, max_length=120)
     github_url: str | None = Field(default=None, max_length=500)
@@ -256,6 +338,19 @@ class ProfileIdentityIn(BaseModel):
     @classmethod
     def clean_text(cls, value: str | None) -> str | None:
         return _clean_optional(value)
+
+    @field_validator("email")
+    @classmethod
+    def clean_email(cls, value: str | None) -> str | None:
+        cleaned = _clean_optional(value)
+        if cleaned is None:
+            return None
+        if "@" not in cleaned or cleaned.startswith("@") or cleaned.endswith("@"):
+            raise ValueError("Email must contain a local part and a domain")
+        local, _, domain = cleaned.partition("@")
+        if not local or "." not in domain or any(char.isspace() for char in cleaned):
+            raise ValueError("Email must be a valid address")
+        return cleaned
 
     @field_validator("github_url", "linkedin_url", "portfolio_url")
     @classmethod
@@ -271,6 +366,7 @@ class ProfileOut(BaseModel):
     graduation_date: date | None = None
     branch: str | None = None
     full_name: str | None = None
+    email: str | None = None
     phone: str | None = None
     location: str | None = None
     github_url: str | None = None
@@ -1085,3 +1181,95 @@ class ResumeResponse(BaseModel):
     skill_groups: list[ResumeSkillGroupOut]
     catalog: list[ResumeCatalogGroupOut]
     archetypes: list[ArchetypeReadinessOut]
+
+
+UploadMime = Literal[
+    "application/pdf",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+]
+
+
+class UploadSummaryOut(BaseModel):
+    id: str
+    filename: str
+    mime_type: UploadMime
+    is_master: bool
+    created_at: datetime
+    text_chars: int
+    item_count: int
+    warning_count: int
+
+
+class UploadOut(UploadSummaryOut):
+    raw_text: str
+    parsed: dict[str, Any]
+
+
+class UploadListOut(BaseModel):
+    items: list[UploadSummaryOut]
+
+
+class UploadImportIn(BaseModel):
+    items: list[ResumeItemIn] = Field(min_length=1, max_length=40)
+
+
+class UploadImportOut(BaseModel):
+    upload: UploadSummaryOut
+    imported_count: int
+    notes: list[str]
+
+
+TailorSource = Literal["master", "upload"]
+TailoredMode = Literal["light", "rebuild"]
+
+
+class TailorGenerateIn(BaseModel):
+    company_id: UUID
+    jd_id: UUID | None = None
+    page_budget: Literal[1, 2] = 1
+    prompt: str | None = Field(default=None, max_length=2000)
+    source: TailorSource = "master"
+    source_upload_id: UUID | None = None
+
+    @field_validator("prompt")
+    @classmethod
+    def clean_prompt(cls, value: str | None) -> str | None:
+        return _clean_optional(value)
+
+    @model_validator(mode="after")
+    def require_upload_source(self) -> TailorGenerateIn:
+        if self.source == "upload" and self.source_upload_id is None:
+            raise ValueError("Choose an uploaded resume to use as the source.")
+        if self.source == "master" and self.source_upload_id is not None:
+            raise ValueError("The master source does not take an upload id.")
+        return self
+
+
+class SavedResumeOut(BaseModel):
+    id: str
+    company_id: str | None = None
+    company_name: str
+    mode: TailoredMode
+    page_count: int
+    prompt: str | None = None
+    source: str
+    created_at: datetime
+    item_count: int
+    bullet_count: int
+    section_count: int
+    skill_count: int
+    filename_base: str
+
+
+class SavedResumeDetailOut(SavedResumeOut):
+    snapshot: dict[str, Any]
+
+
+class SavedResumeListOut(BaseModel):
+    items: list[SavedResumeOut]
+
+
+class TailorGenerateOut(BaseModel):
+    light: SavedResumeOut
+    rebuild: SavedResumeOut
+    notes: list[str]

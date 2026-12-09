@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 from typing import Any
+from uuid import UUID
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -60,6 +61,7 @@ async def list_jd_companies(
 async def _save_parse(
     db: Database | None,
     *,
+    user_id: UUID,
     company_id: str | None,
     source_type: str,
     source_url: str | None,
@@ -69,33 +71,33 @@ async def _save_parse(
     if db is None or company_id is None:
         return None
     try:
-        async with db.connection() as conn:
-            async with conn.transaction():
-                row = await (
-                    await conn.execute(
-                        """
-                        insert into jd_parses
-                            (company_id, source_type, source_url, title,
-                             employment_type, seniority, location, work_mode,
-                             raw_text, parsed)
-                        values
-                            (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-                        returning id
-                        """,
-                        (
-                            company_id,
-                            source_type,
-                            source_url,
-                            parsed.get("title"),
-                            parsed["employment_type"],
-                            parsed["seniority"],
-                            parsed.get("location"),
-                            parsed["work_mode"],
-                            raw_text,
-                            Jsonb(parsed),
-                        ),
-                    )
-                ).fetchone()
+        async with db.user_connection(user_id) as conn:
+            row = await (
+                await conn.execute(
+                    """
+                    insert into jd_parses
+                        (user_id, company_id, source_type, source_url, title,
+                         employment_type, seniority, location, work_mode,
+                         raw_text, parsed)
+                    values
+                        (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    returning id
+                    """,
+                    (
+                        user_id,
+                        company_id,
+                        source_type,
+                        source_url,
+                        parsed.get("title"),
+                        parsed["employment_type"],
+                        parsed["seniority"],
+                        parsed.get("location"),
+                        parsed["work_mode"],
+                        raw_text,
+                        Jsonb(parsed),
+                    ),
+                )
+            ).fetchone()
     except Exception as exc:  # noqa: BLE001 - persistence must not hide the parse
         logger.warning("could not persist JD parse: %s", exc)
         return None
@@ -106,7 +108,7 @@ async def _save_parse(
 async def parse_live_jd(
     payload: JDParseIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> JDParseResponse:
     db: Database = request.app.state.db
     source_type = "url" if payload.url else "paste"
@@ -144,7 +146,7 @@ async def parse_live_jd(
 
     company: dict[str, Any] | None = None
     overrides: list[dict[str, Any]] = []
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         if payload.company_id is not None:
             company_row = await (
                 await conn.execute(
@@ -173,8 +175,8 @@ async def parse_live_jd(
             ).fetchall()
             overrides = [dict(row) for row in override_rows]
 
-        profile_row = await fetch_profile(conn)
-        resume_levels = await fetch_resume_levels(conn)
+        profile_row = await fetch_profile(conn, user.id)
+        resume_levels = await fetch_resume_levels(conn, user.id)
 
     profile = ProfileOut(**profile_row) if profile_row else ProfileOut()
     comparison = merge_jd(
@@ -188,6 +190,7 @@ async def parse_live_jd(
     writer: Database | None = getattr(request.app.state, "db_writer", None)
     parse_id = await _save_parse(
         writer,
+        user_id=user.id,
         company_id=str(payload.company_id) if payload.company_id else None,
         source_type=source_type,
         source_url=source_url,

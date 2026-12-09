@@ -103,6 +103,7 @@ export type Profile = {
   graduation_date: string | null;
   branch: string | null;
   full_name: string | null;
+  email: string | null;
   phone: string | null;
   location: string | null;
   github_url: string | null;
@@ -122,6 +123,7 @@ export type ProfileInput = {
 
 export type ProfileIdentityInput = {
   full_name: string | null;
+  email: string | null;
   phone: string | null;
   location: string | null;
   github_url: string | null;
@@ -387,10 +389,59 @@ export type JDCompanyList = {
   items: JDCompanyOption[];
 };
 
-export type TokenResponse = {
+export type User = {
+  id: string;
+  handle: string;
+  display_name: string;
+  is_owner: boolean;
+  onboarded_at: string | null;
+};
+
+export type SessionUser = Pick<
+  User,
+  "id" | "handle" | "display_name" | "is_owner" | "onboarded_at"
+> & {
+  /** Present only when a token happens to carry the boolean claim. */
+  onboarded?: boolean | null;
+};
+
+export type AuthResponse = {
   access_token: string;
   token_type: "bearer";
   expires_in: number;
+  user: User;
+};
+
+export type SignupResponse = AuthResponse & {
+  recovery_code: string;
+};
+
+export type RecoverResponse = AuthResponse & {
+  recovery_code: string;
+};
+
+export type SignupInput = {
+  handle: string;
+  display_name: string;
+  code: string;
+  invite_code?: string;
+  owner_setup_code?: string;
+};
+
+export type LoginInput = {
+  handle: string;
+  code: string;
+};
+
+export type RecoverInput = {
+  handle: string;
+  recovery_code: string;
+  new_code: string;
+};
+
+export type Invite = {
+  code: string;
+  expires_at: string;
 };
 
 export type ResumeKind =
@@ -828,4 +879,101 @@ export type PrepStoryInput = {
   value: string | null;
   resume_item_id: string | null;
   bullet_index: number | null;
+};
+
+export type UploadMime =
+  | "application/pdf"
+  | "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+export type UploadSummary = {
+  id: string;
+  filename: string;
+  mime_type: UploadMime;
+  is_master: boolean;
+  created_at: string;
+  text_chars: number;
+  item_count: number;
+  warning_count: number;
+};
+
+export type UploadDraftItem = {
+  kind: ResumeKind;
+  title: string;
+  organization: string | null;
+  location: string | null;
+  summary: string | null;
+  bullets: string[];
+  url: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  is_current: boolean;
+  dates_text?: string;
+};
+
+export type UploadDetail = UploadSummary & {
+  raw_text: string;
+  parsed: {
+    items?: UploadDraftItem[];
+    skills?: string[];
+    warnings?: string[];
+    source?: string;
+    imported_count?: number;
+    imported_at?: string;
+  };
+};
+
+export type UploadList = {
+  items: UploadSummary[];
+};
+
+export type UploadImportInput = {
+  items: ResumeItemInput[];
+};
+
+export type UploadImportResult = {
+  upload: UploadSummary;
+  imported_count: number;
+  notes: string[];
+};
+
+export type TailorSource = "master" | "upload";
+export type TailoredMode = "light" | "rebuild";
+
+export type TailorGenerateInput = {
+  company_id: string;
+  jd_id?: string;
+  page_budget: 1 | 2;
+  prompt?: string;
+  source: TailorSource;
+  source_upload_id?: string;
+};
+
+export type SavedResume = {
+  id: string;
+  company_id: string | null;
+  company_name: string;
+  mode: TailoredMode;
+  page_count: number;
+  prompt: string | null;
+  source: string;
+  created_at: string;
+  item_count: number;
+  bullet_count: number;
+  section_count: number;
+  skill_count: number;
+  filename_base: string;
+};
+
+export type SavedResumeDetail = SavedResume & {
+  snapshot: Record<string, unknown>;
+};
+
+export type SavedResumeList = {
+  items: SavedResume[];
+};
+
+export type TailorGenerateResult = {
+  light: SavedResume;
+  rebuild: SavedResume;
+  notes: string[];
 };

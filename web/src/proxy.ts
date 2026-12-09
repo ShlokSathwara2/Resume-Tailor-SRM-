@@ -5,10 +5,14 @@ import { SESSION_COOKIE } from "@/lib/constants";
 const PROTECTED_PREFIXES = [
   "/companies",
   "/resume",
+  "/resumes",
   "/targets",
   "/prep",
   "/jd",
   "/tailor",
+  "/onboarding",
+  "/account",
+  "/help",
 ];
 
 export function proxy(request: NextRequest) {

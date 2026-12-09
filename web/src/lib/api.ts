@@ -1,8 +1,10 @@
 import "server-only";
 
 import type {
+  AuthResponse,
   CompanyListResponse,
   CompanyProfile,
+  Invite,
   JDCompanyList,
   JDParseInput,
   JDParseResponse,
@@ -20,6 +22,8 @@ import type {
   Profile,
   ProfileIdentityInput,
   ProfileInput,
+  RecoverInput,
+  RecoverResponse,
   RenderInput,
   RenderResult,
   ResumeItem,
@@ -27,9 +31,19 @@ import type {
   ResumeResponse,
   RewriteInput,
   RewritePreview,
+  SavedResume,
+  SavedResumeList,
+  SignupInput,
+  SignupResponse,
   TargetsResponse,
-  TokenResponse,
+  TailorGenerateInput,
+  TailorGenerateResult,
   TailorPreview,
+  UploadDetail,
+  UploadImportInput,
+  UploadImportResult,
+  UploadList,
+  User,
 } from "./types";
 
 // On Vercel Services this is injected by the `web` -> `resume-tailor-api`
@@ -47,6 +61,10 @@ function apiUrl(): string {
   }
 
   return configured.replace(/\/+$/, "");
+}
+
+export function apiBaseUrl(): string {
+  return apiUrl();
 }
 
 export class ApiError extends Error {
@@ -92,7 +110,9 @@ async function apiRequest<T>(
     ...init,
     headers: {
       Authorization: `Bearer ${token}`,
-      ...(init.body ? { "Content-Type": "application/json" } : {}),
+      ...(typeof init.body === "string"
+        ? { "Content-Type": "application/json" }
+        : {}),
       ...init.headers,
     },
     cache: "no-store",
@@ -121,26 +141,52 @@ async function apiRequest<T>(
   return (await response.json()) as T;
 }
 
-export type LoginResult =
-  | { ok: true; data: TokenResponse }
-  | { ok: false; status: number };
-
-export async function login(
-  email: string,
-  password: string,
-): Promise<LoginResult> {
-  const response = await fetch(`${apiUrl()}/api/auth/login`, {
+async function publicRequest<T>(
+  path: string,
+  payload: unknown,
+): Promise<T> {
+  const response = await fetch(`${apiUrl()}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify(payload),
     cache: "no-store",
   });
 
   if (!response.ok) {
-    return { ok: false, status: response.status };
+    let body: unknown = null;
+    try {
+      body = await response.json();
+    } catch {
+      // Keep the fallback message when the API did not return JSON.
+    }
+    throw new ApiError(
+      response.status,
+      errorDetail(body) ?? "The request could not be completed.",
+    );
   }
 
-  return { ok: true, data: (await response.json()) as TokenResponse };
+  return (await response.json()) as T;
+}
+
+export async function login(
+  handle: string,
+  code: string,
+): Promise<AuthResponse> {
+  return publicRequest<AuthResponse>("/api/auth/login", { handle, code });
+}
+
+export async function signup(payload: SignupInput): Promise<SignupResponse> {
+  return publicRequest<SignupResponse>("/api/auth/signup", payload);
+}
+
+export async function recover(
+  payload: RecoverInput,
+): Promise<RecoverResponse> {
+  return publicRequest<RecoverResponse>("/api/auth/recover", payload);
+}
+
+export async function createInvite(token: string): Promise<Invite> {
+  return apiRequest<Invite>("/api/auth/invites", token, { method: "POST" });
 }
 
 export async function fetchCompanies(
@@ -173,8 +219,8 @@ export async function fetchCompanyProfile(
   );
 }
 
-export async function fetchCurrentUser(token: string): Promise<{ email: string }> {
-  return apiRequest<{ email: string }>("/api/auth/me", token, { method: "GET" });
+export async function fetchCurrentUser(token: string): Promise<User> {
+  return apiRequest<User>("/api/auth/me", token, { method: "GET" });
 }
 
 export async function fetchResume(token: string): Promise<ResumeResponse> {
@@ -288,6 +334,89 @@ export async function buildTailoredResume(
   return apiRequest<RenderResult>("/api/render/tailored", token, {
     method: "POST",
     body: JSON.stringify(payload),
+  });
+}
+
+export async function fetchUploads(token: string): Promise<UploadList> {
+  return apiRequest<UploadList>("/api/uploads", token, { method: "GET" });
+}
+
+export async function fetchUpload(
+  token: string,
+  uploadId: string,
+): Promise<UploadDetail> {
+  return apiRequest<UploadDetail>(`/api/uploads/${uploadId}`, token, {
+    method: "GET",
+  });
+}
+
+export async function uploadResumeFile(
+  token: string,
+  formData: FormData,
+): Promise<UploadDetail> {
+  return apiRequest<UploadDetail>("/api/uploads", token, {
+    method: "POST",
+    body: formData,
+  });
+}
+
+export async function importUpload(
+  token: string,
+  uploadId: string,
+  payload: UploadImportInput,
+): Promise<UploadImportResult> {
+  return apiRequest<UploadImportResult>(
+    `/api/uploads/${uploadId}/import`,
+    token,
+    {
+      method: "POST",
+      body: JSON.stringify(payload),
+    },
+  );
+}
+
+export async function deleteUpload(
+  token: string,
+  uploadId: string,
+): Promise<void> {
+  return apiRequest<void>(`/api/uploads/${uploadId}`, token, {
+    method: "DELETE",
+  });
+}
+
+export async function generateTailoredResumes(
+  token: string,
+  payload: TailorGenerateInput,
+): Promise<TailorGenerateResult> {
+  return apiRequest<TailorGenerateResult>("/api/tailor/generate", token, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function fetchSavedResumes(
+  token: string,
+): Promise<SavedResumeList> {
+  return apiRequest<SavedResumeList>("/api/resumes", token, {
+    method: "GET",
+  });
+}
+
+export async function fetchSavedResume(
+  token: string,
+  resumeId: string,
+): Promise<SavedResume> {
+  return apiRequest<SavedResume>(`/api/resumes/${resumeId}`, token, {
+    method: "GET",
+  });
+}
+
+export async function deleteSavedResume(
+  token: string,
+  resumeId: string,
+): Promise<void> {
+  return apiRequest<void>(`/api/resumes/${resumeId}`, token, {
+    method: "DELETE",
   });
 }
 

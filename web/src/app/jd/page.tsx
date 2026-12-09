@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { DashboardShell } from "@/components/dashboard-shell";
 import { ApiError, fetchJdCompanies } from "@/lib/api";
-import { getSessionToken, readEmailFromToken } from "@/lib/session";
+import { getSessionToken, readUserFromToken } from "@/lib/session";
 
 import { JdWorkbench } from "./jd-workbench";
 
@@ -44,10 +44,10 @@ export default async function JdPage({ searchParams }: JdPageProps) {
   )
     ? requested
     : undefined;
-  const email = readEmailFromToken(token);
+  const user = readUserFromToken(token);
 
   return (
-    <DashboardShell email={email} current="jd">
+    <DashboardShell user={user} current="jd">
       <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <p className="eyebrow">Phase 4 · Live job descriptions</p>

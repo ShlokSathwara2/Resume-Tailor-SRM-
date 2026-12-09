@@ -86,6 +86,7 @@ async def _ensure_skill(conn: AsyncConnection, skill_id: str | None) -> None:
 
 async def _validate_story_link(
     conn: AsyncConnection,
+    user_id: UUID,
     resume_item_id: UUID | None,
     bullet_index: int | None,
 ) -> None:
@@ -93,8 +94,8 @@ async def _validate_story_link(
         return
     row = await (
         await conn.execute(
-            "select bullets from resume_items where id = %s",
-            (resume_item_id,),
+            "select bullets from resume_items where id = %s and user_id = %s",
+            (resume_item_id, user_id),
         )
     ).fetchone()
     if row is None:
@@ -140,26 +141,28 @@ def _task_out(row: Any) -> PrepTaskOut:
 
 
 async def _fetch_tasks(
-    conn: AsyncConnection, week_start: date
+    conn: AsyncConnection, user_id: UUID, week_start: date
 ) -> list[PrepTaskOut]:
     rows = await (
         await conn.execute(
             TASK_SELECT
             + """
-              where t.week_start = %s
+              where t.week_start = %s and t.user_id = %s
               order by t.day_of_week asc, t.sort_order asc, t.created_at asc
             """,
-            (week_start,),
+            (week_start, user_id),
         )
     ).fetchall()
     return [_task_out(row) for row in rows]
 
 
-async def _fetch_task(conn: AsyncConnection, task_id: str) -> PrepTaskOut:
+async def _fetch_task(
+    conn: AsyncConnection, user_id: UUID, task_id: str
+) -> PrepTaskOut:
     row = await (
         await conn.execute(
-            TASK_SELECT + " where t.id = %s",
-            (task_id,),
+            TASK_SELECT + " where t.id = %s and t.user_id = %s",
+            (task_id, user_id),
         )
     ).fetchone()
     if row is None:
@@ -191,9 +194,14 @@ def _mock_out(row: Any) -> PrepMockOut:
     )
 
 
-async def _fetch_mock(conn: AsyncConnection, mock_id: str) -> PrepMockOut:
+async def _fetch_mock(
+    conn: AsyncConnection, user_id: UUID, mock_id: str
+) -> PrepMockOut:
     row = await (
-        await conn.execute(MOCK_SELECT + " where m.id = %s", (mock_id,))
+        await conn.execute(
+            MOCK_SELECT + " where m.id = %s and m.user_id = %s",
+            (mock_id, user_id),
+        )
     ).fetchone()
     if row is None:
         raise HTTPException(status_code=404, detail="Mock log not found.")
@@ -212,7 +220,8 @@ select s.id::text as id, s.title, s.situation, s.task, s.action, s.result,
        s.created_at
 from prep_stories s
 left join companies c on c.id = s.company_id
-left join resume_items ri on ri.id = s.resume_item_id
+left join resume_items ri
+    on ri.id = s.resume_item_id and ri.user_id = s.user_id
 """
 
 
@@ -236,9 +245,14 @@ def _story_out(row: Any) -> PrepStoryOut:
     )
 
 
-async def _fetch_story(conn: AsyncConnection, story_id: str) -> PrepStoryOut:
+async def _fetch_story(
+    conn: AsyncConnection, user_id: UUID, story_id: str
+) -> PrepStoryOut:
     row = await (
-        await conn.execute(STORY_SELECT + " where s.id = %s", (story_id,))
+        await conn.execute(
+            STORY_SELECT + " where s.id = %s and s.user_id = %s",
+            (story_id, user_id),
+        )
     ).fetchone()
     if row is None:
         raise HTTPException(status_code=404, detail="Story not found.")
@@ -249,15 +263,15 @@ async def _fetch_story(conn: AsyncConnection, story_id: str) -> PrepStoryOut:
 async def get_prep_overview(
     request: Request,
     week_start: date | None = Query(default=None),
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> PrepOverviewOut:
     selected_week = week_start or _monday_today()
     _require_monday(selected_week)
 
     db: Database = request.app.state.db
-    async with db.connection() as conn:
-        resume_levels = await fetch_resume_levels(conn)
-        tracked_levels = await fetch_tracked_levels(conn)
+    async with db.user_connection(user.id) as conn:
+        resume_levels = await fetch_resume_levels(conn, user.id)
+        tracked_levels = await fetch_tracked_levels(conn, user.id)
 
         company_rows = await (
             await conn.execute(
@@ -286,15 +300,17 @@ async def get_prep_overview(
             )
         ).fetchall()
 
-        week_tasks = await _fetch_tasks(conn, selected_week)
+        week_tasks = await _fetch_tasks(conn, user.id, selected_week)
 
         mock_rows = await (
             await conn.execute(
                 MOCK_SELECT
                 + """
+                  where m.user_id = %s
                   order by m.mock_date desc, m.created_at desc
                   limit 20
-                """
+                """,
+                (user.id,),
             )
         ).fetchall()
         mock_summary_row = await (
@@ -307,13 +323,16 @@ async def get_prep_overview(
                        count(*) filter (where outcome = 'pending')::int as pending,
                        max(mock_date) as last_date
                 from prep_mocks
-                """
+                where user_id = %s
+                """,
+                (user.id,),
             )
         ).fetchone()
 
         story_rows = await (
             await conn.execute(
-                STORY_SELECT + " order by s.created_at desc"
+                STORY_SELECT + " where s.user_id = %s order by s.created_at desc",
+                (user.id,),
             )
         ).fetchall()
 
@@ -322,8 +341,10 @@ async def get_prep_overview(
                 """
                 select id::text as id, kind, title, bullets
                 from resume_items
+                where user_id = %s
                 order by kind asc, sort_order asc, created_at asc
-                """
+                """,
+                (user.id,),
             )
         ).fetchall()
 
@@ -432,30 +453,32 @@ async def set_skill_progress(
     skill_id: str,
     payload: PrepSkillLevelIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> PrepSkillProgressOut:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         async with conn.transaction():
             await _ensure_skill(conn, skill_id)
             if payload.level is None:
                 await conn.execute(
-                    "delete from prep_skill_progress where skill_id = %s",
-                    (skill_id,),
+                    "delete from prep_skill_progress "
+                    "where skill_id = %s and user_id = %s",
+                    (skill_id, user.id),
                 )
                 return PrepSkillProgressOut(skill_id=skill_id, level=None)
             row = await (
                 await conn.execute(
                     """
-                    insert into prep_skill_progress (skill_id, level, note, updated_at)
-                    values (%s, %s, %s, now())
-                    on conflict (skill_id) do update set
+                    insert into prep_skill_progress
+                        (user_id, skill_id, level, note, updated_at)
+                    values (%s, %s, %s, %s, now())
+                    on conflict (user_id, skill_id) do update set
                         level = excluded.level,
                         note = excluded.note,
                         updated_at = now()
                     returning skill_id, level, note, updated_at
                     """,
-                    (skill_id, payload.level, payload.note),
+                    (user.id, skill_id, payload.level, payload.note),
                 )
             ).fetchone()
     if row is None:
@@ -467,10 +490,10 @@ async def set_skill_progress(
 async def generate_week_plan(
     payload: PrepGenerateIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> PrepGenerateOut:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         if payload.company_ids:
             company_rows = await (
                 await conn.execute(
@@ -512,20 +535,23 @@ async def generate_week_plan(
                 """
                 delete from prep_tasks
                 where week_start = %s
+                  and user_id = %s
                   and source = 'generated'
                   and status = 'todo'
                 """,
-                (payload.week_start,),
+                (payload.week_start, user.id),
             )
             for task in generated:
                 await conn.execute(
                     """
                     insert into prep_tasks
-                        (week_start, day_of_week, track, title, detail, minutes,
-                         status, source, company_id, sort_order)
-                    values (%s, %s, %s, %s, %s, %s, 'todo', 'generated', %s, %s)
+                        (user_id, week_start, day_of_week, track, title, detail,
+                         minutes, status, source, company_id, sort_order)
+                    values
+                        (%s, %s, %s, %s, %s, %s, %s, 'todo', 'generated', %s, %s)
                     """,
                     (
+                        user.id,
                         payload.week_start,
                         task["day_of_week"],
                         task["track"],
@@ -536,7 +562,7 @@ async def generate_week_plan(
                         task["sort_order"],
                     ),
                 )
-            tasks = await _fetch_tasks(conn, payload.week_start)
+            tasks = await _fetch_tasks(conn, user.id, payload.week_start)
 
     return PrepGenerateOut(
         mode=mode,
@@ -550,10 +576,10 @@ async def generate_week_plan(
 async def create_task(
     payload: PrepTaskIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> PrepTaskOut:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         async with conn.transaction():
             await _ensure_company(conn, payload.company_id)
             await _ensure_skill(conn, payload.skill_id)
@@ -561,19 +587,22 @@ async def create_task(
                 await conn.execute(
                     """
                     insert into prep_tasks
-                        (week_start, day_of_week, track, title, detail, minutes,
-                         status, source, company_id, skill_id, sort_order)
+                        (user_id, week_start, day_of_week, track, title, detail,
+                         minutes, status, source, company_id, skill_id, sort_order)
                     values (
-                        %s, %s, %s, %s, %s, %s, 'todo', 'manual', %s, %s,
+                        %s, %s, %s, %s, %s, %s, %s, 'todo', 'manual', %s, %s,
                         coalesce((
                             select max(sort_order)
                             from prep_tasks
-                            where week_start = %s and day_of_week = %s
+                            where user_id = %s
+                              and week_start = %s
+                              and day_of_week = %s
                         ), 0) + 10
                     )
                     returning id::text as id
                     """,
                     (
+                        user.id,
                         payload.week_start,
                         payload.day_of_week,
                         payload.track,
@@ -582,6 +611,7 @@ async def create_task(
                         payload.minutes,
                         payload.company_id,
                         payload.skill_id,
+                        user.id,
                         payload.week_start,
                         payload.day_of_week,
                     ),
@@ -589,7 +619,7 @@ async def create_task(
             ).fetchone()
             if row is None:
                 raise HTTPException(status_code=500, detail="Prep block could not be saved.")
-            task = await _fetch_task(conn, row["id"])
+            task = await _fetch_task(conn, user.id, row["id"])
     return task
 
 
@@ -598,10 +628,10 @@ async def update_task(
     task_id: str,
     payload: PrepTaskIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> PrepTaskOut:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         async with conn.transaction():
             await _ensure_company(conn, payload.company_id)
             await _ensure_skill(conn, payload.skill_id)
@@ -619,7 +649,7 @@ async def update_task(
                         skill_id = %s,
                         source = 'manual',
                         updated_at = now()
-                    where id = %s
+                    where id = %s and user_id = %s
                     returning id::text as id
                     """,
                     (
@@ -632,12 +662,13 @@ async def update_task(
                         payload.company_id,
                         payload.skill_id,
                         task_id,
+                        user.id,
                     ),
                 )
             ).fetchone()
             if row is None:
                 raise HTTPException(status_code=404, detail="Prep block not found.")
-            task = await _fetch_task(conn, row["id"])
+            task = await _fetch_task(conn, user.id, row["id"])
     return task
 
 
@@ -646,24 +677,24 @@ async def set_task_status(
     task_id: str,
     payload: PrepTaskStatusIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> PrepTaskOut:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         async with conn.transaction():
             row = await (
                 await conn.execute(
                     """
                     update prep_tasks set status = %s, updated_at = now()
-                    where id = %s
+                    where id = %s and user_id = %s
                     returning id::text as id
                     """,
-                    (payload.status, task_id),
+                    (payload.status, task_id, user.id),
                 )
             ).fetchone()
             if row is None:
                 raise HTTPException(status_code=404, detail="Prep block not found.")
-            task = await _fetch_task(conn, row["id"])
+            task = await _fetch_task(conn, user.id, row["id"])
     return task
 
 
@@ -671,14 +702,14 @@ async def set_task_status(
 async def delete_task(
     task_id: str,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> Response:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         async with conn.transaction():
             result = await conn.execute(
-                "delete from prep_tasks where id = %s",
-                (task_id,),
+                "delete from prep_tasks where id = %s and user_id = %s",
+                (task_id, user.id),
             )
             if result.rowcount == 0:
                 raise HTTPException(status_code=404, detail="Prep block not found.")
@@ -689,22 +720,23 @@ async def delete_task(
 async def create_mock(
     payload: PrepMockIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> PrepMockOut:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         async with conn.transaction():
             await _ensure_company(conn, payload.company_id)
             row = await (
                 await conn.execute(
                     """
                     insert into prep_mocks
-                        (mock_date, company_id, stage, platform, duration_minutes,
-                         outcome, notes)
-                    values (%s, %s, %s, %s, %s, %s, %s)
+                        (user_id, mock_date, company_id, stage, platform,
+                         duration_minutes, outcome, notes)
+                    values (%s, %s, %s, %s, %s, %s, %s, %s)
                     returning id::text as id
                     """,
                     (
+                        user.id,
                         payload.mock_date,
                         payload.company_id,
                         payload.stage,
@@ -717,7 +749,7 @@ async def create_mock(
             ).fetchone()
             if row is None:
                 raise HTTPException(status_code=500, detail="Mock log could not be saved.")
-            mock = await _fetch_mock(conn, row["id"])
+            mock = await _fetch_mock(conn, user.id, row["id"])
     return mock
 
 
@@ -726,10 +758,10 @@ async def update_mock(
     mock_id: str,
     payload: PrepMockIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> PrepMockOut:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         async with conn.transaction():
             await _ensure_company(conn, payload.company_id)
             row = await (
@@ -744,7 +776,7 @@ async def update_mock(
                         outcome = %s,
                         notes = %s,
                         updated_at = now()
-                    where id = %s
+                    where id = %s and user_id = %s
                     returning id::text as id
                     """,
                     (
@@ -756,12 +788,13 @@ async def update_mock(
                         payload.outcome,
                         payload.notes,
                         mock_id,
+                        user.id,
                     ),
                 )
             ).fetchone()
             if row is None:
                 raise HTTPException(status_code=404, detail="Mock log not found.")
-            mock = await _fetch_mock(conn, row["id"])
+            mock = await _fetch_mock(conn, user.id, row["id"])
     return mock
 
 
@@ -769,14 +802,14 @@ async def update_mock(
 async def delete_mock(
     mock_id: str,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> Response:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         async with conn.transaction():
             result = await conn.execute(
-                "delete from prep_mocks where id = %s",
-                (mock_id,),
+                "delete from prep_mocks where id = %s and user_id = %s",
+                (mock_id, user.id),
             )
             if result.rowcount == 0:
                 raise HTTPException(status_code=404, detail="Mock log not found.")
@@ -787,25 +820,26 @@ async def delete_mock(
 async def create_story(
     payload: PrepStoryIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> PrepStoryOut:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         async with conn.transaction():
             await _ensure_company(conn, payload.company_id)
             await _validate_story_link(
-                conn, payload.resume_item_id, payload.bullet_index
+                conn, user.id, payload.resume_item_id, payload.bullet_index
             )
             row = await (
                 await conn.execute(
                     """
                     insert into prep_stories
-                        (title, situation, task, action, result, tags,
+                        (user_id, title, situation, task, action, result, tags,
                          company_id, value, resume_item_id, bullet_index)
-                    values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                     returning id::text as id
                     """,
                     (
+                        user.id,
                         payload.title,
                         payload.situation,
                         payload.task,
@@ -821,7 +855,7 @@ async def create_story(
             ).fetchone()
             if row is None:
                 raise HTTPException(status_code=500, detail="Story could not be saved.")
-            story = await _fetch_story(conn, row["id"])
+            story = await _fetch_story(conn, user.id, row["id"])
     return story
 
 
@@ -830,14 +864,14 @@ async def update_story(
     story_id: str,
     payload: PrepStoryIn,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> PrepStoryOut:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         async with conn.transaction():
             await _ensure_company(conn, payload.company_id)
             await _validate_story_link(
-                conn, payload.resume_item_id, payload.bullet_index
+                conn, user.id, payload.resume_item_id, payload.bullet_index
             )
             row = await (
                 await conn.execute(
@@ -854,7 +888,7 @@ async def update_story(
                         resume_item_id = %s,
                         bullet_index = %s,
                         updated_at = now()
-                    where id = %s
+                    where id = %s and user_id = %s
                     returning id::text as id
                     """,
                     (
@@ -869,12 +903,13 @@ async def update_story(
                         payload.resume_item_id,
                         payload.bullet_index,
                         story_id,
+                        user.id,
                     ),
                 )
             ).fetchone()
             if row is None:
                 raise HTTPException(status_code=404, detail="Story not found.")
-            story = await _fetch_story(conn, row["id"])
+            story = await _fetch_story(conn, user.id, row["id"])
     return story
 
 
@@ -882,14 +917,14 @@ async def update_story(
 async def delete_story(
     story_id: str,
     request: Request,
-    _user: AuthenticatedUser = Depends(require_user),
+    user: AuthenticatedUser = Depends(require_user),
 ) -> Response:
     db = get_writer_db(request)
-    async with db.connection() as conn:
+    async with db.user_connection(user.id) as conn:
         async with conn.transaction():
             result = await conn.execute(
-                "delete from prep_stories where id = %s",
-                (story_id,),
+                "delete from prep_stories where id = %s and user_id = %s",
+                (story_id, user.id),
             )
             if result.rowcount == 0:
                 raise HTTPException(status_code=404, detail="Story not found.")

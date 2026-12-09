@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { ApiError, fetchPrepOverview } from "@/lib/api";
 import { currentMonday, isMonday, toIsoDate } from "@/lib/prep";
-import { getSessionToken, readEmailFromToken } from "@/lib/session";
+import { getSessionToken, readUserFromToken } from "@/lib/session";
 
 import { PrepWorkbench, type PrepTab } from "./prep-workbench";
 
@@ -48,10 +48,10 @@ export default async function PrepPage({ searchParams }: PrepPageProps) {
     throw error;
   }
 
-  const email = readEmailFromToken(token);
+  const user = readUserFromToken(token);
 
   return (
-    <DashboardShell email={email} current="prep">
+    <DashboardShell user={user} current="prep">
       <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">

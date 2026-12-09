@@ -5,7 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { CompanyProfileView } from "@/components/company-profile";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { ApiError, fetchCompanyProfile } from "@/lib/api";
-import { getSessionToken, readEmailFromToken } from "@/lib/session";
+import { getSessionToken, readUserFromToken } from "@/lib/session";
 import type { CompanyProfile } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -43,12 +43,12 @@ export default async function CompanyDossierPage({
     throw error;
   }
 
-  const email = readEmailFromToken(token);
+  const user = readUserFromToken(token);
   const researchPending =
     profile.tier === 1 && profile.process_notes.length === 0;
 
   return (
-    <DashboardShell email={email} current="companies">
+    <DashboardShell user={user} current="companies">
         <Link
           href="/companies"
           className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/35 transition hover:text-white/70"

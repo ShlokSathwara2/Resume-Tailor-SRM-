@@ -337,7 +337,9 @@ def build_document(
         )
     email_clean = _one_line(email)
     if not email_clean:
-        raise RenderValidationError("The account email is not configured.")
+        raise RenderValidationError(
+            "Add a resume email to your profile before building a file."
+        )
 
     unique_order: list[str] = []
     seen_items: set[str] = set()
@@ -414,7 +416,7 @@ def build_document(
                 title=_one_line(item.get("title")) or "Untitled",
                 organization=_clean(item.get("organization")),
                 location=_clean(item.get("location")),
-                dates=format_dates(item),
+                dates=_clean(item.get("dates_text")) or format_dates(item),
                 bullets=bullets,
                 summary=summary,
                 url=_clean(item.get("url")),

@@ -5,12 +5,19 @@ import { usePathname } from "next/navigation";
 import GlowCursor from "./glow-cursor";
 
 /**
- * The cursor trail is an atmosphere layer for the two public showcase pages.
- * Signed-in dashboards get the static aurora/ripple treatment only.
+ * The cursor trail is an atmosphere layer for the public showcase and auth
+ * pages. Signed-in dashboards get the static aurora/ripple treatment only.
  */
 export function GlowCursorGate() {
   const pathname = usePathname();
-  if (pathname !== "/" && pathname !== "/login") return null;
+  if (
+    pathname !== "/" &&
+    pathname !== "/login" &&
+    pathname !== "/signup" &&
+    pathname !== "/recover"
+  ) {
+    return null;
+  }
 
   return (
     <div className="pointer-events-none fixed inset-0 z-20" aria-hidden="true">

@@ -20,11 +20,13 @@ class Settings(BaseSettings):
     database_url: str = Field(..., min_length=1)
     database_writer_url: str | None = None
     migration_database_url: str | None = None
-    app_email: str = Field(..., min_length=3)
-    app_password_hash: str = Field(..., min_length=20)
+    app_email: str | None = None
+    app_password_hash: str | None = None
+    owner_setup_code: str | None = None
     auth_secret: str = Field(..., min_length=32)
     allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
     access_token_ttl_seconds: int = Field(default=60 * 60 * 24 * 7, ge=300)
+    invite_ttl_hours: int = Field(default=24 * 7, ge=1, le=24 * 30)
     app_reader_password: str | None = None
     app_writer_password: str | None = None
     gemini_api_key: str | None = None
@@ -50,8 +52,8 @@ class Settings(BaseSettings):
 
     @field_validator("app_password_hash")
     @classmethod
-    def require_argon2_hash(cls, value: str) -> str:
-        if not value.startswith("$argon2"):
+    def require_argon2_hash(cls, value: str | None) -> str | None:
+        if value is not None and not value.startswith("$argon2"):
             raise ValueError(
                 "APP_PASSWORD_HASH must be an argon2 hash; generate one with "
                 "`python -m app.cli hash-password`"

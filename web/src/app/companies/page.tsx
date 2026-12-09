@@ -7,7 +7,7 @@ import { DashboardShell } from "@/components/dashboard-shell";
 import { FilterPanel } from "@/components/filter-panel";
 import { Pagination } from "@/components/pagination";
 import { ApiError, fetchCompanies } from "@/lib/api";
-import { getSessionToken, readEmailFromToken } from "@/lib/session";
+import { getSessionToken, readUserFromToken } from "@/lib/session";
 
 export const metadata: Metadata = {
   title: "Companies",
@@ -111,7 +111,7 @@ export default async function CompaniesPage({
   const tierOne =
     data.facets.tiers.find((item) => Number(item.value) === 1)?.count ?? 0;
   const batchCount = data.facets.batches.length;
-  const email = readEmailFromToken(token);
+  const user = readUserFromToken(token);
   const activeSummary = [
     filters.batch ? `Batch ${filters.batch}` : "All batches",
     filters.segment || null,
@@ -122,7 +122,7 @@ export default async function CompaniesPage({
     .join(" · ");
 
   return (
-    <DashboardShell email={email} current="companies">
+    <DashboardShell user={user} current="companies">
         <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <p className="eyebrow">Company intelligence</p>
