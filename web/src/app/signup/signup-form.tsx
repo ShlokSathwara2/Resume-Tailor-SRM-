@@ -33,12 +33,18 @@ function SubmitButton() {
   );
 }
 
-export function SignupForm({ existingUser }: { existingUser: User | null }) {
+interface SignupFormProps {
+  existingUser: User | null;
+  initialInviteCode?: string;
+}
+
+export function SignupForm({ existingUser, initialInviteCode = "" }: SignupFormProps) {
   const [state, formAction] = useActionState(signupAction, initialState);
   const [handle, setHandle] = useState("");
   const [code, setCode] = useState("");
   const [confirm, setConfirm] = useState("");
   const [copied, setCopied] = useState(false);
+  const [inviteCode, setInviteCode] = useState(initialInviteCode);
 
   async function copyRecoveryCode() {
     if (!state.recoveryCode) return;
@@ -161,6 +167,10 @@ export function SignupForm({ existingUser }: { existingUser: User | null }) {
           spellCheck={false}
           maxLength={40}
           placeholder="Paste your invite code"
+          value={inviteCode}
+          onChange={(event) =>
+            setInviteCode(event.target.value.toUpperCase().replace(/[^A-Z2-9]/g, ""))
+          }
           className={`${fieldClass} font-mono uppercase tracking-[0.12em]`}
         />
         <p className={noteClass}>

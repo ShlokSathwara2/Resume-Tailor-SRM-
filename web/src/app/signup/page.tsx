@@ -13,7 +13,11 @@ export const metadata: Metadata = {
   title: "Create account",
 };
 
-export default async function SignupPage() {
+interface SignupPageProps {
+  searchParams: Promise<{ invite?: string }>;
+}
+
+export default async function SignupPage({ searchParams }: SignupPageProps) {
   let existingUser: User | null = null;
   const token = await getSessionToken();
   if (token) {
@@ -24,13 +28,16 @@ export default async function SignupPage() {
     }
   }
 
+  const params = await searchParams;
+  const inviteCode = params.invite?.trim().toUpperCase() ?? "";
+
   return (
     <AuthShell
       eyebrow="Invite-only workspace"
       title="Create your account"
       subtitle="A handle, a display name and a six-digit code. We will show your recovery code once."
     >
-      <SignupForm existingUser={existingUser} />
+      <SignupForm existingUser={existingUser} initialInviteCode={inviteCode} />
     </AuthShell>
   );
 }

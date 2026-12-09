@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { DashboardShell } from "@/components/dashboard-shell";
+import { WalkthroughHelp } from "@/components/walkthrough/walkthrough-help";
 import { ApiError, fetchCurrentUser } from "@/lib/api";
 import { getSessionToken } from "@/lib/session";
 import type { User } from "@/lib/types";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const SECTIONS = [
+  { id: "walkthrough", label: "Product walkthrough" },
   { id: "accounts", label: "Accounts & recovery" },
   { id: "privacy", label: "Privacy & data" },
   { id: "onboarding", label: "Onboarding" },
@@ -156,6 +158,14 @@ export default async function HelpPage() {
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_260px] xl:items-start">
         <div className="space-y-5">
+          <HelpSection
+            id="walkthrough"
+            kicker="Walkthrough"
+            title="Product walkthrough"
+          >
+            <WalkthroughHelp />
+          </HelpSection>
+
           <HelpSection
             id="accounts"
             kicker="Accounts"
@@ -599,6 +609,12 @@ export default async function HelpPage() {
               ))}
             </nav>
             <div className="mt-4 border-t border-white/[0.06] pt-3">
+              <a
+                href="#walkthrough"
+                className="mb-2 block rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-center text-[11px] font-medium text-white/55 transition hover:border-white/20 hover:text-white/85"
+              >
+                Replay walkthrough
+              </a>
               <Link
                 href="/onboarding"
                 className="block rounded-xl border border-violet-300/20 bg-violet-300/[0.06] px-3 py-2 text-center text-[11px] font-medium text-violet-100/80 transition hover:border-violet-300/35 hover:text-violet-50"

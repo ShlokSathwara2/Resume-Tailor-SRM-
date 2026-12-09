@@ -32,9 +32,16 @@ function formatExpiry(value: string): string {
   });
 }
 
+function getShareUrl(code: string): string {
+  if (typeof window === "undefined") return "";
+  const base = window.location.origin;
+  return `${base}/signup?invite=${encodeURIComponent(code)}`;
+}
+
 export function InviteForm() {
   const [state, formAction] = useActionState(createInviteAction, initialState);
   const [copied, setCopied] = useState(false);
+  const [shareUrlCopied, setShareUrlCopied] = useState(false);
 
   async function copyCode() {
     if (!state.code) return;
@@ -44,6 +51,18 @@ export function InviteForm() {
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
+    }
+  }
+
+  async function copyShareUrl() {
+    if (!state.code) return;
+    try {
+      const url = getShareUrl(state.code);
+      await navigator.clipboard.writeText(url);
+      setShareUrlCopied(true);
+      window.setTimeout(() => setShareUrlCopied(false), 2000);
+    } catch {
+      setShareUrlCopied(false);
     }
   }
 
@@ -83,6 +102,22 @@ export function InviteForm() {
               {copied ? "Copied" : "Copy"}
             </button>
           </div>
+          <div className="mt-3 flex items-stretch gap-2">
+            <code className="min-w-0 flex-1 select-all rounded-xl border border-emerald-300/20 bg-black/30 px-3 py-3 font-mono text-xs tracking-[0.1em] text-emerald-100/80">
+              {getShareUrl(state.code)}
+            </code>
+            <button
+              type="button"
+              onClick={copyShareUrl}
+              className="shrink-0 rounded-xl border border-emerald-300/25 bg-emerald-300/10 px-4 text-[11px] font-semibold text-emerald-100 transition hover:border-emerald-200/45 hover:bg-emerald-300/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/40"
+            >
+              {shareUrlCopied ? "Copied" : "Copy link"}
+            </button>
+          </div>
+          <p className="mt-2 text-[11px] leading-5 text-emerald-100/45">
+            The link pre-fills the invite code on the signup page so the recipient
+            doesn't have to paste it manually.
+          </p>
         </div>
       ) : null}
     </div>
