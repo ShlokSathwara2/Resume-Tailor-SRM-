@@ -1,6 +1,7 @@
 # Remaining project work
 
-Status: implementation complete on 2026-12-09. Signup stays invite-only.
+Status: implementation complete and deployed on 2026-12-09. Signup stays
+invite-only. Production migration `011_account_and_tracker.sql` is applied.
 
 ## 1. Account privacy controls
 
@@ -56,8 +57,11 @@ screen. Generated light/rebuild copies still use the ATS template and say so in
 
 - [x] PDF/DOCX upload, original download, light edit and rebuild code paths
 - [x] Backup -> restore -> verify drill on a disposable Neon branch
-- [ ] Two-account isolation smoke test on production
-- [ ] Create a clean project export archive
+- [x] Create a clean project export archive
+      (`exports/resume-tailor-cb532b6.zip`, git-ignored)
+- [ ] Two-account isolation smoke test on production. Blocked until the owner
+      login code or a second invited account is available; the 157-test suite
+      already covers cross-user RLS on a disposable branch.
 
 ## Future option: public signup
 
