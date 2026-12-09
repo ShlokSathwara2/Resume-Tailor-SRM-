@@ -45,7 +45,7 @@ function HelpSection({
   return (
     <section
       id={id}
-      className="scroll-mt-28 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6"
+      className="scroll-mt-28 app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6"
     >
       <p className="eyebrow">{kicker}</p>
       <h2 className="mt-1 text-xl font-semibold tracking-tight text-white">
@@ -99,7 +99,9 @@ export default async function HelpPage() {
 
   return (
     <DashboardShell user={user} current="help">
-      <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
+      <div className="page-intro flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
+        <span aria-hidden="true" className="page-intro__beam" />
+        <span aria-hidden="true" className="page-intro__orbit" />
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <p className="eyebrow">Help · field guide</p>
@@ -580,7 +582,7 @@ export default async function HelpPage() {
         </div>
 
         <aside className="hidden xl:sticky xl:top-24 xl:block">
-          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+          <div className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
             <p className="eyebrow">On this page</p>
             <nav aria-label="Help sections" className="mt-3 space-y-1.5">
               {SECTIONS.map((section, index) => (

@@ -52,7 +52,7 @@ export function ResumeSkills({ groups }: { groups: ResumeSkillGroup[] }) {
           {groups.map((group) => (
             <article
               key={group.category}
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
+              className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="text-[11px] font-semibold uppercase tracking-[0.13em] text-white/60">

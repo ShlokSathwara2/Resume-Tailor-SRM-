@@ -21,6 +21,7 @@ import type { CardBounds } from "./particle-system";
 
 export type LoginCardHandle = {
   getBounds: () => CardBounds | null;
+  getElement: () => HTMLElement | null;
   playEntry: () => void;
   playShake: () => void;
   playDissolve: () => void;
@@ -84,10 +85,17 @@ export const LoginCard = forwardRef<LoginCardHandle, LoginCardProps>(
 
     useImperativeHandle(ref, () => ({
       getBounds,
+      getElement: () => cardRef.current,
 
       playEntry() {
         const el = cardRef.current;
         if (!el) return;
+        el.classList.add("login-card--ready");
+        el.classList.remove("login-card--hidden");
+        el.style.visibility = "visible";
+        el.style.maskImage = "";
+        el.style.webkitMaskImage = "";
+
         if (reducedMotion) {
           gsap.fromTo(
             el,
@@ -101,8 +109,8 @@ export const LoginCard = forwardRef<LoginCardHandle, LoginCardProps>(
           el,
           {
             opacity: 0,
-            scale: 0.92,
-            filter: "blur(14px)",
+            scale: 0.96,
+            filter: "blur(10px)",
             y: 10,
           },
           {
@@ -110,8 +118,7 @@ export const LoginCard = forwardRef<LoginCardHandle, LoginCardProps>(
             scale: 1,
             filter: "blur(0px)",
             y: 0,
-            delay: AURORA_TIMINGS.cardRevealDelaySec,
-            duration: AURORA_TIMINGS.cardRevealDurationSec,
+            duration: 0.72,
             ease: "power3.out",
           },
         );
@@ -141,8 +148,8 @@ export const LoginCard = forwardRef<LoginCardHandle, LoginCardProps>(
 
         gsap.to(el, {
           opacity: 0,
-          scale: 0.94,
-          filter: "blur(12px)",
+          scale: 0.96,
+          filter: "blur(10px)",
           y: -8,
           duration: AURORA_TIMINGS.dissolveSec,
           ease: "power2.in",
@@ -158,6 +165,7 @@ export const LoginCard = forwardRef<LoginCardHandle, LoginCardProps>(
       const onPointerMove = (event: PointerEvent) => {
         if (
           event.pointerType !== "mouse" ||
+          phase === "intro" ||
           phase === "success" ||
           phase === "welcome"
         ) {
@@ -206,15 +214,22 @@ export const LoginCard = forwardRef<LoginCardHandle, LoginCardProps>(
 
     const isTyping = phase === "typing";
     const isError = phase === "error";
+    // The card is hidden during the pixel assembly. Once the intro releases,
+    // React must keep the ready class in the JSX or the next phase change
+    // (typing, error, success) would overwrite it and hide the form.
+    const isReady = phase !== "intro";
 
     return (
       <section
         ref={cardRef}
+        inert={phase === "intro"}
         style={{
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
         }}
-        className={`relative rounded-[20px] border p-6 opacity-0 transition-[border-color,box-shadow] duration-300 sm:p-8 ${
+        className={`login-card relative rounded-[20px] border p-6 transition-[border-color,box-shadow] duration-300 sm:p-8 ${
+          isReady ? "login-card--ready" : ""
+        } ${
           isError
             ? "border-rose-400/50 bg-slate-950/65 shadow-[0_28px_90px_rgba(239,68,68,0.26)]"
             : isTyping
@@ -282,7 +297,7 @@ export const LoginCard = forwardRef<LoginCardHandle, LoginCardProps>(
               required
               minLength={3}
               maxLength={32}
-              pattern="[a-z0-9][a-z0-9_-]{2,31}"
+              pattern="[a-z0-9][a-z0-9_\-]{2,31}"
               title="3–32 characters: lowercase letters, numbers, underscores or hyphens, starting with a letter or number."
               value={handle}
               disabled={phase === "success" || phase === "welcome"}

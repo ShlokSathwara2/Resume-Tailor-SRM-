@@ -254,7 +254,7 @@ function ApplicationForm() {
   }, [state.ok, state.nonce]);
 
   return (
-    <details className="group rounded-2xl border border-white/[0.08] bg-white/[0.025]">
+    <details className="group app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025]">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4">
         <div>
           <p className="text-sm font-semibold text-white/80">
@@ -656,7 +656,7 @@ export function TrackerBoard({
   return (
     <div className="mt-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-1">
+        <div className="flex gap-1 app-surface rounded-2xl border border-white/[0.08] bg-white/[0.02] p-1">
           {[
             ["pipeline", `Pipeline (${applications.length})`],
             ["calendar", `Calendar (${events.length})`],
@@ -727,7 +727,7 @@ export function TrackerBoard({
         </div>
       ) : (
         <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start">
-          <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 sm:p-5">
+          <section className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 sm:p-5">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <button
@@ -818,7 +818,7 @@ export function TrackerBoard({
           </section>
 
           <div className="space-y-5">
-            <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+            <section className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
               <p className="eyebrow">Add to calendar</p>
               <h2 className="mt-1 text-lg font-semibold tracking-tight text-white">
                 Interview, deadline or follow-up
@@ -828,7 +828,7 @@ export function TrackerBoard({
               </div>
             </section>
 
-            <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+            <section className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-white/80">
                   Open events

@@ -79,7 +79,9 @@ export default async function ResumePage({ searchParams }: ResumePageProps) {
 
   return (
     <DashboardShell user={user} current="resume">
-        <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+        <div className="page-intro flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+          <span aria-hidden="true" className="page-intro__beam" />
+          <span aria-hidden="true" className="page-intro__orbit" />
           <div>
             <p className="eyebrow">Master resume · Phase 1</p>
             <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">

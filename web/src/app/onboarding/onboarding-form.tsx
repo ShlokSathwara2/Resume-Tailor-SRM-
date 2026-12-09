@@ -293,7 +293,7 @@ export function OnboardingForm({ profile }: { profile: Profile }) {
           </p>
         </section>
 
-        <section className="flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <section className="flex flex-col gap-4 app-surface rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
             <p className="text-sm font-semibold text-white/80">
               Save now or finish and start building
@@ -308,7 +308,7 @@ export function OnboardingForm({ profile }: { profile: Profile }) {
         </section>
       </form>
 
-      <aside className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 xl:sticky xl:top-24">
+      <aside className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 xl:sticky xl:top-24">
         <p className="eyebrow">Guided setup</p>
         <h2 className="mt-1 text-lg font-semibold tracking-tight text-white">
           Three things to know

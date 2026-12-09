@@ -58,7 +58,7 @@ export function PrepWorkbench({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3">
         <div>
           <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/30">
             Week of
@@ -80,7 +80,7 @@ export function PrepWorkbench({
         </div>
       </div>
 
-      <div className="flex gap-1 overflow-x-auto rounded-2xl border border-white/[0.08] bg-white/[0.02] p-1">
+      <div className="flex gap-1 overflow-x-auto app-surface rounded-2xl border border-white/[0.08] bg-white/[0.02] p-1">
         {TABS.map((item) => (
           <button
             key={item.key}
@@ -147,7 +147,7 @@ export function PrepWorkbench({
                   {openGaps.slice(0, 3).map((gap) => (
                     <div
                       key={gap.skill_id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3"
+                      className="flex flex-wrap items-center justify-between gap-3 app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3"
                     >
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-white/80">
@@ -180,7 +180,7 @@ export function PrepWorkbench({
                 </EmptyState>
               )}
 
-              <div className="mt-5 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
+              <div className="mt-5 app-surface rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/30">
                   Recent mocks
                 </p>
@@ -229,7 +229,7 @@ export function PrepWorkbench({
                     <Link
                       key={company.id}
                       href={`/companies/${company.id}`}
-                      className="block rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3 transition hover:border-violet-300/25 hover:bg-white/[0.04]"
+                      className="block app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3 transition hover:border-violet-300/25 hover:bg-white/[0.04]"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="min-w-0">
@@ -261,7 +261,7 @@ export function PrepWorkbench({
                 </EmptyState>
               )}
 
-              <div className="mt-5 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
+              <div className="mt-5 app-surface rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/30">
                     Story bank
@@ -315,7 +315,7 @@ export function PrepWorkbench({
                 {data.week_tasks.slice(0, 4).map((task) => (
                   <div
                     key={task.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3"
+                    className="flex flex-wrap items-center justify-between gap-3 app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <TrackBadge track={task.track} />

@@ -123,7 +123,9 @@ export default async function CompaniesPage({
 
   return (
     <DashboardShell user={user} current="companies">
-        <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+        <div className="page-intro flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+          <span aria-hidden="true" className="page-intro__beam" />
+          <span aria-hidden="true" className="page-intro__orbit" />
           <div>
             <p className="eyebrow">Company intelligence</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">

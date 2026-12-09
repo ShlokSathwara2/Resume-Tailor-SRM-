@@ -49,7 +49,9 @@ export default async function OnboardingPage() {
 
   return (
     <DashboardShell user={user}>
-      <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
+      <div className="page-intro flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
+        <span aria-hidden="true" className="page-intro__beam" />
+        <span aria-hidden="true" className="page-intro__orbit" />
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <p className="eyebrow">Account setup</p>

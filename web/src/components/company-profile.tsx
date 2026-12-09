@@ -170,7 +170,7 @@ function SectionHeading({
 
 function ProcessNoteCard({ note }: { note: ProcessNote }) {
   return (
-    <div className="relative rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+    <div className="relative app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="text-sm font-semibold text-white/85">{note.stage}</p>
@@ -327,7 +327,7 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
   return (
     <div className="space-y-8">
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+        <div className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
           <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/30">
             Readiness against matrix
           </p>
@@ -342,7 +342,7 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
               : "No verified skill matrix yet"}
           </p>
         </div>
-        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+        <div className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
           <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/30">
             Tracked prep
           </p>
@@ -353,7 +353,7 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
             Skills with a self-tracked level layered on resume proof
           </p>
         </div>
-        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+        <div className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
           <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/30">
             Process research
           </p>
@@ -366,7 +366,7 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
               : "No verified process notes yet"}
           </p>
         </div>
-        <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+        <div className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
           <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-white/30">
             Resume keywords
           </p>
@@ -528,7 +528,7 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
               </table>
             </div>
 
-            <div className="mt-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+            <div className="mt-4 app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-medium text-white/70">Next gaps</p>
                 <p className="text-[10px] text-white/30">
@@ -610,7 +610,7 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
               {leadItems.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
+                  className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
                 >
                   <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-white/25">
                     {item.kind}
@@ -698,7 +698,7 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
                 {linkedStories.map((story) => (
                   <div
                     key={story.id}
-                    className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-3"
+                    className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-3"
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-xs font-medium text-white/70">
@@ -776,7 +776,7 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
       </section>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+        <section className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
           <SectionHeading eyebrow="Compensation" title="Package bands" />
           {profile.comp_bands.length ? (
             <div className="space-y-2">
@@ -822,7 +822,7 @@ export function CompanyProfileView({ profile }: { profile: CompanyProfile }) {
           )}
         </section>
 
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+        <section className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
           <SectionHeading
             eyebrow="Eligibility"
             title="Your verdict"

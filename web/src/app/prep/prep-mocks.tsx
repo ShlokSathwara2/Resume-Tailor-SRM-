@@ -254,7 +254,7 @@ export function PrepMocks({
           {mocks.map((mock) => (
             <div
               key={mock.id}
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
+              className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">

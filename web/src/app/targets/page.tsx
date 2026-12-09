@@ -51,7 +51,9 @@ export default async function TargetsPage() {
 
   return (
     <DashboardShell user={user} current="targets">
-        <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
+        <div className="page-intro flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
+          <span aria-hidden="true" className="page-intro__beam" />
+          <span aria-hidden="true" className="page-intro__orbit" />
           <div>
             <p className="eyebrow">Targets · Phase 3</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
@@ -95,7 +97,7 @@ export default async function TargetsPage() {
         <div className="mt-7 grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
           <ProfileForm profile={data.profile} />
 
-          <aside className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+          <aside className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
             <p className="eyebrow">Score anatomy</p>
             <h2 className="mt-1 text-lg font-semibold tracking-tight text-white">
               One formula, five visible factors

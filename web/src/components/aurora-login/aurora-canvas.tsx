@@ -17,7 +17,7 @@ import {
 import { ParticleSystem, type CardBounds } from "./particle-system";
 
 export type AuroraCanvasHandle = {
-  triggerIntro: (bounds: CardBounds | null) => void;
+  triggerIntro: () => void;
   triggerTypingSpark: (bounds: CardBounds | null) => void;
   triggerErrorFlash: () => void;
   triggerSuccessSequence: (bounds: CardBounds | null) => void;
@@ -147,8 +147,7 @@ export const AuroraCanvas = forwardRef<AuroraCanvasHandle, AuroraCanvasProps>(
     }, [phase, reducedMotion]);
 
     useImperativeHandle(ref, () => ({
-      triggerIntro(bounds) {
-        const canvas = canvasRef.current;
+      triggerIntro() {
         const fx = fxRef.current;
         if (reducedRef.current) {
           gsap.set(fx, {
@@ -157,14 +156,6 @@ export const AuroraCanvas = forwardRef<AuroraCanvasHandle, AuroraCanvasProps>(
             auroraBlurPx: 14,
           });
           return;
-        }
-
-        if (canvas && bounds) {
-          particlesRef.current?.spawnIntro(
-            canvas.clientWidth || window.innerWidth,
-            canvas.clientHeight || window.innerHeight,
-            bounds,
-          );
         }
 
         gsap.killTweensOf(fx);

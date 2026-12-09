@@ -101,7 +101,7 @@ export function PrepGaps({ gaps }: { gaps: PrepGap[] }) {
         />
       </div>
 
-      <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+      <div className="flex flex-wrap items-end gap-3 app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
         <label className="min-w-[220px] flex-1 text-[11px] font-medium tracking-wide text-white/50">
           Filter
           <input
@@ -130,7 +130,7 @@ export function PrepGaps({ gaps }: { gaps: PrepGap[] }) {
           {filtered.map((gap) => (
             <div
               key={gap.skill_id}
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
+              className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -219,7 +219,7 @@ export function PrepGaps({ gaps }: { gaps: PrepGap[] }) {
         </EmptyState>
       )}
 
-      <p className="rounded-2xl border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-[11px] leading-5 text-white/30">
+      <p className="app-surface rounded-2xl border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-[11px] leading-5 text-white/30">
         Tracked levels are a planning signal, not resume claims. Readiness and
         target priority use the higher of your resume proof and your tracked
         level; the exported resume still only uses items and approved rewrites

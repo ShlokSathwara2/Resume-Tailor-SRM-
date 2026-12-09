@@ -52,7 +52,9 @@ export default async function PrepPage({ searchParams }: PrepPageProps) {
 
   return (
     <DashboardShell user={user} current="prep">
-      <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 lg:flex-row lg:items-end lg:justify-between">
+      <div className="page-intro flex flex-col gap-5 border-b border-white/[0.07] pb-7 lg:flex-row lg:items-end lg:justify-between">
+        <span aria-hidden="true" className="page-intro__beam" />
+        <span aria-hidden="true" className="page-intro__orbit" />
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <p className="eyebrow">Prep · Phase 8</p>

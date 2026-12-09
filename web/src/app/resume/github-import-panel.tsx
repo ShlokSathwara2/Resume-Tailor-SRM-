@@ -93,7 +93,7 @@ export function GithubImportPanel() {
   }
 
   return (
-    <details className="group rounded-2xl border border-white/[0.08] bg-white/[0.025]">
+    <details className="group app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025]">
       <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 px-5 py-4">
         <div>
           <p className="eyebrow">Optional import</p>

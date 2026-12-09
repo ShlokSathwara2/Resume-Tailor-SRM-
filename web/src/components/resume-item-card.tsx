@@ -70,7 +70,7 @@ export function ResumeItemCard({
   const warnings = item.warnings;
 
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 transition hover:border-violet-300/20 hover:bg-white/[0.04]">
+    <article className="group relative overflow-hidden app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 transition hover:border-violet-300/20 hover:bg-white/[0.04]">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/40 to-transparent opacity-0 transition group-hover:opacity-100" />
 
       <div className="flex flex-wrap items-start justify-between gap-3">

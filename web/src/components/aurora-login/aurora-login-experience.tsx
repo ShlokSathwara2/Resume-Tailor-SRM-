@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   useCallback,
   useEffect,
@@ -16,6 +15,10 @@ import { BrandMark } from "@/components/brand-mark";
 import { LoginBackdrop, LoginWordmark } from "@/components/login-visuals";
 
 import { AuroraCanvas, type AuroraCanvasHandle } from "./aurora-canvas";
+import {
+  CardMaterializeCanvas,
+  type CardMaterializeHandle,
+} from "./card-materialize-canvas";
 import { AURORA_TIMINGS, type AuroraAuthPhase } from "./constants";
 import { LoginCard, type LoginCardHandle } from "./login-card";
 import type { CardBounds } from "./particle-system";
@@ -43,7 +46,6 @@ export function AuroraLoginExperience({
   expired,
   deleted,
 }: AuroraLoginExperienceProps) {
-  const router = useRouter();
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
@@ -51,6 +53,7 @@ export function AuroraLoginExperience({
   );
 
   const canvasRef = useRef<AuroraCanvasHandle>(null);
+  const cardParticlesRef = useRef<CardMaterializeHandle>(null);
   const cardRef = useRef<LoginCardHandle>(null);
   const heroColRef = useRef<HTMLElement>(null);
   const focusCountRef = useRef(0);
@@ -72,23 +75,53 @@ export function AuroraLoginExperience({
     return nextBounds;
   }, []);
 
-  // Entry sequence: overexposed aurora resolves + particles assemble card
+  // Entry sequence: the aurora resolves while the real card is rebuilt from
+  // its own pixels, top to bottom. The DOM form stays accessible throughout.
   useEffect(() => {
-    const bounds = syncBounds();
-    canvasRef.current?.triggerIntro(bounds);
-    cardRef.current?.playEntry();
+    let cancelled = false;
+    syncBounds();
+    canvasRef.current?.triggerIntro();
 
-    const introTimer = window.setTimeout(
-      () => {
+    const card = cardRef.current?.getElement() ?? null;
+    const materializer = cardParticlesRef.current;
+    let deadline = 0;
+    let settleTimer = 0;
+
+    const settle = (delay: number) => {
+      settleTimer = window.setTimeout(() => {
+        if (cancelled) return;
         setPhase((current) => (current === "intro" ? "idle" : current));
-      },
-      reducedMotion ? 350 : AURORA_TIMINGS.introDurationSec * 1000,
-    );
+      }, delay);
+    };
+
+    if (reducedMotion) {
+      cardRef.current?.playEntry();
+      settle(420);
+    } else if (materializer && card) {
+      deadline = window.setTimeout(() => {
+        if (!cancelled) {
+          setPhase((current) => (current === "intro" ? "idle" : current));
+        }
+      }, 5200);
+
+      void materializer.playEntry(card).then((assembled) => {
+        if (cancelled) return;
+        window.clearTimeout(deadline);
+        if (!assembled) cardRef.current?.playEntry();
+        settle(assembled ? 90 : 780);
+      });
+    } else {
+      cardRef.current?.playEntry();
+      settle(780);
+    }
 
     window.addEventListener("resize", syncBounds);
     return () => {
-      window.clearTimeout(introTimer);
+      cancelled = true;
+      window.clearTimeout(deadline);
+      window.clearTimeout(settleTimer);
       window.removeEventListener("resize", syncBounds);
+      materializer?.stop();
     };
   }, [reducedMotion, syncBounds]);
 
@@ -122,9 +155,9 @@ export function AuroraLoginExperience({
 
   const handleContinue = useCallback(() => {
     if (!welcomeData) return;
-    router.push(welcomeData.redirectTo);
-    router.refresh();
-  }, [router, welcomeData]);
+    // A full navigation guarantees the new httpOnly session cookie is sent.
+    window.location.assign(welcomeData.redirectTo);
+  }, [welcomeData]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -170,7 +203,18 @@ export function AuroraLoginExperience({
 
       const bounds = syncBounds();
       setPhase("success");
-      cardRef.current?.playDissolve();
+      const card = cardRef.current?.getElement() ?? null;
+      let exitMs = reducedMotion ? 320 : 720;
+
+      if (!reducedMotion && card) {
+        exitMs = AURORA_TIMINGS.cardExitSec * 1000 + 120;
+        void cardParticlesRef.current?.playExit(card).then((played) => {
+          if (!played) cardRef.current?.playDissolve();
+        });
+      } else {
+        cardRef.current?.playDissolve();
+      }
+
       canvasRef.current?.triggerSuccessSequence(bounds);
 
       if (heroColRef.current && !reducedMotion) {
@@ -193,7 +237,7 @@ export function AuroraLoginExperience({
         () => {
           setPhase("welcome");
         },
-        reducedMotion ? 300 : 680,
+        exitMs,
       );
     } catch {
       setSubmitting(false);
@@ -222,6 +266,13 @@ export function AuroraLoginExperience({
         ref={canvasRef}
         phase={phase}
         cardBounds={cardBounds}
+        reducedMotion={reducedMotion}
+      />
+
+      {/* Pixel materialization layer: sits below the real card and above the
+          atmospheric canvas, so assembled particles are covered by the card. */}
+      <CardMaterializeCanvas
+        ref={cardParticlesRef}
         reducedMotion={reducedMotion}
       />
 

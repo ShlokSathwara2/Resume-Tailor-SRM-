@@ -31,15 +31,17 @@ export const AURORA_COLORS = {
 
 export const AURORA_TIMINGS = {
   introDurationSec: 2.0,
+  cardAssemblySec: 2.35,
+  cardExitSec: 1.15,
   cardRevealDelaySec: 0.7,
   cardRevealDurationSec: 1.25,
   errorFlashSec: 0.42,
   errorShakeSec: 0.5,
-  dissolveSec: 0.65,
+  dissolveSec: 0.5,
   flashPeakOpacity: 0.9,
   flashSettleOpacity: 0.16,
-  welcomeDelaySec: 1.35,
-  welcomeRedirectMs: 3200,
+  welcomeDelaySec: 0.42,
+  welcomeRedirectMs: 1800,
 } as const;
 
 export const AURORA_LIMITS = {

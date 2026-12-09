@@ -33,7 +33,9 @@ export default async function TrackerPage() {
 
   return (
     <DashboardShell user={user} current="tracker">
-      <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
+      <div className="page-intro flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
+        <span aria-hidden="true" className="page-intro__beam" />
+        <span aria-hidden="true" className="page-intro__orbit" />
         <div>
           <p className="eyebrow">Applications</p>
           <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">

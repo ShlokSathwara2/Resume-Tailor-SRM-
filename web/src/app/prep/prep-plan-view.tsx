@@ -440,7 +440,7 @@ function TaskRow({
     task.status === "done" ? "Reopen block" : "Mark block done";
 
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3">
+    <div className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <form action={setTaskStatusAction} className="mt-0.5 shrink-0">

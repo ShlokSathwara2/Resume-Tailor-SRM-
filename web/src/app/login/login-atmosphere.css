@@ -327,12 +327,160 @@
   }
 }
 
+/* ------------------------------------------------------------------------- */
+/* Card materialization                                                       */
+/* ------------------------------------------------------------------------- */
+
+.login-card {
+  opacity: 0;
+  will-change: opacity, mask-image;
+}
+
+.login-card--ready {
+  opacity: 1;
+}
+
+.login-card--hidden {
+  opacity: 0 !important;
+}
+
+.login-card-particles {
+  mix-blend-mode: screen;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Welcome takeover                                                           */
+/* ------------------------------------------------------------------------- */
+
+.welcome-screen {
+  isolation: isolate;
+}
+
+.welcome-screen__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(620px 420px at 50% 48%, rgba(34, 211, 238, 0.13), transparent 68%),
+    radial-gradient(760px 520px at 50% 50%, rgba(124, 58, 237, 0.2), transparent 70%),
+    radial-gradient(900px 600px at 50% 52%, rgba(5, 4, 10, 0.78), transparent 75%);
+  animation: welcome-veil-breathe 3.4s ease-in-out infinite;
+}
+
+.welcome-screen__orbit {
+  position: absolute;
+  z-index: -1;
+  width: min(74vw, 760px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(196, 181, 253, 0.16);
+  border-radius: 50%;
+  transform: rotateX(68deg) rotateZ(-16deg);
+  box-shadow:
+    inset 0 0 90px rgba(34, 211, 238, 0.04),
+    0 0 80px rgba(168, 85, 247, 0.06);
+  animation: welcome-orbit-spin 22s linear infinite;
+}
+
+.welcome-screen__orbit::before,
+.welcome-screen__orbit::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(103, 232, 249, 0.1);
+}
+
+.welcome-screen__orbit::before {
+  inset: 12%;
+}
+
+.welcome-screen__orbit::after {
+  inset: 28%;
+  border-color: rgba(240, 171, 252, 0.1);
+}
+
+.welcome-screen__orbit-dot {
+  position: absolute;
+  top: 50%;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 12px #fff,
+    0 0 28px rgba(34, 211, 238, 0.9),
+    0 0 48px rgba(168, 85, 247, 0.8);
+}
+
+.welcome-screen__loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.welcome-screen__loader span {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a5f3fc, #c4b5fd);
+  box-shadow: 0 0 12px rgba(103, 232, 249, 0.75);
+  animation: welcome-loader 1.1s ease-in-out infinite;
+}
+
+.welcome-screen__loader span:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.welcome-screen__loader span:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes welcome-veil-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes welcome-orbit-spin {
+  from {
+    transform: rotateX(68deg) rotateZ(-16deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateZ(344deg);
+  }
+}
+
+@keyframes welcome-loader {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.15);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .login-atmosphere__aurora,
   .login-atmosphere__halo,
   .login-atmosphere__stars,
   .login-atmosphere__beam,
-  .login-atmosphere__orbit {
+  .login-atmosphere__orbit,
+  .welcome-screen__veil,
+  .welcome-screen__orbit,
+  .welcome-screen__loader span {
     animation: none;
+  }
+
+  .login-card-particles {
+    display: none;
   }
 }

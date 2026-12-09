@@ -172,7 +172,7 @@ export function RewritePanel({
         <div className="flex-1 overflow-y-auto px-5 py-5">
           <form
             action={formAction}
-            className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4"
+            className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4"
           >
             <input type="hidden" name="item_id" value={item.id} />
             <input type="hidden" name="company_id" value={companyId} />
@@ -320,7 +320,7 @@ function RewriteResults({
 
   return (
     <div className="mt-5 space-y-4">
-      <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
+      <div className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
         <div className="flex flex-wrap gap-1.5">
           <Chip tone={data.style === "amazon" ? "amber" : "violet"}>
             {STYLE_LABELS[data.style]}

@@ -74,7 +74,7 @@ function StoryLinkFields({
   const selectedItem = resumeItems.find((item) => item.id === itemId);
 
   return (
-    <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3">
+    <div className="app-surface rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3">
       <p className="text-[11px] font-medium tracking-wide text-white/50">
         Link to the master resume (optional)
       </p>
@@ -368,7 +368,7 @@ export function PrepStories({
           {stories.map((story) => (
             <article
               key={story.id}
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
+              className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">

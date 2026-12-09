@@ -32,7 +32,9 @@ export default async function AccountPage() {
 
   return (
     <DashboardShell user={user}>
-      <div className="flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
+      <div className="page-intro flex flex-col gap-5 border-b border-white/[0.07] pb-7 xl:flex-row xl:items-end xl:justify-between">
+        <span aria-hidden="true" className="page-intro__beam" />
+        <span aria-hidden="true" className="page-intro__orbit" />
         <div>
           <p className="eyebrow">Account</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
@@ -67,7 +69,7 @@ export default async function AccountPage() {
       </div>
 
       <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.7fr)]">
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6">
+        <section className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6">
           <p className="eyebrow">Identity</p>
           <h2 className="mt-1 text-xl font-semibold tracking-tight text-white">
             {user.display_name}
@@ -112,7 +114,7 @@ export default async function AccountPage() {
           </p>
         </section>
 
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6">
+        <section className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6">
           <p className="eyebrow">Invites</p>
           <h2 className="mt-1 text-xl font-semibold tracking-tight text-white">
             {user.is_owner ? "Invite a friend" : "Invite-only workspace"}
@@ -136,7 +138,7 @@ export default async function AccountPage() {
         </section>
       </div>
 
-      <section className="mt-5 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6">
+      <section className="mt-5 app-surface rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="eyebrow">Your data</p>

@@ -385,7 +385,7 @@ export function RenderPanel({
 
           <form
             action={formAction}
-            className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4"
+            className="app-surface rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4"
           >
             <input type="hidden" name="payload" value={payload} />
             <div className="flex flex-wrap items-center justify-between gap-3">
