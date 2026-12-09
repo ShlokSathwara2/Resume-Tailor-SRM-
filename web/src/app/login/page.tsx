@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import { AuthShell } from "@/components/auth-shell";
+import { AuroraLoginExperience } from "@/components/aurora-login/aurora-login-experience";
 import { fetchCurrentUser } from "@/lib/api";
 import { getSessionToken } from "@/lib/session";
-
-import { LoginForm } from "./login-form";
 
 import "./login-atmosphere.css";
 
@@ -58,12 +56,10 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   }
 
   return (
-    <AuthShell
-      eyebrow="Private workspace"
-      title="Sign in"
-      subtitle="No email. No password. Use your handle and six-digit code."
-    >
-      <LoginForm next={next} expired={expired} deleted={deleted} />
-    </AuthShell>
+    <AuroraLoginExperience
+      next={next}
+      expired={expired}
+      deleted={deleted}
+    />
   );
 }
